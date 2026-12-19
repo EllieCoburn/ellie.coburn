@@ -50,6 +50,8 @@ SERVICE_VERIFICATION_CHECKLIST.md)
 - Ownership and administration of successful early childhood programs (never name or
   link them)
 - Newborn, infant and overnight postpartum care; private childcare
+- Private nanny and household support for high-profile and high-net-worth families
+  (stated by Ellie, 2026-12-19; never name or describe a family)
 - Foster parent since 2017, with more than 25 placements, many of them infants coming
   directly from the NICU
 - Experience supporting children with complex developmental and behavioral needs
