@@ -27,9 +27,11 @@ service copy). Headings and buttons use Title Case; body text and lists use sent
   `NEXT_PUBLIC_SITE_URL`) and `copyrightStartYear`. Also the service-area copy.
   `radiusMiles` (20) is an internal guide and stays unpublished. Never add an address,
   ZIP code or map.
-- `home.ts`: the hero (statement, supporting line, the short introduction shown when
-  there is no hero photograph, and the two buttons), the services and arrangements
-  introductions, How It Works steps, and the inquiry and thank-you copy.
+- `home.ts`: the hero (statement, supporting line, one button), the About introduction
+  link, the services intro (shown on /services only), the homepage "Inquiries &
+  Availability" copy, the arrangements introduction (on /services), How It Works steps
+  (on /inquire), and the inquiry and thank-you copy. The homepage About section uses the
+  first paragraph of `about.bio`; /about uses all of it.
 
 ## 2. Services (`services.ts`)
 
@@ -66,7 +68,9 @@ contact details.
 
 ## 4. Availability notice (`availability.ts`)
 
-One quiet line above the header. Fields: `enabled`, `message`,
+One short line, shown in the homepage's "Inquiries & Availability" section, at the top
+of /inquire and in each service page's "Availability and Inquiries" (there is no
+announcement bar). Fields: `enabled`, `message`,
 `startDate` / `endDate` (inclusive, `YYYY-MM-DD`, America/Los_Angeles), `cta` and
 optional `services` (a notice that shows only on those service pages and wins over the
 site-wide one there). Expired notices disappear on their own; pages re-render hourly and

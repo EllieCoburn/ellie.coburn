@@ -5,6 +5,8 @@ import { howItWorks, inquiryCopy } from "@/content/home";
 import { publishedServices } from "@/content/services";
 import { publishedOfferings } from "@/content/signature-offerings";
 import { publicContact } from "@/content/contact";
+import { getActiveAnnouncement } from "@/lib/availability";
+import { ExpiryGuard } from "@/components/ExpiryGuard";
 import { InquiryForm } from "@/components/inquiry/InquiryForm";
 import { PrefilledInquiryForm } from "@/components/inquiry/PrefilledInquiryForm";
 
@@ -17,6 +19,7 @@ export const metadata: Metadata = {
 
 export default function InquirePage() {
   const contact = publicContact();
+  const notice = getActiveAnnouncement({});
   // Only published names and ids reach the browser.
   const formProps = {
     services: publishedServices.map((s) => ({ slug: s.slug, name: s.name })),
@@ -37,7 +40,15 @@ export default function InquirePage() {
     <div className="wrap inquire">
       <header className="inquire__head">
         <h1 className="t-page">{inquiryCopy.heading}</h1>
+        {notice && (
+          <ExpiryGuard startDate={notice.startDate} endDate={notice.endDate}>
+            <p className="inquire__availability">{notice.message}</p>
+          </ExpiryGuard>
+        )}
         <p className="t-lead inquire__supporting">{inquiryCopy.supporting}</p>
+        <h2 id="how-it-works" className="t-card inquire__how">
+          {howItWorks.heading}
+        </h2>
         <ol className="inquire__steps">
           {howItWorks.steps.map((s) => (
             <li key={s.title}>

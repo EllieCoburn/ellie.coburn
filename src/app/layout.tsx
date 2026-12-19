@@ -3,10 +3,8 @@ import localFont from "next/font/local";
 import { site } from "@/content/site";
 import { seo } from "@/content/seo";
 import { publishedServices, serviceHref } from "@/content/services";
-import { hasKindWords } from "@/content/testimonials";
 import { publicContact } from "@/content/contact";
 import { hasPublishedRates } from "@/content/pricing";
-import { AvailabilityNotice } from "@/components/AvailabilityNotice";
 import { SiteHeader, type NavItem } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Lockup } from "@/components/Lockup";
@@ -29,6 +27,15 @@ const instrumentSans = localFont({
   display: "swap",
   fallback: ["system-ui", "-apple-system", "Segoe UI", "Helvetica Neue", "Arial", "sans-serif"],
   declarations: [{ prop: "font-stretch", value: "75% 100%" }],
+});
+
+/* The wordmark "Ellie Coburn" is the site's only serif (Ellie's instruction,
+   2026-12-19; DESIGN.md §2). Nothing else uses this family. */
+const newsreader = localFont({
+  src: [{ path: "../fonts/newsreader-roman.woff2", style: "normal", weight: "300 400" }],
+  variable: "--font-serif",
+  display: "swap",
+  fallback: ["Georgia", "Times New Roman", "serif"],
 });
 
 /** Re-render hourly so the availability notice and the copyright year stay current. */
@@ -60,13 +67,9 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  // "Investment" appears only while a confirmed rate is published; Kind Words only
-  // with approved testimonials.
-  const navItems: NavItem[] = [
-    { label: "How It Works", href: "/#how-it-works" },
-    ...(hasPublishedRates() ? [{ label: "Investment", href: "/investment" }] : []),
-    ...(hasKindWords ? [{ label: "Kind Words", href: "/#kind-words" }] : []),
-  ];
+  // Primary navigation is About, Services, Investment, Inquire (DESIGN.md §9).
+  // "Investment" appears only while a confirmed rate is published.
+  const navItems: NavItem[] = [...(hasPublishedRates() ? [{ label: "Investment", href: "/investment" }] : [])];
   const navServices = publishedServices.map((s) => ({
     name: s.navName ?? s.name,
     summary: s.summary,
@@ -74,12 +77,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   }));
 
   return (
-    <html lang="en" className={instrumentSans.variable}>
+    <html lang="en" className={`${instrumentSans.variable} ${newsreader.variable}`}>
       <body>
         <a href="#content" className="skip">
           Skip to content
         </a>
-        <AvailabilityNotice />
         <SiteHeader
           lockup={<Lockup />}
           items={navItems}

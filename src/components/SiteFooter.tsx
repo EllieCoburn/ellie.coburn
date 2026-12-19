@@ -41,13 +41,13 @@ export function SiteFooter() {
           </h2>
           <ul>
             <li>
-              <Link href="/#about" className="footer__link">About Ellie</Link>
+              <Link href="/about" className="footer__link">About Ellie</Link>
             </li>
             <li>
-              <Link href="/#arrangements" className="footer__link">Ways to Work Together</Link>
+              <Link href="/services#arrangements" className="footer__link">Ways to Work Together</Link>
             </li>
             <li>
-              <Link href="/#how-it-works" className="footer__link">How It Works</Link>
+              <Link href="/inquire#how-it-works" className="footer__link">How It Works</Link>
             </li>
             {hasPublishedRates() && (
               <li>
@@ -60,7 +60,7 @@ export function SiteFooter() {
               </li>
             )}
             <li>
-              <Link href="/#questions" className="footer__link">Questions</Link>
+              <Link href="/questions" className="footer__link">Questions</Link>
             </li>
           </ul>
         </nav>

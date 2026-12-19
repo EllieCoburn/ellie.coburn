@@ -9,6 +9,10 @@ Rewritten 2026-12-19 after Ellie's redesign brief. The earlier system (thin over
 serif, ivory and beige paper, olive pill buttons, chapter numerals, long silences) was
 judged to look AI-generated and is retired. Don't reintroduce any of it.
 
+Revised again 2026-12-19 after Ellie's homepage brief: the homepage is an editorial
+introduction to the practice, not a service directory. Detail is disclosed
+progressively, on the page a visitor chooses (§6, §7.6–§7.8).
+
 ---
 
 ## 1. Direction
@@ -17,9 +21,11 @@ A contemporary, clean, warm professional website: closer to a well-made consumer
 hospitality site than to a printed book. Mostly white, typographically confident,
 photography-led wherever approved photographs exist, and quick to scan.
 
-- Visitors reach the eight services within the first screen.
-- Information is dense enough to be useful: no viewport of empty paper, no column left
-  empty beside a short heading.
+- A visitor understands the practice within five seconds and can find every service
+  without reading several hundred words.
+- Progressive disclosure: the homepage introduces; each service page, /about,
+  /investment, /services, /questions and /inquire carries the detail.
+- No viewport of empty paper and no column left empty beside a short heading.
 - Warmth comes from photographs and plain, specific copy, not from beige, italics or
   poetic headlines.
 
@@ -31,11 +37,11 @@ environment's network policy and have **not** been reviewed.
 
 ## 2. Wordmark
 
-- "Ellie Coburn" in the site typeface, weight 620, width 85%, slight negative tracking.
-  Header 23px (mobile) / 26px (desktop). Footer `clamp(28px, …, 40px)` with the
-  descriptor "In Service of Family Life" beneath it.
-- The same wordmark style sets the About heading "Ellie Coburn, M.Ed., PCD(DONA)" and the hero
-  introduction name. The name is the brand's primary typographic element.
+- "Ellie Coburn" in **Newsreader** (serif, weight 400, optical sizing), slight negative
+  tracking. Header 25px (mobile) / 29px (desktop). Footer `clamp(28px, …, 40px)` with
+  the descriptor "In Service of Family Life" beneath it in the sans, at least 15px.
+- The wordmark is the site's **only serif** (Ellie's instruction, 2026-12-19). Nothing
+  else uses Newsreader: not headings, not the About name, not the hero.
 - The descriptor appears in the footer, the hero statement and metadata only.
 
 ## 3. Color
@@ -44,7 +50,7 @@ environment's network policy and have **not** been reviewed.
 |---|---|---|
 | `--paper` | `#FCFCFA` | Soft white. The page. |
 | `--warm` | `#F4F3EF` | Warm white band: About, feature bands. |
-| `--stone` | `#EAE9E5` | Natural stone band: How It Works and the Investment/inquiry band. Availability bar. |
+| `--stone` | `#EAE9E5` | Natural stone band: the homepage Inquiries & Availability band and service-page Investment bands. |
 | `--line` | `#DAD9D3` | Hairlines. Decorative only. |
 | `--field-line` | `#8C8E87` | Form field borders (3.2:1). |
 | `--ink` | `#292A28` | Soft graphite. Text (14:1). |
@@ -62,7 +68,7 @@ environment's network policy and have **not** been reviewed.
 ## 4. Typography
 
 **Current face: Instrument Sans** (variable, weight 400–700, width 75–100%), self-hosted
-via `next/font/local`, one family for everything. **Provisional:** Ellie has rejected it
+via `next/font/local`, for everything except the wordmark (§2). **Provisional:** Ellie has rejected it
 as not warm enough. A replacement is being chosen with her from rendered specimens. Don't
 add a second family until she has chosen; when she does, update this section,
 `layout.tsx`, `tokens.css` and the lockup together.
@@ -90,36 +96,39 @@ add a second family until she has chosen; when she does, update this section,
 
 - 4/8px scale (`--s-1` 4 … `--s-9` 64).
 - Section padding `--section` 48 → 104px; `--section-tight` 40 → 72px between two plain
-  sections, which are divided by the loop line (§12.5) instead of stacking two intervals.
+  sections, which share one interval divided by a 1px `--line` hairline at the top of the
+  second section's content.
 - Grid: 4 columns under 768 (margin 20, gutter 16), 8 columns 768–1023 (32/24), 12
   columns from 1024 (margin `clamp(40px, 4.2vw, 80px)`, gutter 32). Max content 1680px.
 - No `min-height: 100vh` on content sections. No space reserved for missing images.
 
 ## 6. Homepage
 
-Order: availability line and header → hero → Services → About → Ways to Work Together
-→ Kind Words (only with approved testimonials) → Questions → How It Works with Investment and
-the inquiry action → footer.
+Five sections, in this order: hero → Services → About Ellie → Kind Words (only with
+approved testimonials) → Inquiries & Availability → footer. No announcement bar, no
+FAQ, no arrangements, no process steps and no rates on the homepage: they live on
+secondary pages (§7.6–§7.8, §7.5, /inquire).
 
-1. **Hero.** Statement "In Service of Family Life", one supporting line, "Explore
-   Services" and "Contact Ellie". With an approved `hero` photograph, the photograph
-   takes about 55% of the width. Without one, the statement takes cols 1–7 and a short
-   introduction (name, one sentence, "View Experience & Qualifications") sits on cols
-   9–12, aligned to the bottom of the text. The portrait is **not** reused here.
-2. **Services.** Eight entries: four by two from 1200px, two columns from 640px, one
-   column below. Name, one-sentence summary, four highlights, "View Details". With approved card photographs, each entry leads with a
-   4:5 photograph. Whole entry is one link. No boxes, icons, badges or numbers.
-3. **About.** Two columns on the warm band: the approved portrait (4:5) on cols 1–5,
-   sticky on desktop; the name in wordmark style, the approved biography and the
-   "Education & Professional Qualifications" disclosure (four short lists in two columns) on
-   cols 7–12. Mobile: portrait, then text. No credentials table.
-4. **Ways to Work Together.** Green band, four featured arrangements in a row, the
-   rest behind "More arrangements". Each links to the inquiry form with the arrangement
-   preselected.
-5. **Questions.** Heading left, accordion right.
-6. **How It Works.** Three steps; then Investment (the hourly rates as text lines, one
-   sentence on prepaid arrangements, "View Investment Details") beside "Inquire About
-   Services".
+1. **Hero.** Only the statement "In Service of Family Life" (h1), "Private caregiving,
+   consultation, and household support throughout San Diego." and one primary button,
+   "Explore Services". The `hero` photograph takes cols 6–12 on desktop (about 55%),
+   full height of the first screen; 3:2 on tablets; square and edge to edge beneath
+   the text on phones. No credentials panel, caption or second button. Without a
+   photograph the statement stands alone. The portrait is **not** reused here.
+2. **Services.** The heading "Services" and the photographic gallery: eight entries,
+   each one 4:5 photograph, the service name and a small arrow, nothing else. The
+   whole entry is one link. Four columns from 1024px, two below (square crops from
+   600–1023px so the gallery stays short). No summaries, lists, rules, buttons, boxes,
+   shadows or numbers. Without photographs the gallery becomes a compact typographic
+   index: name and arrow on a hairline, two or four columns.
+3. **About Ellie.** Warm band: the approved portrait (4:5) on cols 1–5, then on cols
+   7–11 her name and designation (section size, sans), the first paragraph of her
+   biography and "Read Full Biography" linking to /about.
+4. **Kind Words.** Only with approved testimonials.
+5. **Inquiries & Availability.** Stone band: the heading and the current availability
+   line (`availability.ts`, expiring automatically) on the left; one sentence, "Inquire
+   About Services", "View Investment Details" (only with published rates) and the
+   no-obligation note on the right.
 
 ## 7. Service pages
 
@@ -135,6 +144,28 @@ the inquiry action → footer.
   "Availability and Inquiries", and "Related Services".
 - A heading never sits alone in an empty column.
 
+## 7.6 About page (`/about`)
+
+The approved portrait (4:5, sticky on desktop, cols 1–5) beside the h1 "Ellie Coburn,
+M.Ed., PCD(DONA)" and the full approved biography (EDITORIAL_GUIDELINES.md §10), the
+first paragraph at lead size. Then, on the warm band, "Education & Professional
+Qualifications" (heading cols 1–4) and the four lists in two columns (cols 5–12),
+followed by "Inquire About Services".
+
+## 7.7 Services page (`/services`)
+
+The h1 "Services", one line ("Each service can be booked on its own or combined…"),
+the same photographic gallery as the homepage, then "Ways to Work Together" on the
+green band: four featured arrangements, the rest behind "More arrangements", each
+linking to the inquiry form with the arrangement preselected. The service-page crumb
+and "All Services" links point here.
+
+## 7.8 Questions page (`/questions`) and How It Works
+
+`/questions` carries the general questions (heading left, accordion right) and links
+to each service's own questions. "How It Works" (three steps) sits on /inquire under the
+availability line, with the anchor `#how-it-works`.
+
 ## 7.5 Investment page (`/investment`) and Investment summaries
 
 Revised 2026-12-19 at Ellie's direction: a boutique practice presents its fees with
@@ -146,7 +177,7 @@ discretion. Pricing is easy to find and read, and never visually dominant.
   minimum" at card size and regular weight, then what it covers), "Extended Care
   Arrangements" (prose only), "Personalized Proposals" with one primary button,
   "Request a Proposal".
-- **Summaries** (homepage How It Works, service pages): the applicable rates as short
+- **Summaries** (service pages): the applicable rates as short
   text lines (name in weight 560, rate and minimum beneath in body size), one sentence on
   preferential pricing, "View Investment Details", and the expenses note.
 - **Never:** discount percentages, package totals, effective hourly rates, savings,
@@ -174,20 +205,24 @@ dressed up), §14 (pricing tiers dressed as subscription plans).
 
 ## 9. Header, availability and footer
 
-- **Availability line** above the header on `--stone`: "Booking January & February
-  2027" and an "Inquire" link. Expires automatically (`availability.ts`).
-- **Header:** wordmark left; About · Services (submenu) · How It Works · Investment
-  (only with published rates) · Kind Words (only with testimonials) · Contact (small secondary
-  button). Hides on scroll down, returns on scroll up.
+- **No announcement bar.** Availability ("Booking January & February 2027") appears in
+  the homepage's Inquiries & Availability section, at the top of /inquire and in each
+  service page's "Availability and Inquiries". It expires automatically
+  (`availability.ts`).
+- **Header:** wordmark left; About (/about) · Services (submenu) · Investment (only with
+  published rates) · Inquire (small secondary button). Nothing else in primary
+  navigation. Hides on scroll down, returns on scroll up.
 - **Services submenu:** the eight services (menu names, so "End of Life") with summaries
-  in four columns, then "Ways to
-  Work Together" and "All Services". Click/Enter/Space to open, Esc and outside click to
+  in four columns, then "Ways to Work Together" (/services#arrangements) and "All
+  Services" (/services). Click/Enter/Space to open, Esc and outside click to
   close.
 - **Mobile menu (<1024):** "Menu"/"Close" toggle; full-height panel below the header,
-  services as a disclosure, "Contact Ellie" at the bottom. Focus moves in and returns;
+  About, Services as a disclosure (with All Services and Ways to Work Together),
+  Investment, then "Inquire" at the bottom. Focus moves in and returns;
   scroll locks only while open.
 - **Footer:** charcoal. Wordmark with descriptor and "San Diego, California"; Services,
-  Information and Contact columns (Title Case links); Privacy and Terms.
+  Information (About Ellie, Ways to Work Together, How It Works, Investment, Questions)
+  and Contact columns (Title Case links); Privacy and Terms.
 
 ## 10. Forms
 
@@ -204,9 +239,18 @@ top with links, inline text prefixed "Error:" for screen readers, `aria-invalid`
 - Ratios: hero ~55% width at native height; service cards 4:5; service openings 4:3;
   features 4:5; arrangements 3:2; portrait 4:5. Square corners.
 - The same photograph never appears twice on one page.
-- A missing photograph changes the composition; nothing is drawn in its place.
-- The only approved photograph today is Ellie's portrait (About). See
-  PHOTOGRAPHY_GUIDE.md for the shot list.
+- **Placeholders (temporary, Ellie's instruction, 2026-12-19: "I will add photos
+  later, just put placeholder photos").** While `SHOW_PHOTO_PLACEHOLDERS` is true in
+  `photography.ts`, an empty slot rendered through `Photo` shows a plain tonal block
+  (`--ph-1`…`--ph-4`) at the slot's ratio, hidden from assistive technology. No
+  imagery, stock, illustration, text or generated content. Today they fill the hero and
+  the service gallery on the homepage and /services. Service pages keep their
+  typographic compositions. Replace them with Ellie's photographs, or turn the switch
+  off, before launch.
+- With placeholders off, a missing photograph changes the composition; nothing is
+  drawn in its place, and no paragraphs are added to compensate.
+- The only approved photograph today is Ellie's portrait (homepage About and /about).
+  See PHOTOGRAPHY_GUIDE.md for the shot list.
 
 ## 12. Motion
 
@@ -215,20 +259,11 @@ link underline, button press. 120–500ms with `cubic-bezier(0.2, 0, 0, 1)`. Not
 continuous, no parallax or scroll effects. `prefers-reduced-motion` makes every change
 instant.
 
-## 12.5 The loop line (section divider)
+## 12.5 Section dividers
 
-Ellie's own hand-drawn loop line, added at her instruction on 2026-12-19. She drew it
-and chose to use it here; it is the site's one shared element with her other work
-(CLAUDE.md, Independence). **Use the drawing exactly as supplied** (`public/loop-line.svg`,
-1440 × 120, its own ink-texture filter): never redraw, smooth, simplify or substitute it.
-
-- Where: between two plain (paper) sections, replacing the hairline, and between the
-  homepage hero and Services. Never on a colored band, inside a section, or between a
-  plain section and a band (the color change already divides them).
-- How: a full-width `::before` that bleeds off both edges, colored through a CSS mask
-  (`--loop-color`, currently `--ink`), height `--loop-height` (60 → 120px), cropped
-  with `cover` so the loops keep their drawn proportions at every width.
-- Decorative only: invisible to assistive technology; no motion.
+Ellie's hand-drawn loop line was removed at her instruction on 2026-12-19 ("remove the
+decorative looping divider entirely"). Two plain sections in a row are divided by a
+single 1px hairline (§5). Don't reintroduce a decorative divider.
 
 ## 13. Accessibility
 
@@ -261,5 +296,4 @@ Write down which existing pattern almost works and why it doesn't, which referen
 supports the change, that it breaks nothing in §14, and its mobile composition. Then add
 it here in the same change.
 
-*Last revised: 2026-12-19 (redesign; editorial revision with About rebuilt as portrait
-plus biography; Investment page revised for discretion).*
+*Last revised: 2026-12-19 (homepage rebuilt as an editorial introduction: photographic gallery, serif wordmark, no loop line or announcement bar; /about, /services and /questions added; temporary placeholder photographs).*

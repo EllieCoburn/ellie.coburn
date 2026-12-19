@@ -3,26 +3,30 @@
  * Keep it short: each section has one job, and service detail lives on service pages.
  */
 export const hero = {
-  /** The principal editorial statement. Plain: no italic word. */
+  /** The principal editorial statement and the page's h1. */
   statement: "In Service of Family Life",
-  supporting: "Private caregiving, educational consultation, and household services for individuals and families throughout San Diego.",
-  /** Shown under the hero photograph of Ellie (never on top of it). */
-  caption: "Ellie Coburn, M.Ed., PCD(DONA). Postpartum doula, early childhood educator, and family care professional.",
-  /** Beside the statement when there is no hero photograph: who Ellie is, in brief. */
-  introduction: {
-    name: "Ellie Coburn, M.Ed., PCD(DONA)",
-    text: "Postpartum doula and early childhood educator with nearly a decade of experience caring for children and supporting families.",
-    linkLabel: "View Experience & Qualifications",
-    href: "#about",
-  },
+  supporting: "Private caregiving, consultation, and household support throughout San Diego.",
   primaryCta: { label: "Explore Services", href: "#services" },
-  secondaryCta: { label: "Contact Ellie", href: "/inquire" },
+};
+
+/** Homepage About introduction: the first sentence of Ellie's biography and a link to /about. */
+export const aboutIntro = {
+  linkLabel: "Read Full Biography",
+  href: "/about",
 };
 
 export const servicesIntro = {
   heading: "Services",
+  /** Shown on /services only; the homepage gallery carries the heading alone. */
   intro: "Each service can be booked on its own or combined with others in a single arrangement.",
-  linkLabel: "View Details",
+};
+
+/** The homepage's closing section: current availability and the inquiry action. */
+export const homeInquiry = {
+  heading: "Inquiries & Availability",
+  text: "Share a few details about your household and the support you're considering, and I'll be in touch.",
+  ctaLabel: "Inquire About Services",
+  investmentLabel: "View Investment Details",
 };
 
 export const arrangementsIntro = {

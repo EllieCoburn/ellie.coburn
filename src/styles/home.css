@@ -3,11 +3,11 @@
 /* ── 1. Hero ───────────────────────────────────────────────── */
 
 .hero {
-  padding-block: var(--s-6) 0;
+  padding-block: var(--s-6) var(--section);
 }
 .hero__grid {
   display: grid;
-  gap: var(--s-8) var(--gutter);
+  gap: var(--s-7) var(--gutter);
 }
 .hero__text {
   display: flex;
@@ -18,75 +18,30 @@
   max-width: 9.5em;
 }
 .hero__supporting {
-  max-width: 27em;
+  max-width: 24em;
   text-wrap: balance;
   color: var(--ink);
 }
 .hero__actions {
-  margin-top: var(--s-4);
-}
-.hero__caption {
   margin-top: var(--s-3);
-  font-size: var(--t-small);
-  color: var(--muted);
 }
-/* Without a hero photograph: a short introduction beside the statement. */
-.hero__intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--s-3);
-  max-width: 26em;
-  padding-top: var(--s-5);
-  border-top: 2px solid var(--ink);
-}
-.hero__intro-name {
-  font-size: var(--t-card);
-  font-weight: 620;
-  font-stretch: 85%;
-}
-.hero__intro .link {
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  font-weight: 500;
-}
-/* Photo crops are set here rather than inline because they change by breakpoint.
-   !important overrides the Photo component's inline aspect-ratio. */
+/* Photo crops change by breakpoint; !important overrides the inline aspect-ratio. */
 .hero__photo {
-  aspect-ratio: 4 / 5 !important;
+  aspect-ratio: 1 / 1 !important;
 }
 
-/* Mobile (DESIGN.md §10): statement, line, full-width buttons, then the photograph. */
+/* Mobile: statement, line, button, then the photograph edge to edge. */
 @media (max-width: 767px) {
-  .hero__actions .btn {
-    flex: 1 1 100%;
-  }
   .hero__media {
     margin-inline: calc(-1 * var(--margin));
   }
-  .hero__caption {
-    padding-inline: var(--margin);
-  }
 }
-
 @media (min-width: 768px) and (max-width: 1023px) {
-  .hero__grid {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-  }
-  .hero__text {
-    grid-column: 1 / -1;
-  }
-  .hero__media,
-  .hero__intro {
-    grid-column: 1 / -1;
-  }
   .hero__photo {
     aspect-ratio: 3 / 2 !important;
   }
 }
-
-/* Desktop: the photograph takes ~55% of the width, the text sits beside it. */
+/* Desktop: the photograph takes ~55% of the width, the statement sits beside it. */
 @media (min-width: 1024px) {
   .hero {
     padding-top: var(--s-4);
@@ -98,181 +53,229 @@
   .hero__text {
     grid-column: 1 / span 5;
     gap: var(--s-6);
-    padding-block: var(--s-7);
   }
   .hero__media {
     grid-column: 6 / -1;
   }
-  .hero--photo .hero__media {
-    grid-column: 6 / -1;
-  }
   .hero__photo {
     aspect-ratio: auto !important;
-    height: clamp(520px, calc(100svh - 190px), 820px);
+    height: clamp(500px, calc(100svh - 160px), 800px);
   }
-  /* No photograph: the statement and line on cols 1–7, the introduction on 9–12,
-     aligned to the bottom of the text. */
-  .hero:not(.hero--photo) .hero__grid {
-    align-items: end;
-  }
+  /* No photograph: the statement takes the width it needs. */
   .hero:not(.hero--photo) .hero__text {
-    grid-column: 1 / span 7;
-  }
-  .hero__intro {
-    grid-column: 9 / -1;
-    margin-bottom: var(--s-7);
-  }
-}
-@media (min-width: 1280px) {
-  .hero--photo .hero__text {
-    grid-column: 1 / span 5;
+    grid-column: 1 / span 8;
+    padding-block: var(--s-8);
   }
 }
 
-/* ── 2. Services collection ────────────────────────────────── */
+/* ── 2. Services gallery (homepage and /services) ──────────── */
 
-.collection__grid {
+.services-home {
+  padding-top: 0;
+}
+.services-home__title {
+  margin-bottom: var(--head-gap);
+}
+.gallery {
   display: grid;
-  gap: var(--s-8) var(--gutter);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-7) var(--gutter);
 }
-@media (min-width: 640px) {
-  .collection__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+/* Four columns from 1024px, two below. Tablets crop the photographs square so the
+   two-column gallery doesn't run to several screens. */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .gallery__photo {
+    aspect-ratio: 1 / 1 !important;
   }
 }
-/* Eight services: four by two on wide screens, two columns on tablets, one on phones. */
-@media (min-width: 1200px) {
-  .collection__grid {
+@media (min-width: 1024px) {
+  .gallery {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    row-gap: var(--s-9);
+    row-gap: var(--s-8);
   }
 }
-
-.svc {
-  position: relative;
+.gallery__link {
   display: flex;
   flex-direction: column;
-  padding-top: var(--s-5);
-  border-top: 2px solid var(--ink);
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
 }
-.collection__grid--photos .svc {
-  padding-top: 0;
-  border-top: 0;
+.gallery__photo {
+  margin-bottom: var(--s-4);
 }
-.svc__photo {
-  margin-bottom: var(--s-5);
+.gallery__name {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-3);
+  font-size: var(--t-card);
+  font-weight: 500;
+  line-height: 1.25;
+  text-wrap: balance;
 }
-.svc__name {
-  margin-bottom: var(--s-3);
+.gallery__name .arrow {
+  margin-left: 0;
+  margin-top: 0.4em;
 }
-.svc__link {
+.gallery__label {
   text-decoration: underline;
   text-decoration-color: transparent;
-  text-underline-offset: 0.16em;
-  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
   transition: text-decoration-color var(--dur-ui) var(--ease);
 }
-/* The whole entry is the link's hit area. */
-.svc__link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
+.gallery__link:hover .gallery__label {
+  text-decoration-color: currentColor;
 }
-.svc__link:focus-visible {
-  outline: none;
+.gallery__link:hover .arrow {
+  transform: translateX(3px);
 }
-.svc:has(.svc__link:focus-visible) {
+.gallery__link:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 6px;
 }
-.svc__summary {
-  max-width: 30em;
+@media (max-width: 419px) {
+  .gallery__name {
+    font-size: 1.0625rem;
+  }
 }
-.svc__highlights {
-  margin-top: var(--s-4);
-  font-size: var(--t-small);
-  color: var(--muted);
+/* Without photographs: a compact typographic index, name and arrow on a hairline. */
+.gallery:not(.gallery--photos) {
+  row-gap: 0;
 }
-.svc__highlights li + li {
-  margin-top: 4px;
+.gallery:not(.gallery--photos) .gallery__link {
+  padding-block: var(--s-4);
+  border-top: 1px solid var(--ink);
+  min-height: 44px;
 }
-.svc__more {
+
+/* ── 3. About introduction (homepage) ──────────────────────── */
+
+.about-home__grid {
+  display: grid;
+  gap: var(--s-7) var(--gutter);
+  align-items: center;
+}
+.about-home__media {
+  max-width: 28rem;
+}
+.about-home__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-5);
+  max-width: 34em;
+}
+.about-home__name {
+  text-wrap: balance;
+}
+.link--onward {
   display: inline-flex;
   align-items: center;
-  margin-top: auto;
-  padding-top: var(--s-5);
-  font-size: var(--t-small);
-  font-weight: 600;
+  min-height: 44px;
+  font-weight: 560;
 }
-.svc:hover .svc__link {
-  text-decoration-color: currentColor;
-}
-.svc:hover .arrow {
+.link--onward:hover .arrow {
   transform: translateX(3px);
 }
+@media (min-width: 768px) {
+  .about-home__grid--photo {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  .about-home__grid--photo .about-home__media {
+    grid-column: 1 / span 4;
+  }
+  .about-home__grid--photo .about-home__body {
+    grid-column: 5 / -1;
+  }
+}
+@media (min-width: 1024px) {
+  .about-home__grid--photo {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .about-home__grid--photo .about-home__media {
+    grid-column: 1 / span 5;
+    max-width: none;
+  }
+  .about-home__grid--photo .about-home__body {
+    grid-column: 7 / span 5;
+  }
+}
 
-/* ── 3. About ──────────────────────────────────────────────── */
+/* ── About page ────────────────────────────────────────────── */
 
-.about__grid {
+.about-page__grid {
   display: grid;
   gap: var(--s-7) var(--gutter);
   align-items: start;
 }
-.about__media {
-  max-width: 34rem;
+.about-page__media {
+  max-width: 30rem;
 }
-/* The name is set in the wordmark style (chrome.css .lockup__name). */
-.about__name {
-  font-size: var(--t-section);
-  font-weight: 620;
-  font-stretch: 85%;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
-  margin-bottom: var(--s-2);
-}
-.about__body {
+.about-page__body {
   display: flex;
   flex-direction: column;
   gap: var(--s-4);
   max-width: 40em;
 }
-.about__more {
-  margin-top: var(--s-4);
+.about-page__name {
+  margin-bottom: var(--s-3);
+  text-wrap: balance;
 }
-.about__background {
+.about-quals {
   display: grid;
   gap: var(--s-6) var(--gutter);
-  padding-block: var(--s-5) var(--s-3);
-  font-size: var(--t-small);
 }
-.about__group-title {
+.about-quals__groups {
+  display: grid;
+  gap: var(--s-6) var(--gutter);
+}
+.about-quals__group-title {
   margin-bottom: var(--s-3);
-  font-size: var(--t-small);
-  font-weight: 600;
+  color: var(--ink);
+}
+.about-quals__group li + li {
+  margin-top: 6px;
 }
 @media (min-width: 640px) {
-  .about__background {
+  .about-quals__groups {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (min-width: 768px) and (max-width: 1023px) {
-  .about__media {
-    max-width: 60%;
-  }
-}
 @media (min-width: 1024px) {
-  .about__grid--photo {
+  .about-page__grid--photo,
+  .about-quals {
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
-  .about__media {
+  .about-page__media {
     grid-column: 1 / span 5;
     max-width: none;
     position: sticky;
     top: calc(var(--header-h, 76px) + var(--s-5));
   }
-  .about__grid--photo .about__body {
+  .about-page__grid--photo .about-page__body {
     grid-column: 7 / -1;
   }
+  .about-quals__title {
+    grid-column: 1 / span 4;
+  }
+  .about-quals__groups,
+  .about-quals__actions {
+    grid-column: 5 / -1;
+  }
+}
+
+/* ── Services page ─────────────────────────────────────────── */
+
+.services-page__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  margin-bottom: var(--head-gap);
+}
+.services-page__intro {
+  max-width: 30em;
 }
 
 /* ── 4. Ways to work together ──────────────────────────────── */
@@ -417,73 +420,46 @@
   margin-bottom: var(--s-3);
 }
 
-/* ── 6. How it works, rates and inquiry ────────────────────── */
+/* ── 5. Inquiries and availability (homepage) ───────────── */
 
-.how__top {
+.home-inquiry__grid {
   display: grid;
-  gap: var(--head-gap) var(--gutter);
+  gap: var(--s-5) var(--gutter);
 }
-.steps {
-  display: grid;
-  gap: var(--s-7) var(--gutter);
-  counter-reset: step;
-}
-.step-item {
+.home-inquiry__head {
   display: flex;
   flex-direction: column;
   gap: var(--s-3);
-  padding-top: var(--s-4);
-  border-top: 1px solid var(--ink);
 }
-.step-item__num {
-  font-size: var(--t-small);
-  font-weight: 600;
-  color: #575953;
-  font-variant-numeric: tabular-nums;
+.home-inquiry__availability {
+  color: var(--ink);
 }
-.step-item p {
-  max-width: 24em;
-}
-.how__rates {
-  display: grid;
-  gap: var(--s-5) var(--gutter);
-  margin-top: var(--s-9);
-  padding-top: var(--s-7);
-  border-top: 1px solid #c9c8c2;
-}
-.how__rates-body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-4);
-  max-width: 36em;
-}
-.how__cta {
+.home-inquiry__body {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--s-3);
+  gap: var(--s-5);
+  max-width: 34em;
 }
-@media (min-width: 768px) {
-  .steps {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+.home-inquiry__body .actions {
+  align-items: center;
+}
+.home-inquiry__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 560;
 }
 @media (min-width: 1024px) {
-  .how__top,
-  .how__rates {
+  .home-inquiry__grid {
     grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
   }
-  .how__title,
-  .how__rates-title {
-    grid-column: 1 / span 4;
+  .home-inquiry__head {
+    grid-column: 1 / span 5;
   }
-  .steps {
-    grid-column: 5 / -1;
-  }
-  .how__rates-body {
-    grid-column: 5 / span 5;
-  }
-  .how__cta {
-    grid-column: 10 / -1;
+  .home-inquiry__body {
+    grid-column: 7 / span 5;
+    padding-top: var(--s-3);
   }
 }

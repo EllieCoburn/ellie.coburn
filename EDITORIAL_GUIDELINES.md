@@ -183,7 +183,7 @@ Title Case, verb first, short. The approved set:
 Explore Services · View Services · View Details · Learn More · Contact Ellie ·
 Inquire About Services · Request a Proposal · Request an Estimate · Check Availability ·
 Send Inquiry · View Experience & Qualifications · View Investment Details ·
-Return to the Homepage
+Read Full Biography · Inquire (the header button) · Return to the Homepage
 
 Never: Book Now · Buy a Package · Purchase Hours · Get a Quote.
 

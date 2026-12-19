@@ -163,30 +163,17 @@ dd {
 .section {
   padding-block: var(--section);
 }
-/* Two plain sections in a row are divided by Ellie's hand-drawn loop line
-   (DESIGN.md §12.5), full width and bleeding off both edges, with a shorter interval
-   on each side instead of stacking two full intervals. The SVG is Ellie's own artwork,
-   used unaltered as a mask so its color comes from CSS. Decorative: a pseudo-element,
-   so assistive technology ignores it. */
+/* Two plain sections in a row share one interval, divided by a hairline at the top of
+   the second section's content. */
 .section:not([class*="tone-"]):has(+ .section:not([class*="tone-"])) {
   padding-bottom: var(--section-tight);
 }
-.section:not([class*="tone-"]) + .section:not([class*="tone-"]),
-.hero + .section:not([class*="tone-"]) {
+.section:not([class*="tone-"]) + .section:not([class*="tone-"]) {
   padding-top: 0;
 }
-.section:not([class*="tone-"]) + .section:not([class*="tone-"])::before,
-.hero + .section:not([class*="tone-"])::before {
-  content: "";
-  display: block;
-  height: var(--loop-height);
-  margin-bottom: var(--section-tight);
-  background: var(--loop-color);
-  -webkit-mask: url("/loop-line.svg") center / cover no-repeat;
-  mask: url("/loop-line.svg") center / cover no-repeat;
-}
-.hero + .section:not([class*="tone-"])::before {
-  margin-top: var(--section-tight);
+.section:not([class*="tone-"]) + .section:not([class*="tone-"]) > .wrap {
+  padding-top: var(--section-tight);
+  border-top: 1px solid var(--line);
 }
 
 .tone-warm {
@@ -434,6 +421,11 @@ details[open] > summary .toggle::after {
   overflow: hidden;
   background: var(--stone);
 }
+/* Temporary placeholder photographs (DESIGN.md §11): plain tones, nothing drawn. */
+.photo--placeholder[data-tone="1"] { background: var(--ph-1); }
+.photo--placeholder[data-tone="2"] { background: var(--ph-2); }
+.photo--placeholder[data-tone="3"] { background: var(--ph-3); }
+.photo--placeholder[data-tone="4"] { background: var(--ph-4); }
 .photo img {
   width: 100%;
   height: 100%;

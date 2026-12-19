@@ -21,6 +21,14 @@ A slot with no approved image changes the composition; it never shows an empty b
 6. **Privacy in the frame.** No house numbers, street signs, school names, documents,
    screens or anything that locates a family.
 
+## Placeholders (temporary)
+
+At Ellie's request (2026-12-19), empty slots on the homepage and /services show plain
+tonal placeholder blocks while `SHOW_PHOTO_PLACEHOLDERS` is true in
+`src/content/photography.ts`. They contain no imagery. Each disappears as soon as an
+approved photograph fills its slot. Before launch, fill the remaining slots or set the
+switch to false, and the layouts fall back to their typographic compositions.
+
 ## How to add one
 
 1. Export a JPEG (sRGB, quality ~82) at the size in the table below. Next.js creates
@@ -35,7 +43,8 @@ A slot with no approved image changes the composition; it never shows an empty b
    - `permission: "approved"` **only** when written permission is on file
 4. Run `npm run check`, then `node scripts/screenshots.mjs` and look at the result.
 
-A slot shows nothing until it has a `src`, `permission: "approved"` and non-empty `alt`.
+A slot shows no photograph until it has a `src`, `permission: "approved"` and non-empty
+`alt` (until then, a placeholder or nothing; see above).
 
 ## The slots
 
@@ -44,10 +53,10 @@ today.
 
 | Slot id | Where it appears | Ratio · supply at least | Without it |
 |---|---|---|---|
-| `hero` | Homepage hero, ~55% of the first screen | landscape, 3:2 · 3000×2000 (cropped 5:4 desktop, 4:5 phone) | Statement plus a short text introduction to Ellie |
-| `ellie-portrait` | About, left column | 4:5 crop · 1333×2000. **In use** (approved 2026-12-19) | Biography spans the width |
+| `hero` | Homepage hero, ~55% of the first screen | landscape, 3:2 · 3000×2000 (cropped tall on desktop, 3:2 tablet, square phone) | The statement alone |
+| `ellie-portrait` | Homepage About and /about, left column | 4:5 crop · 1333×2000. **In use** (approved 2026-12-19) | Text spans the width |
 | `ellie-at-work` | Reserved | 4:5 · 1600×2000 | Not placed |
-| `{service}-card` ×6 | Homepage services collection | 4:5 · 1600×2000 | Typographic entries |
+| `{service}-card` ×8 | Homepage and /services gallery | 4:5 · 1600×2000 (square on tablets) | Compact typographic index |
 | `{service}-opening` ×6 | Service page introduction, right column | 4:3 · 2400×1800 | "What's Included" index |
 | `postpartum-feature` | Postpartum "Planning Overnight Care" band | 4:5 · 1600×2000 | Text only |
 | `housekeeping-feature` | Housekeeping "Deep Cleaning" band | 4:5 · 1600×2000 | Text and list |

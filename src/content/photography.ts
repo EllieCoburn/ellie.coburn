@@ -124,6 +124,16 @@ export const photos: PhotoSlot[] = [
   ),
 ];
 
+/**
+ * Placeholder photographs (Ellie's instruction, 2026-12-19: "I will add photos later,
+ * just put placeholder photos"). While true, a slot without an approved photograph
+ * shows a plain tonal block at the slot's ratio, so the photographic composition can be
+ * reviewed. Placeholders contain no imagery and nothing generated, and are hidden from
+ * assistive technology. Set to false before launch if any slot is still empty: each
+ * layout then falls back to its compact typographic composition (DESIGN.md §11).
+ */
+export const SHOW_PHOTO_PLACEHOLDERS = true;
+
 export type ApprovedPhoto = PhotoSlot & { src: string };
 
 /** Returns the photo only if it has a file, approved permission and alt text. */
@@ -132,4 +142,9 @@ export function getPhoto(id: string | undefined): ApprovedPhoto | null {
   const p = photos.find((x) => x.id === id);
   if (!p || !p.src || p.permission !== "approved" || !p.alt.trim()) return null;
   return p as ApprovedPhoto;
+}
+
+/** True when the slot will show something: an approved photograph or a placeholder. */
+export function hasPicture(id: string | undefined): boolean {
+  return !!getPhoto(id) || (!!id && SHOW_PHOTO_PLACEHOLDERS && photos.some((x) => x.id === id));
 }

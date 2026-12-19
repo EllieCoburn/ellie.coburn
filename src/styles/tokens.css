@@ -6,8 +6,12 @@
   --warm: #f4f3ef; /* warm white band (About, feature bands) */
   --stone: #eae9e5; /* natural stone band (How it works, inquiry) */
   --line: #dad9d3; /* hairlines, decorative only */
-  --loop-color: var(--ink); /* the hand-drawn loop line between sections */
-  --loop-height: clamp(3.75rem, 8.4vw, 7.5rem); /* 60 → 120px, as drawn (12:1) */
+  /* Placeholder photographs only (DESIGN.md §11). Removed with the placeholders once
+     Ellie's photographs are supplied; never used for anything else. */
+  --ph-1: #E3E1DA;
+  --ph-2: #D8D5CC;
+  --ph-3: #D3D5CB;
+  --ph-4: #E8E3D9;
   --field-line: #8c8e87; /* form field borders, 3.2:1 */
   --ink: #292a28; /* soft graphite: text, 14:1 */
   --charcoal: #20211f; /* deep charcoal: buttons, footer */
@@ -21,6 +25,8 @@
   --btn-hover: #3b3d38;
 
   /* Type (DESIGN.md §4). One family: Instrument Sans, variable weight and width. */
+  /* The wordmark only (DESIGN.md §2). */
+  --serif: var(--font-serif), Georgia, "Times New Roman", serif;
   --sans: var(--font-sans), system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --display-stretch: 92%;
 

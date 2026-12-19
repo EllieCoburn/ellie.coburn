@@ -12,13 +12,16 @@
   text-decoration: none;
   line-height: 1;
 }
+/* "Ellie Coburn" is the site's only serif (DESIGN.md §2). */
 .lockup__name {
-  font-weight: 620;
-  font-stretch: 85%;
-  letter-spacing: -0.005em;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
 }
 .lockup__descriptor {
-  font-size: 0.5em;
+  font-family: var(--sans);
+  font-size: max(0.45em, 0.9375rem);
   font-weight: 450;
   letter-spacing: 0.01em;
   color: var(--on-dark-muted);
@@ -26,7 +29,7 @@
 .lockup--header {
   min-height: 44px;
   justify-content: center;
-  font-size: 23px;
+  font-size: 25px;
 }
 .lockup--footer {
   font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
@@ -34,36 +37,8 @@
 }
 @media (min-width: 1024px) {
   .lockup--header {
-    font-size: 26px;
+    font-size: 29px;
   }
-}
-
-/* ── Availability notice (DESIGN.md §9.4) ──────────────────── */
-
-.notice {
-  background: var(--stone);
-  font-size: var(--t-label);
-  line-height: 1.35;
-}
-.notice__inner {
-  min-height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-block: 8px;
-  text-align: center;
-}
-.notice p {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px 14px;
-}
-.notice__link {
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 0.22em;
-  text-decoration-thickness: 1px;
 }
 
 /* ── Header (DESIGN.md §9.1) ───────────────────────────────── */

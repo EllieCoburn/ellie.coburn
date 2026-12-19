@@ -27,7 +27,7 @@ components (listed in §2). There is no CMS and no other copy source.
 
 ## 2. Pages and components reviewed
 
-**Routes:** `/`, the six `/services/*` pages, `/investment`, `/inquire`, `/thank-you`,
+**Routes:** `/`, `/about`, `/services`, the eight `/services/*` pages, `/investment`, `/questions`, `/inquire`, `/thank-you`,
 `/privacy`, `/terms`, 404.
 
 **Components:**
@@ -42,7 +42,7 @@ components (listed in §2). There is no CMS and no other copy source.
 **Labels hardcoded in components (reviewed and revised):**
 - Service page: "Scope of Service", "Questions", "Availability and Inquiries",
   "Related Services", "All Services", "View Details", "What's Included".
-- Header and mobile menu: "Ways to Work Together", "All Services", "Contact Ellie".
+- Header and mobile menu: About, Services, Investment, "Inquire"; submenu "Ways to Work Together", "All Services".
 - Footer column links.
 - Form step titles, field labels and status messages.
 

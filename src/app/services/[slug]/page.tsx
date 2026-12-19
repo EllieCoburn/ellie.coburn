@@ -67,7 +67,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <div className={`wrap service-intro__grid${opening ? " service-intro__grid--photo" : ""}`}>
           <div className="service-intro__text">
             <p className="crumb">
-              <Link href="/#services" className="crumb__link">
+              <Link href="/services" className="crumb__link">
                 Services
               </Link>
             </p>
@@ -182,7 +182,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               <h2 id="related-title" className="t-subsection">
                 Related Services
               </h2>
-              <Link href="/#services" className="link">
+              <Link href="/services" className="link">
                 All Services
               </Link>
             </header>

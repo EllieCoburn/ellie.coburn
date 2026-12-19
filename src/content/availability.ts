@@ -1,5 +1,6 @@
 /**
- * Availability notice: one short line above the header. Keep it under about 40 characters.
+ * Availability: one short line in the homepage "Inquiries & Availability" section and on
+ * /inquire. Keep it under about 40 characters.
  * Dates are inclusive and interpreted in America/Los_Angeles.
  * When the end date passes, the notice disappears on its own. See CONTENT_GUIDE.md §4.
  *

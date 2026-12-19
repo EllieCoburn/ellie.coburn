@@ -27,7 +27,7 @@ export function SiteHeader({
   smsHref,
 }: {
   lockup: React.ReactNode;
-  /** Items after "Services" (How It Works, and Investment / Kind Words when available). */
+  /** Items after "Services" (Investment, when rates are published). */
   items: NavItem[];
   services: NavService[];
   smsHref: string | null;
@@ -105,8 +105,7 @@ export function SiteHeader({
   useEffect(() => {
     if (!menuOpen) return;
     const toggle = toggleRef.current;
-    // The panel starts at the header's real bottom edge, which moves when the
-    // availability line above it is in view.
+    // The panel starts at the header's real bottom edge.
     const bottom = headerRef.current?.getBoundingClientRect().bottom;
     if (panelRef.current && bottom != null) panelRef.current.style.top = `${Math.max(0, bottom)}px`;
     const { overflow } = document.body.style;
@@ -166,7 +165,7 @@ export function SiteHeader({
         <nav className="nav" aria-label="Main">
           <ul className="nav__list">
             <li>
-              <Link href="/#about" className="nav__link" onClick={closeAll}>
+              <Link href="/about" className="nav__link" aria-current={pathname === "/about" ? "page" : undefined} onClick={closeAll}>
                 About
               </Link>
             </li>
@@ -207,7 +206,7 @@ export function SiteHeader({
                 className="btn btn--small btn--secondary nav__contact"
                 aria-current={pathname === "/inquire" ? "page" : undefined}
               >
-                Contact
+                Inquire
               </Link>
             </li>
           </ul>
@@ -245,10 +244,10 @@ export function SiteHeader({
             ))}
           </ul>
           <div className="submenu__more">
-            <Link href="/#arrangements" className="link" onClick={closeAll}>
+            <Link href="/services#arrangements" className="link" onClick={closeAll}>
               Ways to Work Together
             </Link>
-            <Link href="/#services" className="link" onClick={closeAll}>
+            <Link href="/services" className="link" onClick={closeAll}>
               All Services
             </Link>
           </div>
@@ -260,7 +259,7 @@ export function SiteHeader({
         <nav aria-label="Menu" className="wrap mobile-panel__inner">
           <ul className="mobile-panel__list">
             <li>
-              <Link href="/#about" className="mobile-panel__link" onClick={closeAll}>
+              <Link href="/about" className="mobile-panel__link" onClick={closeAll}>
                 About
               </Link>
             </li>
@@ -284,7 +283,12 @@ export function SiteHeader({
                   </li>
                 ))}
                 <li>
-                  <Link href="/#arrangements" onClick={closeAll}>
+                  <Link href="/services" onClick={closeAll}>
+                    All Services
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services#arrangements" onClick={closeAll}>
                     Ways to Work Together
                   </Link>
                 </li>
@@ -300,7 +304,7 @@ export function SiteHeader({
           </ul>
           <div className="mobile-panel__actions">
             <Link href="/inquire" className="btn btn--primary" onClick={closeAll}>
-              Contact Ellie
+              Inquire
             </Link>
             {smsHref && (
               <a href={smsHref} className="link">

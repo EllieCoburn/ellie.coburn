@@ -51,10 +51,8 @@ lasting personal professional identity.
   photographs, accounts, customer data, contact details, booking, payment, admin or email
   infrastructure, and never imply services are provided, insured or managed through
   Yalla. Her directorship may be mentioned in her biography without naming or linking it.
-  **One exception, by Ellie's explicit instruction (2026-12-19):** the hand-drawn loop
-  line (`public/loop-line.svg`) is her own drawing and she chose to use it here. Use it
-  exactly as drawn; never redraw, simplify or replace it. This doesn't open the door to
-  any other Yalla element.
+  The hand-drawn loop line Ellie once allowed here was removed at her instruction
+  (2026-12-19); no Yalla element is in use.
 
 ## Approved terminology
 
@@ -74,8 +72,9 @@ Doula care is nonclinical; say so in scope notes, FAQ and Terms, not in the biog
    and [`design-references/oura.md`](design-references/oura.md) before any substantial
    visual decision, and cite the section that supports it.
 3. **Preserve the established identity across all pages:** a mostly white page, one
-   sans-serif family (provisional until Ellie chooses a typeface), the name as the
-   primary typographic element, charcoal primary buttons with small radii, square
+   sans-serif family for everything (provisional until Ellie chooses a typeface) and the
+   serif Newsreader for the "Ellie Coburn" wordmark only, the name as the primary
+   typographic element, a short photographic homepage with detail on secondary pages, charcoal primary buttons with small radii, square
    photographs, Title Case headings and buttons.
 4. **Never introduce generic AI-generated design patterns.** DESIGN.md §14 lists them,
    including the retired thin-serif, beige-and-olive look, chapter numbers, eyebrows,
@@ -135,8 +134,10 @@ explicit authorization.
 - `src/app/api/inquiry/route.ts`: the only server endpoint. Resend via `fetch`, no SDK.
 - `src/styles/`: `tokens.css` (mirrors DESIGN.md), `base.css`, `chrome.css` (header,
   menus, footer), `home.css`, `service.css`, `investment.css`, `form.css`.
-- Routes: `/`, `/services/[slug]` (eight), `/investment` (Investment), `/inquire`,
-  `/thank-you`, `/privacy`, `/terms`.
+- Routes: `/`, `/about`, `/services`, `/services/[slug]` (eight), `/investment`
+  (Investment), `/questions`, `/inquire`, `/thank-you`, `/privacy`, `/terms`.
+- Placeholder photographs: `SHOW_PHOTO_PLACEHOLDERS` in `src/content/photography.ts`
+  (temporary, at Ellie's request). Replace them or switch it off before launch.
 - Fonts are self-hosted from `src/fonts/` via `next/font/local`.
 
 ## Commands
