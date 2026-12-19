@@ -7,10 +7,10 @@ export const hero = {
   statement: "In Service of Family Life",
   supporting: "Private caregiving, educational consultation, and household services for individuals and families throughout San Diego.",
   /** Shown under the hero photograph of Ellie (never on top of it). */
-  caption: "Ellie Coburn, M.Ed. Postpartum doula, early childhood educator, and family care professional.",
+  caption: "Ellie Coburn, M.Ed., PCD(DONA). Postpartum doula, early childhood educator, and family care professional.",
   /** Beside the statement when there is no hero photograph: who Ellie is, in brief. */
   introduction: {
-    name: "Ellie Coburn, M.Ed.",
+    name: "Ellie Coburn, M.Ed., PCD(DONA)",
     text: "Postpartum doula and early childhood educator with nearly a decade of experience caring for children and supporting families.",
     linkLabel: "View Experience & Qualifications",
     href: "#about",

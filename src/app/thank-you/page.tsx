@@ -21,7 +21,7 @@ export default function ThankYouPage() {
         <h1 className="t-page">{s.heading}</h1>
         <p className="t-lead">{s.body}</p>
         <p className="muted">{s.note}</p>
-        <p>Warmly,<br />Ellie Coburn, M.Ed.</p>
+        <p>Warmly,<br />Ellie Coburn, M.Ed., PCD(DONA)</p>
         <Link href="/" className="btn btn--secondary">
           Return to the Homepage
         </Link>

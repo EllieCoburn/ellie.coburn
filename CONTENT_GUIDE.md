@@ -22,7 +22,7 @@ service copy). Headings and buttons use Title Case; body text and lists use sent
 
 ## 1. Identity and homepage copy
 
-- `site.ts`: name, descriptor, location, email signature ("Ellie Coburn, M.Ed."), the
+- `site.ts`: name, descriptor, location, email signature ("Ellie Coburn, M.Ed., PCD(DONA)"), the
   professional identity used in structured data, the public URL (from
   `NEXT_PUBLIC_SITE_URL`) and `copyrightStartYear`. Also the service-area copy.
   `radiusMiles` (20) is an internal guide and stays unpublished. Never add an address,

@@ -10,7 +10,7 @@ export const site = {
   region: "CA",
   country: "US",
   /** Shown in emails and signatures. */
-  signature: "Ellie Coburn, M.Ed.",
+  signature: "Ellie Coburn, M.Ed., PCD(DONA)",
   professionalIdentity:
     "A San Diego-based postpartum doula, early childhood educator, and family care professional providing postpartum care, childcare, housekeeping, home organization, meal preparation, and family concierge services.",
   /** Public URL. Set NEXT_PUBLIC_SITE_URL in the environment; this is the fallback. */

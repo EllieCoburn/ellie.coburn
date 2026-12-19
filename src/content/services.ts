@@ -109,7 +109,7 @@ export const services: Service[] = [
     summary: "Private childcare for infants and children, occasional or recurring, including evenings, weekends, and overnights.",
     highlights: ["Newborn and infant care", "Toddlers through school age", "Evening, weekend, and overnight care", "Travel and event childcare"],
     seo: {
-      title: "Private Infant Care & Childcare in San Diego | Ellie Coburn, M.Ed.",
+      title: "Private Infant Care & Childcare in San Diego | Ellie Coburn, M.Ed., PCD(DONA)",
       description:
         "Private infant care and childcare in San Diego from an early childhood educator with an M.Ed.: occasional, recurring, evening, weekend, and overnight care.",
     },
@@ -510,7 +510,7 @@ export const services: Service[] = [
     seo: {
       title: "Private Family Consultation & Parent Education in San Diego | Ellie Coburn",
       description:
-        "Individualized educational consultations with Ellie Coburn, M.Ed., covering infant care, early childhood development, childcare selection, and family organization.",
+        "Educational consultations with Ellie Coburn, M.Ed., PCD(DONA), on infant care, early childhood development, childcare selection, and family organization.",
     },
     // Ellie's wording (2026-12-19). She offers consultations in the home and virtually
     // (confirmed 2026-12-19; answered in the FAQ). Virtual consultations are open to

@@ -4,9 +4,9 @@
  */
 export const seo = {
   home: {
-    title: "Ellie Coburn, M.Ed. | Postpartum Care, Childcare & Household Services in San Diego",
+    title: "Ellie Coburn, M.Ed., PCD(DONA) | Postpartum Care, Childcare & Household Services in San Diego",
     description:
-      "Postpartum care, childcare, household services, family consultation, and end-of-life and bereavement support in San Diego from Ellie Coburn, M.Ed.",
+      "Postpartum care, childcare, household services, family consultation, and end-of-life and bereavement support in San Diego from Ellie Coburn, M.Ed., PCD(DONA).",
   },
   investment: {
     title: "Investment for Family Care Services in San Diego | Ellie Coburn",

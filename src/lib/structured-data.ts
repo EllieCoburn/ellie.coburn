@@ -16,7 +16,7 @@ export function personSchema() {
     "@id": `${site.url}/#ellie`,
     name: site.name,
     description: site.professionalIdentity,
-    honorificSuffix: "M.Ed.",
+    honorificSuffix: "M.Ed., PCD(DONA)",
     jobTitle: "Postpartum doula, early childhood educator, and family care professional",
     url: site.url,
     homeLocation: { "@type": "City", name: site.city, address: { "@type": "PostalAddress", addressLocality: site.city, addressRegion: site.region, addressCountry: site.country } },

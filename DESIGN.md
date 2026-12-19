@@ -34,7 +34,7 @@ environment's network policy and have **not** been reviewed.
 - "Ellie Coburn" in the site typeface, weight 620, width 85%, slight negative tracking.
   Header 23px (mobile) / 26px (desktop). Footer `clamp(28px, …, 40px)` with the
   descriptor "In Service of Family Life" beneath it.
-- The same wordmark style sets the About heading "Ellie Coburn, M.Ed." and the hero
+- The same wordmark style sets the About heading "Ellie Coburn, M.Ed., PCD(DONA)" and the hero
   introduction name. The name is the brand's primary typographic element.
 - The descriptor appears in the footer, the hero statement and metadata only.
 

@@ -11,7 +11,7 @@ Established 2026-12-19 from Ellie's copywriting and positioning brief.
 
 ## 1. Professional identity
 
-- **Name and designation:** Ellie Coburn, M.Ed.
+- **Name and designation:** Ellie Coburn, M.Ed., PCD(DONA)
 - **Brand descriptor:** In Service of Family Life. This is the site's one editorial
   statement. Don't add slogans or philosophies around it.
 - **Who she is:** a San Diego-based postpartum doula, early childhood educator and family
@@ -26,8 +26,10 @@ Established 2026-12-19 from Ellie's copywriting and positioning brief.
 Publish only from this list. Use it selectively: the site isn't a résumé. Ellie
 restated her credentials on 2026-12-19; the About section uses her wording.
 
-**Designation:** Ellie Coburn, M.Ed., PCD(DONA) (the About heading). Elsewhere the
-signature stays "Ellie Coburn, M.Ed." unless she asks otherwise.
+**Designation:** Ellie Coburn, M.Ed., PCD(DONA), everywhere her full name appears with
+credentials: the About heading, hero introduction, email and thank-you signatures,
+page titles, metadata and structured data (Ellie, 2026-12-19). The header and footer
+wordmark stays "Ellie Coburn".
 
 **Academic background**
 - Master of Education in Early Childhood Education
@@ -270,7 +272,7 @@ the type of assistance you're seeking.
 I appreciate you taking the time to contact me.
 
 Warmly,
-Ellie Coburn, M.Ed.
+Ellie Coburn, M.Ed., PCD(DONA)
 In Service of Family Life
 ```
 
