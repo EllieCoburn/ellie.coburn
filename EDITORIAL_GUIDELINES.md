@@ -224,9 +224,9 @@ her personal motivation and history are stated.
 > Credentialing and maintain current certifications in CPR, Basic Life Support, and
 > First Aid.
 >
-> My professional background includes extensive experience in newborn and infant care,
-> private childcare, and the ownership and administration of successful early childhood
-> programs.
+> My professional background encompasses newborn and infant care, private childcare,
+> household management, and the ownership and administration of successful early
+> childhood programs.
 >
 > Since becoming a foster parent in 2017, I have welcomed more than 25 placements into my
 > home, many of whom were infants coming directly from the Neonatal Intensive Care Unit
