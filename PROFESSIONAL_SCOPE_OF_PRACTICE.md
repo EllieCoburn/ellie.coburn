@@ -98,15 +98,16 @@ Experience statements use only the verified list in EDITORIAL_GUIDELINES.md §2.
 ### 04 Organization (Status A)
 
 - **Permitted:** organizing spaces, wardrobes, papers the family provides; donation
-  preparation only with approval.
+  preparation only with approval. Kitchen and pantry organization moved to Kitchen &
+  Pantry (2026-12-19).
 - **Outside scope:** discarding or donating without approval; acting for an estate;
   valuing items.
 - **Regulatory considerations:** none identified beyond §4.
 
 ### 05 Kitchen & Pantry (Status A; "Nourishment" until 2026-12-19)
 
-- **Permitted:** meal planning to the family's stated preferences and in-home meal
-  preparation.
+- **Permitted:** meal planning to the family's stated preferences, in-home meal
+  preparation, grocery shopping, and pantry, refrigerator and cabinet organization.
 - **Outside scope:** medical or therapeutic diets, allergen-free guarantees, nutrition
   advice for a medical condition, food sold or prepared outside the client's kitchen.
 - **Regulatory considerations:** California restricts dietetics and medical nutrition

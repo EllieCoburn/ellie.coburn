@@ -285,12 +285,12 @@ export const services: Service[] = [
     name: "Organization",
     title: "Home Organization",
     published: true,
-    summary: "Home organization for kitchens, pantries, closets, nurseries, playrooms, and entire homes.",
-    highlights: ["Kitchens and pantries", "Nurseries and children's spaces", "Wardrobes and linen closets", "Moves and household transitions"],
+    summary: "Home organization for closets, nurseries, playrooms, and entire homes.",
+    highlights: ["Whole-home organization", "Nurseries and children's spaces", "Wardrobes and linen closets", "Moves and household transitions"],
     seo: {
       title: "Home Organization in San Diego | Ellie Coburn",
       description:
-        "Home organization in San Diego for kitchens, pantries, nurseries, playrooms, wardrobes, and linen closets, plus packing, unpacking, and household systems.",
+        "Home organization in San Diego for nurseries, playrooms, wardrobes, and linen closets, plus whole-home systems, packing, and unpacking for moves.",
     },
     intro: [
       "I provide practical home organization services with an emphasis on accessibility, efficient use of space, and systems that are manageable for the people who use them.",
@@ -319,10 +319,7 @@ export const services: Service[] = [
             items: ["Closet organization", "Seasonal wardrobe transitions", "Children's clothing inventory", "Linen storage", "Donation preparation"],
           },
           {
-            title: "Kitchen and Pantry Organization",
-            items: ["Pantry organization", "Refrigerator organization", "Cabinet organization", "Food inventory", "Supply replenishment systems"],
-          },
-          {
+            // Kitchen and pantry organization moved to Kitchen & Pantry (Ellie, 2026-12-19).
             title: "Moving and Household Transitions",
             items: ["Packing assistance", "Unpacking", "Unpacking after travel", "Establishing household systems", "Preparing for a new family member"],
           },
@@ -351,12 +348,12 @@ export const services: Service[] = [
     name: "Kitchen & Pantry",
     subtitle: "Meal Planning & In-Home Preparation",
     published: true,
-    summary: "Meal planning, grocery shopping, and in-home meal preparation for individuals and families.",
-    highlights: ["Weekly meal preparation", "Postpartum and freezer meals", "Children's lunches and snacks", "Grocery shopping"],
+    summary: "Meal planning, grocery shopping, in-home meal preparation, and kitchen and pantry organization for individuals and families.",
+    highlights: ["Weekly meal preparation", "Postpartum and freezer meals", "Pantry and refrigerator organization", "Grocery shopping"],
     seo: {
-      title: "Meal Planning & In-Home Meal Preparation in San Diego | Ellie Coburn",
+      title: "Meal Preparation & Pantry Organization in San Diego | Ellie Coburn",
       description:
-        "Meal planning, grocery shopping, and in-home meal preparation in San Diego: weekly family meals, postpartum and freezer meals, and children's lunches.",
+        "Meal planning, grocery shopping, and in-home meal preparation in San Diego, plus pantry, refrigerator, and cabinet organization for individuals and families.",
     },
     intro: [
       "I provide personalized meal planning, grocery shopping, and in-home meal preparation for individuals and families. Services are arranged around household preferences, schedules, and the number of meals required.",
@@ -364,22 +361,37 @@ export const services: Service[] = [
     ],
     sections: [
       {
-        type: "list",
-        id: "meals",
-        heading: "Meal Preparation Services",
-        items: [
-          "Personalized meal planning",
-          "Weekly meal preparation",
-          "Family-style cooking",
-          "Individual meal portions",
-          "Postpartum meal preparation",
-          "Freezer meal preparation",
-          "Children's lunches",
-          "Breakfast and snack preparation",
-          "Grocery shopping",
-          "Pantry inventory",
-          "Food storage and labeling",
-          "Kitchen cleanup",
+        type: "groups",
+        id: "kitchen-and-pantry-services",
+        heading: "Kitchen & Pantry Services",
+        categories: [
+          {
+            title: "Meal Preparation",
+            items: [
+              "Personalized meal planning",
+              "Weekly meal preparation",
+              "Family-style cooking",
+              "Individual meal portions",
+              "Postpartum meal preparation",
+              "Freezer meal preparation",
+              "Children's lunches",
+              "Breakfast and snack preparation",
+              "Grocery shopping",
+              "Kitchen cleanup",
+            ],
+          },
+          {
+            // Moved from Organization (Ellie, 2026-12-19).
+            title: "Kitchen and Pantry Organization",
+            items: [
+              "Pantry organization",
+              "Refrigerator organization",
+              "Cabinet organization",
+              "Pantry and food inventory",
+              "Food storage and labeling",
+              "Supply replenishment systems",
+            ],
+          },
         ],
       },
       {
@@ -398,8 +410,8 @@ export const services: Service[] = [
         text: "Meals are prepared in your home, with your equipment, and stored according to your preferences.",
       },
       {
-        title: "Groceries",
-        text: "Groceries are a household expense, separate from my service fee. We'll agree in advance on how they're purchased.",
+        title: "Groceries and Supplies",
+        text: "Groceries, containers, and organizing products are household expenses, separate from my service fee. We'll agree in advance on what's purchased and how. Nothing is discarded without your approval.",
       },
       {
         title: "Dietary Scope",

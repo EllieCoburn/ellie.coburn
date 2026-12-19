@@ -55,8 +55,8 @@ export const photos: PhotoSlot[] = [
     ["postpartum", "postpartum", "A newborn being held or fed; a bottle being prepared in soft daylight. Parents' faces optional"],
     ["childhood", "childhood", "A child absorbed in play on the floor, photographed from the child's height"],
     ["housekeeping", "housekeeping", "A freshly made bed with cotton linens, or a clean, lived-in kitchen in daylight"],
-    ["organization", "organization", "A pantry, wardrobe or playroom shelf in use: labeled jars, baskets, children's things within reach"],
-    ["nourishment", "nourishment", "Hands preparing vegetables at a kitchen counter; a pot on the stove; containers of prepared food"],
+    ["organization", "organization", "A wardrobe or playroom shelf in use: baskets, folded clothes, children's things within reach"],
+    ["nourishment", "nourishment", "Hands preparing vegetables at a kitchen counter; a pot on the stove; an organized pantry shelf with labeled jars"],
     ["concierge", "concierge", "Luggage being packed for a family trip, wrapped gifts, or a calendar and lists on a kitchen table"],
     ["consultation", "consultation", "Ellie and a parent in conversation at a kitchen table with notes and children's books; a calm, organized nursery or playroom shelf"],
     // No hospital, hospice, funeral or cemetery imagery, no stock grief photographs and

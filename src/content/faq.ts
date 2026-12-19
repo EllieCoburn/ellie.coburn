@@ -243,6 +243,13 @@ export const faqGroups: FaqGroup[] = [
         published: true,
       },
       {
+        id: "pantry",
+        question: "Do you organize pantries and refrigerators?",
+        answer:
+          "Yes. Pantry, refrigerator, and cabinet organization is part of Kitchen & Pantry, and it can be combined with grocery shopping or meal preparation in the same visit.",
+        published: true,
+      },
+      {
         id: "freezer",
         question: "Do you prepare freezer meals?",
         answer:

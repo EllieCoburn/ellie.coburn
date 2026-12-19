@@ -87,7 +87,7 @@ export const serviceBlocks: Record<ServiceSlug, { block: BlockId; label: string 
   ],
   housekeeping: [{ block: "daytime", label: "Housekeeping" }],
   organization: [{ block: "daytime", label: "Home Organization" }],
-  "kitchen-pantry": [{ block: "daytime", label: "Meal Preparation" }],
+  "kitchen-pantry": [{ block: "daytime", label: "Kitchen & Pantry" }],
   "family-concierge": [{ block: "daytime", label: "Family Concierge Services" }],
   // Estimated individually (Ellie, 2026-12-19): the service's own `investmentText`.
   consultation: [],
