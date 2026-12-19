@@ -58,6 +58,10 @@ export const photos: PhotoSlot[] = [
     ["organization", "organization", "A pantry, wardrobe or playroom shelf in use: labeled jars, baskets, children's things within reach"],
     ["nourishment", "nourishment", "Hands preparing vegetables at a kitchen counter; a pot on the stove; containers of prepared food"],
     ["concierge", "concierge", "Luggage being packed for a family trip, wrapped gifts, or a calendar and lists on a kitchen table"],
+    ["consultation", "consultation", "Ellie and a parent in conversation at a kitchen table with notes and children's books; a calm, organized nursery or playroom shelf"],
+    // No hospital, hospice, funeral or cemetery imagery, no stock grief photographs and
+    // nothing generated (PHOTOGRAPHY_GUIDE.md).
+    ["end-of-life", "end-of-life", "Hands sorting family photographs or letters at a table; a recipe card in handwriting; a tidy, quiet kitchen in daylight"],
   ] as const).flatMap(([id, dir, subject]) => [
     slot({
       id: `${id}-card`,

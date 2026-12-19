@@ -19,7 +19,7 @@ export const faqGroups: FaqGroup[] = [
         id: "need-baby",
         question: "Do I need to have a newborn to request services?",
         answer:
-          "No. My housekeeping, organization, meal preparation, childcare, and family concierge services are available independently of postpartum care.",
+          "No. Consultations, childcare, housekeeping, organization, meal preparation, family concierge services, and end-of-life and bereavement support are all available independently of postpartum care.",
         published: true,
       },
       {
@@ -281,6 +281,89 @@ export const faqGroups: FaqGroup[] = [
         question: "Can you take on a specific household project?",
         answer:
           "Yes. Describe the project in your inquiry and we'll discuss its scope and timing.",
+        published: true,
+      },
+    ],
+  },
+  {
+    id: "consultation",
+    title: "Consultation",
+    // Ellie's wording (2026-12-19).
+    items: [
+      {
+        id: "consultation-types",
+        question: "What types of consultations do you offer?",
+        answer:
+          "My consultations cover infant care, early childhood development, parent education, childcare selection, household organization, and practical preparation for family transitions.",
+        published: true,
+      },
+      {
+        id: "consultation-only",
+        question: "Can I request a consultation without booking ongoing care?",
+        answer: "Yes. Consultations are available independently of my hands-on caregiving and household services.",
+        published: true,
+      },
+      {
+        id: "consultation-written",
+        question: "Can you provide written recommendations?",
+        answer:
+          "Written recommendations, educational materials, comparison guides, and practical schedules can be arranged according to the scope of your consultation.",
+        published: true,
+      },
+      {
+        id: "consultation-assessment",
+        question: "Can you assess my child for a developmental condition?",
+        answer:
+          "My consultations are educational. Formal developmental assessments and diagnoses should be conducted by an appropriately qualified professional.",
+        published: true,
+      },
+      {
+        // Not confirmed: which formats Ellie offers (in your home, virtual).
+        id: "consultation-format",
+        question: "Are consultations held in person or virtually?",
+        answer: null,
+        published: false,
+      },
+    ],
+  },
+  {
+    id: "end-of-life",
+    title: "End-of-Life & Bereavement Support",
+    // Ellie's wording (2026-12-19).
+    items: [
+      {
+        id: "hospice",
+        question: "Do you provide hospice care?",
+        answer:
+          "No. I provide practical, educational, and household assistance for families experiencing serious illness and loss. Medical and hospice services remain the responsibility of the family's licensed providers.",
+        published: true,
+      },
+      {
+        id: "before-loss",
+        question: "Can you provide support before a loved one passes away?",
+        answer:
+          "Yes. Families may arrange household assistance, childcare, legacy projects, and practical family preparation during a loved one's illness.",
+        published: true,
+      },
+      {
+        id: "children-loss",
+        question: "Can you help me prepare my children for a loss?",
+        answer:
+          "I provide parents with developmentally informed educational resources and practical suggestions for communicating with children about illness, death, and changes within the family.",
+        published: true,
+      },
+      {
+        id: "grief-counseling",
+        question: "Do you provide grief counseling?",
+        answer:
+          "No. My work focuses on practical family assistance and education. I can assist with identifying appropriate professional bereavement resources.",
+        published: true,
+      },
+      {
+        id: "belongings",
+        question: "Can I request assistance with personal belongings?",
+        answer:
+          "Yes. I can assist with organizing, documenting, and preserving belongings under the direction of an appropriately authorized individual.",
         published: true,
       },
     ],

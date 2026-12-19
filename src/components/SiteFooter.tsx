@@ -28,7 +28,7 @@ export function SiteFooter() {
             {publishedServices.map((s) => (
               <li key={s.slug}>
                 <Link href={serviceHref(s.slug)} className="footer__link">
-                  {s.name}
+                  {s.navName ?? s.name}
                 </Link>
               </li>
             ))}

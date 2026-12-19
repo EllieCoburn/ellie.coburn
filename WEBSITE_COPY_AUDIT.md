@@ -209,3 +209,20 @@ signature with "San Diego, California". Notification labels aligned with the for
 8. **Contact details** (email, phone, Instagram) remain unpublished.
 9. **Hero photograph.** A landscape photograph of you at work would complete the
    first screen (PHOTOGRAPHY_GUIDE.md, shot list item 1).
+10. **Consultation and End-of-Life & Bereavement Support (added 2026-12-19):**
+    - **Consultation formats.** Do you offer consultations in the family's home,
+      virtually, or both? The form asks for a preference and says you'll confirm.
+    - **Consultation pricing.** No rate is shown; the page says you provide an estimate
+      in advance. If you'd like a published consultation rate or structure, confirm it.
+    - **Adoptive motherhood.** The brief listed "personal experience as an adoptive
+      mother" as background. Earlier guidance keeps it private, so it isn't published.
+      Confirm in writing if you want it added.
+    - **"My name should remain the principal serif element."** The site has no serif
+      while the typeface is undecided. The name stays the primary typographic element
+      in the current face.
+    - **Legacy Photography** is withheld: there's no photography offering to attach it to.
+    - **Search titles** follow the house format ("… in San Diego | Ellie Coburn") rather
+      than the brief's "… | San Diego".
+    - Everything in SERVICE_VERIFICATION_CHECKLIST.md, above all the home care question
+      (PROFESSIONAL_SCOPE_OF_PRACTICE.md §4) before offering anything directly to an
+      adult who is ill.

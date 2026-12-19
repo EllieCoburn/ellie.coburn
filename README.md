@@ -57,6 +57,7 @@ Screenshots go to `qa/screens/` (ignored by git).
 
 `/` · `/services/postpartum` · `/services/infancy-childhood` · `/services/housekeeping` ·
 `/services/organization` · `/services/nourishment` · `/services/family-concierge` ·
+`/services/consultation` · `/services/end-of-life-bereavement` ·
 `/investment` (Investment) · `/inquire` · `/thank-you` · `/privacy` · `/terms` · `/api/inquiry` (POST) ·
 `/sitemap.xml` · `/robots.txt`
 

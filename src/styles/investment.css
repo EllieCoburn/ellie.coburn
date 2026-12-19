@@ -55,3 +55,15 @@
   font-size: var(--t-card);
   line-height: 1.35;
 }
+
+/* Links to the services priced by estimate. */
+.invest-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-6);
+}
+.invest-links .link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}

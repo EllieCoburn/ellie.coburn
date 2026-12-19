@@ -23,7 +23,8 @@ export const privacy = {
       heading: "What I Collect",
       paragraphs: [
         "Only what you choose to write in the inquiry form: your name, email address, and optionally your phone number, preferred contact method, neighborhood or ZIP code, the services you're interested in, scheduling preferences, a few service-specific details, and anything you add in your own words.",
-        "The form doesn't ask for your home address, medical history, or financial information, and I'd ask you not to include them.",
+        "The form doesn't ask for your home address, medical history, or financial information, and I'd ask you not to include them. Inquiries about end-of-life and bereavement support never ask for a diagnosis, dates, the names of the people involved, or estate details.",
+        "The form isn't monitored for urgent needs, and it doesn't accept file uploads.",
       ],
     },
     {
@@ -86,7 +87,19 @@ export const terms = {
     {
       heading: "Doula Support Is Nonclinical",
       paragraphs: [
-        "My postpartum support is practical and emotional, not medical. I don't diagnose, treat, or give medical advice, and I'm not a lactation consultant, dietitian, sleep consultant, or therapist. Questions about your health, your recovery or your baby's health belong with an appropriate healthcare professional.",
+        "My postpartum support is practical and emotional, not medical. I don't diagnose, treat, or give medical advice, and I'm not a lactation consultant, dietitian, or therapist. I don't provide sleep training or guarantee sleep, feeding, or recovery outcomes. Questions about your health, your recovery or your baby's health belong with an appropriate healthcare professional.",
+      ],
+    },
+    {
+      heading: "Consultations Are Educational",
+      paragraphs: [
+        "My consultations are educational and informational in nature. They do not include medical diagnosis, psychological assessment, psychotherapy, or clinical treatment. Program research and recommendations don't guarantee admission, availability, or any outcome, and I don't provide legal or special education advice.",
+      ],
+    },
+    {
+      heading: "End-of-Life and Bereavement Support Is Nonmedical",
+      paragraphs: [
+        "My services are practical, educational, and nonmedical. I do not provide hospice care, clinical treatment, grief counseling, or legal services, and I don't provide personal care to the person who is ill. Personal belongings are handled only at the direction of the person legally authorized to make those decisions, and I don't act in any estate, executor, or financial role.",
       ],
     },
     {

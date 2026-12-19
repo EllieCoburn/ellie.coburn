@@ -12,6 +12,8 @@ export type ServiceSlug =
   | "organization"
   | "nourishment"
   | "family-concierge"
+  | "consultation"
+  | "end-of-life-bereavement"
   | "birth-support";
 
 export interface ServiceCategory {
@@ -40,6 +42,8 @@ export interface Service {
   /** Sort key only. Never displayed (DESIGN.md §10). */
   number: string;
   name: string;
+  /** Shorter name for the header, menus and footer ("End of Life"). Defaults to name. */
+  navName?: string;
   /** Page heading, when it differs from the name used in menus ("Home Organization"). */
   title?: string;
   /** A descriptive line beneath the page heading ("Meal Planning & In-Home Preparation"). */
@@ -60,6 +64,11 @@ export interface Service {
   photos: { card?: string; opening?: string };
   faqGroup?: string;
   ctaLabel: string;
+  /**
+   * The Investment paragraph on the service page when no hourly rate applies to the
+   * service (consultations and end-of-life support are estimated individually).
+   */
+  investmentText?: string;
   related: ServiceSlug[];
 }
 

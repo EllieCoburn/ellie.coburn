@@ -5,7 +5,7 @@ import { Photo, getPhoto } from "@/components/Photo";
 import { Arrow } from "@/components/Arrow";
 
 /**
- * The six services (DESIGN.md §6, pattern 2): a three-by-two collection. Each entry is
+ * The eight services (DESIGN.md §6, pattern 2): four by two on wide screens. Each entry is
  * a photograph (when approved), the name, one useful sentence and a few concrete
  * examples. The whole entry is one link. Without photographs the entries stay
  * typographic; nothing is drawn in place of a missing image.
@@ -25,7 +25,7 @@ export function ServiceCollection() {
           {publishedServices.map((s) => (
             <li key={s.slug} className="svc">
               {getPhoto(s.photos.card) && (
-                <Photo id={s.photos.card} ratio="4 / 5" sizes="(min-width: 1024px) 31vw, (min-width: 768px) 46vw, 100vw" className="svc__photo" />
+                <Photo id={s.photos.card} ratio="4 / 5" sizes="(min-width: 1200px) 23vw, (min-width: 640px) 46vw, 100vw" className="svc__photo" />
               )}
               <h3 className="t-service svc__name">
                 <Link href={serviceHref(s.slug)} className="svc__link">

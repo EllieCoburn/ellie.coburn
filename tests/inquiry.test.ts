@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { inquiryFingerprint, normalizeInquiry, validateInquiry } from "@/lib/inquiry";
 
 const opts = {
-  allowedServices: ["postpartum", "infancy-childhood", "housekeeping", "organization", "nourishment", "family-concierge"],
+  allowedServices: ["postpartum", "infancy-childhood", "housekeeping", "organization", "nourishment", "family-concierge", "consultation", "end-of-life-bereavement"],
   allowedOfferings: ["sunday-reset"],
 };
 
@@ -21,6 +21,16 @@ describe("normalizeInquiry", () => {
     expect(input.text.ppDueOrAge).toBeUndefined();
     expect(input.text.hkBedrooms).toBe("3");
     expect(input).not.toHaveProperty("evil");
+  });
+
+  it("keeps consultation and end-of-life answers only when those services are chosen", () => {
+    const raw = { services: ["consultation"], csTopic: "sleep", csFormat: "virtual", csMessage: "Naps", elTopic: "legacy", elMessage: "x" };
+    const input = normalizeInquiry(raw);
+    expect([input.csTopic, input.csFormat, input.text.csMessage]).toEqual(["sleep", "virtual", "Naps"]);
+    expect(input.elTopic).toBeUndefined();
+    expect(input.text.elMessage).toBeUndefined();
+    expect(normalizeInquiry({ ...raw, services: ["end-of-life-bereavement"] }).elTopic).toBe("legacy");
+    expect(normalizeInquiry({ ...raw, csTopic: "diagnosis" }).csTopic).toBeUndefined();
   });
 
   it("strips control characters", () => {

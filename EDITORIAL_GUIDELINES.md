@@ -54,10 +54,10 @@ client outcomes, testimonials or employment history. Academic study is not clini
 training. Never disclose details about Ellie's children, former foster placements,
 clients or family circumstances. Her adoptive motherhood is private and is not published.
 
-## 3. The six services
+## 3. The eight services
 
 Equal in importance, always in this order. Menu names are fixed; page titles may be more
-descriptive.
+descriptive. The homepage collection, form and related links use the collection name.
 
 | Menu name | Page title | Subtitle |
 |---|---|---|
@@ -67,8 +67,22 @@ descriptive.
 | Organization | Home Organization | |
 | Nourishment | Nourishment | Meal Planning & In-Home Preparation |
 | Family Concierge | Family Concierge | |
+| Consultation | Private Family Consultation & Parent Education | |
+| End of Life | End-of-Life & Bereavement Support | |
 
+The collection name for End of Life is "End-of-Life & Bereavement Support".
 Birth doula services are not offered publicly.
+
+**Consultation** is educational and informational. Say "consultation", "parent
+education", "educational guidance", "written recommendations". Never "sleep
+consultant", "coach", "therapy", "assessment" or "diagnosis" as something she provides.
+
+**End-of-life and bereavement support** is practical, educational and nonmedical, for
+the household. No sentimental marketing, no promises of healing, no grief timelines, no
+religious perspective, and no presuming how a family feels. Never "end-of-life doula",
+"death doula", "death midwife", "grief counselor", "hospice" or "palliative" as a
+description of Ellie or her work. Status B and C services are listed in
+PROFESSIONAL_SCOPE_OF_PRACTICE.md and are never described publicly.
 
 ## 4. Voice
 
@@ -135,6 +149,10 @@ paragraphs.
 - Service lists describe the scope of the practice, not guaranteed inclusions. Scope,
   priorities and time are agreed in advance; nothing is unlimited within a booking.
 - Nothing is discarded, donated or purchased without the client's approval.
+- Consultations do not include medical diagnosis, psychological assessment,
+  psychotherapy or clinical treatment. End-of-life support includes no hospice care,
+  clinical treatment, grief counseling or legal services. Ellie's two scope statements
+  (services.ts) are stated once each, in the service's "Scope of Service".
 - Put boundaries in the "Scope of Service" notes, FAQ and Terms, not in every paragraph.
 
 ## 8. Calls to action
@@ -150,7 +168,8 @@ Never: Book Now · Buy a Package · Purchase Hours · Get a Quote.
 
 Service-specific: Inquire About Postpartum Care · Inquire About Childcare ·
 Inquire About Housekeeping · Inquire About Organization ·
-Inquire About Meal Preparation · Inquire About Family Concierge Services.
+Inquire About Meal Preparation · Inquire About Family Concierge Services ·
+Inquire About a Consultation · Inquire About Support (End-of-Life & Bereavement Support).
 
 Arrangement links read "Inquire" with the arrangement's name for screen readers. Never
 "Ask about…", "Let's…", "Tell me what would feel helpful" or "Discover how I can help".
@@ -170,45 +189,58 @@ Arrangement links read "Inquire" with the arrangement's name for screen readers.
 
 ## 10. Approved biography (About section)
 
-Heading: **Ellie Coburn, M.Ed.** (set in the wordmark style). Preserve this wording.
+Heading: **Ellie Coburn, M.Ed.** (set in the wordmark style). Preserve this wording
+(revised 2026-12-19 with the Consultation and End-of-Life integration).
 
 > I am a San Diego-based postpartum doula, early childhood educator, and family care
 > professional with nearly a decade of experience supporting children and families
 > across a variety of personal and professional settings.
 >
-> My background is informed by a master's degree in Early Childhood Education, a
-> bachelor's degree in Biocultural Anthropology, and extensive hands-on experience in
-> newborn care, foster parenting, private childcare, and the ownership and administration
-> of an early childhood program.
+> I hold a master's degree in Early Childhood Education, a bachelor's degree in
+> Biocultural Anthropology, and a Certificate in Medical Humanities. My professional
+> background includes extensive experience in newborn and infant care, foster parenting,
+> private childcare, and the ownership and administration of an early childhood program.
 >
 > Throughout my career, I have developed a particular interest in whole-family care and
-> the relationship between child development, parental wellbeing, and the functioning of
-> the household.
+> the relationship between individual wellbeing, caregiving, and the functioning of the
+> household.
 >
-> My practice brings together specialized postpartum and infant care with professional
-> housekeeping, home organization, meal preparation, and household management. This
-> breadth of experience allows me to provide continuity of support as the needs of a
-> family evolve.
+> My practice brings together postpartum and childhood care, parent education, private
+> consultation, and practical household services. I also offer individualized assistance
+> to families navigating significant transitions, including serious illness and
+> bereavement.
 >
-> I approach my work with a high degree of discretion, attention to detail, and respect
-> for the individual preferences, routines, and values of every household I serve.
+> I approach my work with discretion, attention to detail, and respect for the individual
+> preferences, routines, and values of every household I serve.
+
+"Areas of Practice" in the disclosure describes what the practice covers and is kept
+separate from the Education and Professional Experience lists (qualifications).
 
 No closing quotation, sentimental conclusion, badges or statistics beneath it. Full
 credentials sit behind the "Education & Professional Experience" disclosure.
 
 ## 11. Automated email
 
-Subject "Thank you for your inquiry". Greets by first name, thanks the family, confirms
-receipt, says Ellie will be in touch, and signs off:
+Ellie's wording (2026-12-19), neutral so that it suits every service, including
+end-of-life inquiries:
 
 ```
+Subject: Your inquiry with Ellie Coburn
+
+Hi [First Name],
+
+Thank you for reaching out. I've received your inquiry and will be in touch to discuss
+the type of assistance you're seeking.
+
+I appreciate you taking the time to contact me.
+
 Warmly,
 Ellie Coburn, M.Ed.
 In Service of Family Life
-San Diego, California
 ```
 
-Never repeat what the family submitted, never promise a response time, and never send
+The notification to Ellie names only the person in its subject ("New website inquiry
+from …"), never the services. Never repeat what the family submitted, never promise a response time, and never send
 real email during development.
 
 ## 12. Before publishing any copy

@@ -2,7 +2,11 @@ import "server-only";
 import { site } from "@/content/site";
 import {
   CHOICE_LABELS,
+  CONSULT_FORMAT_LABELS,
+  CONSULT_TOPIC_LABELS,
   SUPPORT_LABELS,
+  SUPPORT_TOPIC_LABELS,
+  YES_NO_LABELS,
   type InquiryInput,
   type TextField,
 } from "./inquiry";
@@ -115,6 +119,22 @@ export function buildSections(input: InquiryInput, offeringName?: string): Secti
       ["Concierge: project", t("coProject")],
       ["Concierge: recurring or occasional", input.coRecurrence ? RECUR[input.coRecurrence] : undefined],
     );
+  if (has("consultation"))
+    details.push(
+      ["Consultation: area of inquiry", input.csTopic ? CONSULT_TOPIC_LABELS[input.csTopic] : undefined],
+      ["Consultation: preferred format", input.csFormat ? CONSULT_FORMAT_LABELS[input.csFormat] : undefined],
+      ["Consultation: preferred date", t("csDate")],
+      ["Consultation: child's age or range", t("csAges")],
+      ["Consultation: written recommendations", input.csWritten ? YES_NO_LABELS[input.csWritten] : undefined],
+      ["Consultation: topics to discuss", t("csMessage")],
+    );
+  if (has("end-of-life-bereavement"))
+    details.push(
+      ["End-of-life support: type of assistance", input.elTopic ? SUPPORT_TOPIC_LABELS[input.elTopic] : undefined],
+      ["End-of-life support: approximate timing", t("elTiming")],
+      ["End-of-life support: time to connect", t("elConnect")],
+      ["End-of-life support: notes", t("elMessage")],
+    );
   if (has("signature")) details.push(["Arrangement: priorities", t("sigPriorities")]);
   sections.push({ title: "Service-specific details", rows: details });
 
@@ -131,10 +151,14 @@ export function buildSections(input: InquiryInput, offeringName?: string): Secti
     .filter((s) => s.rows.length > 0);
 }
 
+/**
+ * The notification to Ellie. The subject names only the person: services stay in the
+ * body, so nothing sensitive (an end-of-life inquiry, for example) shows in an inbox
+ * list or a phone notification.
+ */
 export function notificationEmail(input: InquiryInput, offeringName?: string) {
   const first = input.text.firstName || "Someone";
-  const services = input.services.map((s) => CHOICE_LABELS[s]).join(", ");
-  const subject = headerSafe(`New inquiry \u2014 ${first} \u2014 ${services}`);
+  const subject = headerSafe(`New website inquiry from ${first}`);
   const sections = buildSections(input, offeringName);
 
   const text = sections
@@ -162,24 +186,24 @@ ${sections
 }
 
 /**
- * The optional acknowledgment (EDITORIAL_GUIDELINES.md §9). Never repeats what the
- * family submitted.
+ * The optional acknowledgment (EDITORIAL_GUIDELINES.md §11). Ellie's wording
+ * (2026-12-19): neutral, so it reads appropriately whichever service was requested.
+ * Never repeats what the family submitted or names the service.
  */
 export function acknowledgmentEmail(firstName: string) {
   const name = headerSafe(firstName || "there");
-  const subject = "Thank you for your inquiry";
+  const subject = "Your inquiry with Ellie Coburn";
   const paragraphs = [
     `Hi ${name},`,
-    "Thank you for reaching out and sharing a little about the services you're looking for.",
-    "I've received your inquiry and look forward to learning more about your household and discussing how I may be able to support your family.",
-    "I'll be in touch soon.",
+    "Thank you for reaching out. I've received your inquiry and will be in touch to discuss the type of assistance you're seeking.",
+    "I appreciate you taking the time to contact me.",
   ];
-  const signoff = ["Warmly,", site.signature, site.descriptor, site.location];
+  const signoff = ["Warmly,", site.signature, site.descriptor];
   const text = [...paragraphs, signoff.join("\n")].join("\n\n");
   const html = `<!doctype html><html><body style="margin:0;background:#FCFCFA;color:#292A28">
 <div style="max-width:560px;margin:0 auto;padding:44px 28px;font:400 16px/1.6 Arial,Helvetica,sans-serif">
 ${paragraphs.map((p) => `<p style="margin:0 0 18px">${escapeHtml(p)}</p>`).join("\n")}
-<p style="margin:28px 0 0">Warmly,<br>${escapeHtml(site.signature)}<br><span style="color:#5F615B">${escapeHtml(site.descriptor)}<br>${escapeHtml(site.location)}</span></p>
+<p style="margin:28px 0 0">Warmly,<br>${escapeHtml(site.signature)}<br><span style="color:#5F615B">${escapeHtml(site.descriptor)}</span></p>
 <p style="margin:32px 0 0;font-size:13px;line-height:1.5;color:#5F615B">Sending an inquiry doesn't reserve a date or create any obligation.</p>
 </div></body></html>`;
   return { subject, text, html };

@@ -24,6 +24,8 @@ export default function InquirePage() {
     contact,
     submitLabel: inquiryCopy.submit,
     reservationNote: inquiryCopy.reservationNote,
+    privacyNote: inquiryCopy.privacyNote,
+    urgentNote: inquiryCopy.urgentNote,
   };
   const direct = [
     contact.emailHref && { href: contact.emailHref, label: "Email Ellie" },

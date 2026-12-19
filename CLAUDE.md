@@ -15,11 +15,13 @@ private-client inquiries (initially for January and February 2027) and to establ
 lasting personal professional identity.
 
 - **Wordmark:** Ellie Coburn. **Descriptor:** In Service of Family Life.
-- **Six service collections, equal in importance, always in this order:**
+- **Eight services, equal in importance, always in this order:**
   01 Postpartum · 02 Infancy & Childhood · 03 Housekeeping · 04 Organization ·
-  05 Nourishment · 06 Family Concierge.
+  05 Nourishment · 06 Family Concierge · 07 Consultation · 08 End of Life
+  (End-of-Life & Bereavement Support). The numbers are sort keys; services are never
+  numbered publicly.
 - **Positioning:** an experienced, educated, highly capable professional who provides a
-  broad range of services in the home. All six services are presented as professional
+  broad range of services in the home. All eight services are presented as professional
   offerings of equal standing (EDITORIAL_GUIDELINES.md §1). She is not primarily a birth
   doula, babysitter, nanny, cleaning company, professional organizer, virtual assistant
   or lifestyle coach.
@@ -27,6 +29,17 @@ lasting personal professional identity.
 - **Deep cleaning** is performed by a trusted team of professional cleaners with Ellie
   onsite overseeing the details and working alongside (organizing, laundry, meals). Never
   present deep cleaning as work she does herself, and never call the team "partners".
+- **Professional scope (2026-12-19):** consultations are educational; end-of-life and
+  bereavement support is practical, educational and nonmedical, for the household. Never
+  describe Ellie as an end-of-life or death doula, grief counselor, sleep consultant, or
+  hospice or palliative care professional. What's public, withheld (Status B) and never
+  offered (Status C) is in [PROFESSIONAL_SCOPE_OF_PRACTICE.md](PROFESSIONAL_SCOPE_OF_PRACTICE.md);
+  open evidence items are in [SERVICE_VERIFICATION_CHECKLIST.md](SERVICE_VERIFICATION_CHECKLIST.md).
+  Both files are internal and never published. Withheld services never appear in
+  navigation, copy, form options, FAQs, metadata, structured data or client bundles.
+- **Adoptive motherhood stays private.** The 2026-12-19 integration brief listed it as
+  background; EDITORIAL_GUIDELINES.md §2 keeps it unpublished until Ellie confirms
+  otherwise.
 - **Birth doula services** are not part of the public site. They may exist only as an
   unpublished service in configuration.
 - **Independence:** this practice is entirely separate from Yalla (the early childhood
@@ -77,7 +90,8 @@ Doula care is nonclinical; say so in scope notes, FAQ and Terms, not in the biog
    explain the trade-off, and ask before departing from them.
 10. **Keep these files updated as the brand evolves:** DESIGN.md,
     EDITORIAL_GUIDELINES.md, EDITORIAL.md, this file, CONTENT_GUIDE.md,
-    PHOTOGRAPHY_GUIDE.md and WEBSITE_COPY_AUDIT.md (open owner questions).
+    PHOTOGRAPHY_GUIDE.md, WEBSITE_COPY_AUDIT.md (open owner questions),
+    PROFESSIONAL_SCOPE_OF_PRACTICE.md and SERVICE_VERIFICATION_CHECKLIST.md.
 
 ## Truthfulness and privacy (hard limits)
 
@@ -117,7 +131,7 @@ explicit authorization.
 - `src/app/api/inquiry/route.ts`: the only server endpoint. Resend via `fetch`, no SDK.
 - `src/styles/`: `tokens.css` (mirrors DESIGN.md), `base.css`, `chrome.css` (header,
   menus, footer), `home.css`, `service.css`, `investment.css`, `form.css`.
-- Routes: `/`, `/services/[slug]` (six), `/investment` (Investment), `/inquire`,
+- Routes: `/`, `/services/[slug]` (eight), `/investment` (Investment), `/inquire`,
   `/thank-you`, `/privacy`, `/terms`.
 - Fonts are self-hosted from `src/fonts/` via `next/font/local`.
 

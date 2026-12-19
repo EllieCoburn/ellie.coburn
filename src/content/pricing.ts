@@ -89,6 +89,9 @@ export const serviceBlocks: Record<ServiceSlug, { block: BlockId; label: string 
   organization: [{ block: "daytime", label: "Home Organization" }],
   nourishment: [{ block: "daytime", label: "Meal Preparation" }],
   "family-concierge": [{ block: "daytime", label: "Family Concierge Services" }],
+  // Estimated individually (Ellie, 2026-12-19): the service's own `investmentText`.
+  consultation: [],
+  "end-of-life-bereavement": [],
   "birth-support": [],
 };
 
@@ -119,6 +122,10 @@ export const investmentCopy = {
     "For families interested in establishing a more consistent schedule of support, I offer prepaid arrangements of 20 hours or more with preferential pricing. These can be structured around the anticipated needs of your household.",
     "Each arrangement can be personalized to accommodate your family's schedule, service preferences, and anticipated duration of care. Working with the same household over time allows me to learn its routines and preferences, and to provide consistent, continuous support.",
   ],
+  /** Services priced by estimate rather than by the hourly rates. */
+  estimatedHeading: "Consultation and End-of-Life Support",
+  estimatedText:
+    "Consultations and end-of-life and bereavement support are arranged individually, according to the type of assistance requested and the scope of work. I provide an estimate in advance.",
   proposalHeading: "Personalized Proposals",
   proposalText:
     "After an initial conversation about your household and the services you're considering, I'll recommend a schedule and provide a detailed proposal before anything is booked.",

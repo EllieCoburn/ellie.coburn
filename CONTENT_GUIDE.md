@@ -33,16 +33,18 @@ service copy). Headings and buttons use Title Case; body text and lists use sent
 
 ## 2. Services (`services.ts`)
 
-Six services in fixed order. Fields:
+Eight services in fixed order. Fields:
 
-- `name` (menus and the homepage collection; fixed), optional `title` (the page heading
+- `name` (the homepage collection, form and related links; fixed), optional `navName`
+  (header, menus and footer when shorter, e.g. "End of Life"), optional `title` (the page heading
   when it differs, e.g. "Home Organization") and `subtitle` (e.g. "Meal Planning &
   In-Home Preparation").
 - `summary` (one sentence, used in the collection, menus and related links) and
   `highlights` (three or four short examples).
 - `seo`, `intro` (opening paragraphs), `sections`, `notes` ("Scope of Service"),
   `photos.card` / `photos.opening`, `faqGroup`, `ctaLabel` ("Inquire About …") and
-  `related`.
+  `related`, and optional `investmentText` (the Investment paragraph for a service priced
+  by estimate rather than by the hourly rates: Consultation, End-of-Life).
 
 `sections` are rendered in order. Types: `groups` (categories, each with optional
 `description` and `items`), `feature` (a band with paragraphs and optional list or
@@ -94,7 +96,7 @@ Hourly rates (confirmed 2026-12-19), public:
 
 | Block | Rate | Minimum | Services |
 |---|---|---|---|
-| Daytime support | $55 per hour | 90 minutes | All six |
+| Daytime support | $55 per hour | 90 minutes | The six original services (not Consultation or End-of-Life, which are estimated individually) |
 | Overnight support | $62 per hour | 4 hours | Postpartum, Infancy & Childhood |
 
 **Prepaid arrangements (PRIVATE):** 5% off for 20 hours, 10% off for 40 hours, 15% off

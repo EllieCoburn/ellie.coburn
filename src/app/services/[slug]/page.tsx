@@ -150,8 +150,14 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <div className="wrap sinquire__grid">
           <div className="sinquire__rates">
             <h2 className="t-subsection">{investmentSummary.heading}</h2>
-            <InvestmentSummary blocks={blocksForService(service.slug)} text={investmentSummary.serviceText} />
-            <p className="small muted">{investmentSummary.expensesNote}</p>
+            {service.investmentText ? (
+              <p>{service.investmentText}</p>
+            ) : (
+              <>
+                <InvestmentSummary blocks={blocksForService(service.slug)} text={investmentSummary.serviceText} />
+                <p className="small muted">{investmentSummary.expensesNote}</p>
+              </>
+            )}
           </div>
           <div className="sinquire__action">
             <h2 id="inquire-title" className="t-subsection">

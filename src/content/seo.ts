@@ -6,7 +6,7 @@ export const seo = {
   home: {
     title: "Ellie Coburn, M.Ed. | Postpartum Care, Childcare & Household Services in San Diego",
     description:
-      "Postpartum care, private childcare, housekeeping, home organization, meal preparation, and family concierge services in San Diego from Ellie Coburn, M.Ed.",
+      "Postpartum care, childcare, household services, family consultation, and end-of-life and bereavement support in San Diego from Ellie Coburn, M.Ed.",
   },
   investment: {
     title: "Investment for Family Care Services in San Diego | Ellie Coburn",
@@ -16,7 +16,7 @@ export const seo = {
   inquire: {
     title: "Service Inquiries | Ellie Coburn, San Diego Family Care",
     description:
-      "Inquire about availability and investment for postpartum care, childcare, housekeeping, home organization, meal preparation, or concierge services in San Diego.",
+      "Inquire about availability and investment for family care, household services, consultation, or end-of-life and bereavement support in San Diego.",
   },
   privacy: { title: "Privacy | Ellie Coburn", description: "How information shared through the inquiry form is collected, used, and kept." },
   terms: {

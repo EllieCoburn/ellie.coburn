@@ -11,10 +11,28 @@ describe("email templates", () => {
     message: "Overnights, please.",
   });
 
-  it("builds the subject from first name and services", () => {
-    const { subject } = notificationEmail(input);
-    expect(subject).toContain("New inquiry");
-    expect(subject).toContain("Postpartum, Housekeeping");
+  it("names only the person in the subject, never the services", () => {
+    const { subject, text } = notificationEmail(input);
+    expect(subject).toBe("New website inquiry from Sam<script>");
+    expect(subject).not.toContain("Postpartum");
+    expect(text).toContain("Postpartum, Housekeeping");
+  });
+
+  it("keeps an end-of-life inquiry out of the subject and includes its details in the body", () => {
+    const eol = normalizeInquiry({
+      services: ["end-of-life-bereavement", "consultation"],
+      firstName: "Alex",
+      email: "alex@example.com",
+      elTopic: "legacy",
+      elTiming: "The next few weeks",
+      csTopic: "placement",
+      csFormat: "virtual",
+    });
+    const { subject, text } = notificationEmail(eol);
+    expect(subject).not.toMatch(/end|life|bereave|consult/i);
+    expect(text).toContain("Legacy preservation");
+    expect(text).toContain("The next few weeks");
+    expect(text).toContain("Childcare and educational placement");
   });
 
   it("escapes submitted text in HTML", () => {
@@ -31,8 +49,9 @@ describe("email templates", () => {
 
   it("acknowledgment never repeats submitted details", () => {
     const ack = acknowledgmentEmail("Sam");
-    expect(ack.subject).toBe("Thank you for your inquiry");
+    expect(ack.subject).toBe("Your inquiry with Ellie Coburn");
     expect(ack.text).toContain("Hi Sam,");
+    expect(ack.text).toContain("I've received your inquiry and will be in touch to discuss the type of assistance you're seeking.");
     expect(ack.text).not.toContain("Overnights");
     expect(ack.text).toContain("Warmly,");
   });

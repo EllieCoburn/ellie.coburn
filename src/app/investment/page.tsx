@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { seo } from "@/content/seo";
 import { investmentCopy, investmentLead, investmentSummary, publicBlocks } from "@/content/pricing";
+import { publishedServices, serviceHref } from "@/content/services";
 
 export const metadata: Metadata = {
   title: seo.investment.title,
@@ -28,6 +29,7 @@ export default function InvestmentPage() {
   const blocks = publicBlocks();
   if (blocks.length === 0) notFound();
   const c = investmentCopy;
+  const estimated = publishedServices.filter((s) => s.investmentText);
 
   return (
     <>
@@ -72,6 +74,28 @@ export default function InvestmentPage() {
           </div>
         </div>
       </section>
+
+      {estimated.length > 0 && (
+        <section className="section invest-section" aria-labelledby="estimated-title">
+          <div className="wrap invest-grid">
+            <h2 id="estimated-title" className="t-subsection invest-grid__head">
+              {c.estimatedHeading}
+            </h2>
+            <div className="invest-body">
+              <p>{c.estimatedText}</p>
+              <ul className="invest-links">
+                {estimated.map((s) => (
+                  <li key={s.slug}>
+                    <Link href={serviceHref(s.slug)} className="link">
+                      {s.title ?? s.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="section invest-section" aria-labelledby="proposal-title">
         <div className="wrap invest-grid">

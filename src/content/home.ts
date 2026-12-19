@@ -5,7 +5,7 @@
 export const hero = {
   /** The principal editorial statement. Plain: no italic word. */
   statement: "In Service of Family Life",
-  supporting: "Postpartum care, private childcare, and professional household services for families throughout San Diego.",
+  supporting: "Private caregiving, educational consultation, and household services for individuals and families throughout San Diego.",
   /** Shown under the hero photograph of Ellie (never on top of it). */
   caption: "Ellie Coburn, M.Ed. Postpartum doula, early childhood educator, and family care professional.",
   /** Beside the statement when there is no hero photograph: who Ellie is, in brief. */
@@ -49,6 +49,8 @@ export const inquiryCopy = {
   homeCta: "Inquire About Services",
   submit: "Send Inquiry",
   reservationNote: "Sending an inquiry doesn't reserve a date or create any obligation.",
+  urgentNote: "This form isn't monitored for urgent needs.",
+  privacyNote: "Please avoid including detailed medical, financial, or other sensitive information in this initial inquiry.",
   success: {
     heading: "Thank you for your inquiry.",
     body: "I've received your information and will be in touch to discuss availability and the details of your request.",

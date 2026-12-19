@@ -5,13 +5,21 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import {
   CHOICE_LABELS,
   CLEAN_TYPES,
+  CONSULT_FORMATS,
+  CONSULT_FORMAT_LABELS,
+  CONSULT_TOPICS,
+  CONSULT_TOPIC_LABELS,
   HONEYPOT_FIELD,
   LIMITS,
   POSTPARTUM_TIMING,
   RECURRENCE,
   SERVICE_CHOICES,
   SUPPORT_LABELS,
+  SUPPORT_TOPICS,
+  SUPPORT_TOPIC_LABELS,
   SUPPORT_TYPES,
+  YES_NO,
+  YES_NO_LABELS,
   normalizeInquiry,
   validateInquiry,
   type InquiryErrors,
@@ -28,6 +36,10 @@ export interface InquiryFormProps {
   contact: PublicContact;
   submitLabel: string;
   reservationNote: string;
+  /** Asks families not to include sensitive details in a first inquiry. */
+  privacyNote: string;
+  /** Says the form isn't watched for urgent needs. */
+  urgentNote: string;
   initialService?: string;
   initialOffering?: string;
 }
@@ -373,11 +385,64 @@ export function InquiryForm(props: InquiryFormProps) {
             />
           </Conditional>
         )}
+        {has("consultation") && (
+          <Conditional title="Consultation">
+            <Radios
+              name="csTopic"
+              legend="General area of inquiry"
+              options={CONSULT_TOPICS.map((t) => [t, CONSULT_TOPIC_LABELS[t]] as [string, string])}
+              value={values.csTopic}
+              onChange={(v) => set("csTopic", v)}
+            />
+            <Radios
+              name="csFormat"
+              legend="Preferred format"
+              hint="I’ll confirm which formats are available when we speak."
+              options={CONSULT_FORMATS.map((t) => [t, CONSULT_FORMAT_LABELS[t]] as [string, string])}
+              value={values.csFormat}
+              onChange={(v) => set("csFormat", v)}
+            />
+            <div className="fields fields--pair">
+              {text("csDate", "Preferred appointment date", { hint: "Optional" })}
+              {text("csAges", "Child’s age or age range", { hint: "Optional" })}
+            </div>
+            <Radios
+              name="csWritten"
+              legend="Interested in written recommendations?"
+              options={YES_NO.map((t) => [t, YES_NO_LABELS[t]] as [string, string])}
+              value={values.csWritten}
+              onChange={(v) => set("csWritten", v)}
+            />
+            {text("csMessage", "What would you like to discuss during your consultation?", { long: true, hint: "Optional" })}
+          </Conditional>
+        )}
+        {has("end-of-life-bereavement") && (
+          <Conditional title="End-of-Life & Bereavement Support">
+            <Radios
+              name="elTopic"
+              legend="Type of assistance"
+              options={SUPPORT_TOPICS.map((t) => [t, SUPPORT_TOPIC_LABELS[t]] as [string, string])}
+              value={values.elTopic}
+              onChange={(v) => set("elTopic", v)}
+            />
+            <div className="fields fields--pair">
+              {text("elTiming", "Approximate timing", { hint: "Optional. For example, “the next few weeks” or “as soon as possible.”" })}
+              {text("elConnect", "Preferred time to connect", { hint: "Optional. For example, “weekday mornings.”" })}
+            </div>
+            {text("elMessage", "Is there anything you would like me to know before I contact you?", {
+              long: true,
+              hint: `Optional. ${props.privacyNote}`,
+            })}
+          </Conditional>
+        )}
       </fieldset>
 
       {/* Closing */}
       <div className="step step--closing">
-        {text("message", "Additional information", { long: true, hint: "Please share any additional details about the services you\u2019re seeking." })}
+        {text("message", "Additional information", {
+          long: true,
+          hint: `Please share any additional details about the services you\u2019re seeking. ${props.privacyNote}`,
+        })}
         {text("heardAbout", "How did you hear about me?", { hint: "Optional" })}
       </div>
 
@@ -399,7 +464,7 @@ export function InquiryForm(props: InquiryFormProps) {
           {status === "sending" ? "Sending\u2026" : props.submitLabel}
         </button>
         <p id="inquiry-note" className="small muted">
-          {props.reservationNote}
+          {props.reservationNote} {props.urgentNote}
         </p>
       </div>
 
@@ -539,6 +604,7 @@ function Field({
 function Radios({
   name,
   legend,
+  hint,
   options,
   value,
   onChange,
@@ -546,14 +612,20 @@ function Radios({
 }: {
   name: string;
   legend: string;
+  hint?: string;
   options: [string, string][];
   value?: string;
   onChange: (v: string) => void;
   large?: boolean;
 }) {
   return (
-    <fieldset className="radios">
+    <fieldset className="radios" aria-describedby={hint ? `h-${name}` : undefined}>
       <legend className="field__label">{legend}</legend>
+      {hint && (
+        <p id={`h-${name}`} className="hint">
+          {hint}
+        </p>
+      )}
       <div className={large ? "choices" : "choices choices--compact"}>
         {options.map(([v, label]) => (
           <label key={v} className={large ? "choice" : "choice choice--compact"}>

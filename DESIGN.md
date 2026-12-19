@@ -17,7 +17,7 @@ A contemporary, clean, warm professional website: closer to a well-made consumer
 hospitality site than to a printed book. Mostly white, typographically confident,
 photography-led wherever approved photographs exist, and quick to scan.
 
-- Visitors reach the six services within the first screen.
+- Visitors reach the eight services within the first screen.
 - Information is dense enough to be useful: no viewport of empty paper, no column left
   empty beside a short heading.
 - Warmth comes from photographs and plain, specific copy, not from beige, italics or
@@ -106,8 +106,8 @@ the inquiry action → footer.
    takes about 55% of the width. Without one, the statement takes cols 1–7 and a short
    introduction (name, one sentence, "View Experience & Qualifications") sits on cols
    9–12, aligned to the bottom of the text. The portrait is **not** reused here.
-2. **Services.** A three-by-two collection: name, one-sentence summary, four
-   highlights, "View Details". With approved card photographs, each entry leads with a
+2. **Services.** Eight entries: four by two from 1200px, two columns from 640px, one
+   column below. Name, one-sentence summary, four highlights, "View Details". With approved card photographs, each entry leads with a
    4:5 photograph. Whole entry is one link. No boxes, icons, badges or numbers.
 3. **About.** Two columns on the warm band: the approved portrait (4:5) on cols 1–5,
    sticky on desktop; the name in wordmark style, the approved biography and the
@@ -179,7 +179,8 @@ dressed up), §14 (pricing tiers dressed as subscription plans).
 - **Header:** wordmark left; About · Services (submenu) · How It Works · Investment
   (only with published rates) · Kind Words (only with testimonials) · Contact (small secondary
   button). Hides on scroll down, returns on scroll up.
-- **Services submenu:** the six services with summaries in three columns, then "Ways to
+- **Services submenu:** the eight services (menu names, so "End of Life") with summaries
+  in four columns, then "Ways to
   Work Together" and "All Services". Click/Enter/Space to open, Esc and outside click to
   close.
 - **Mobile menu (<1024):** "Menu"/"Close" toggle; full-height panel below the header,

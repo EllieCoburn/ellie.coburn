@@ -62,12 +62,16 @@ Service ids in slot names: `postpartum`, `childhood`, `housekeeping`, `organizat
 1. **Hero: Ellie at work in a family home** (landscape 3:2). Kitchen counter, folding
    laundry, or with a child; face visible, natural light. The single biggest
    improvement: it completes the first screen.
-2. **Six service card images** (4:5), roughly equal weight across services:
+2. **Eight service card images** (4:5), roughly equal weight across services:
    a parent resting while Ellie holds a newborn (postpartum); a child absorbed in play,
    from the child's height (childhood); folded linens or a clean, lived-in kitchen
    (housekeeping); an unstaged, organized pantry or closet (organization); food being
    prepared on a stovetop or labeled containers (nourishment); a packed bag, a calendar
-   or gifts being wrapped (concierge).
+   or gifts being wrapped (concierge); Ellie and a parent talking at a kitchen table
+   with notes and children's books, or a calm playroom shelf (consultation); hands
+   sorting family photographs or letters, or a handwritten recipe card (end of life).
+   For end of life: no hospital, hospice, funeral or cemetery imagery, no stock grief
+   photographs, nothing generated, and no identifiable person who is ill.
 3. **Housekeeping and Postpartum openings** (4:3): the two pages families compare most.
 4. **Deep cleaning feature** (4:5): a bright clean surface, no products as props.
 5. **The remaining four openings** and the postpartum and nourishment features.

@@ -10,13 +10,13 @@
 export const about = {
   /** Set in the wordmark style. */
   heading: "Ellie Coburn, M.Ed.",
-  /** Ellie's approved biography (2026-12-19). Preserve the wording. */
+  /** Ellie's approved biography (revised 2026-12-19). Preserve the wording. */
   bio: [
     "I am a San Diego-based postpartum doula, early childhood educator, and family care professional with nearly a decade of experience supporting children and families across a variety of personal and professional settings.",
-    "My background is informed by a master's degree in Early Childhood Education, a bachelor's degree in Biocultural Anthropology, and extensive hands-on experience in newborn care, foster parenting, private childcare, and the ownership and administration of an early childhood program.",
-    "Throughout my career, I have developed a particular interest in whole-family care and the relationship between child development, parental wellbeing, and the functioning of the household.",
-    "My practice brings together specialized postpartum and infant care with professional housekeeping, home organization, meal preparation, and household management. This breadth of experience allows me to provide continuity of support as the needs of a family evolve.",
-    "I approach my work with a high degree of discretion, attention to detail, and respect for the individual preferences, routines, and values of every household I serve.",
+    "I hold a master's degree in Early Childhood Education, a bachelor's degree in Biocultural Anthropology, and a Certificate in Medical Humanities. My professional background includes extensive experience in newborn and infant care, foster parenting, private childcare, and the ownership and administration of an early childhood program.",
+    "Throughout my career, I have developed a particular interest in whole-family care and the relationship between individual wellbeing, caregiving, and the functioning of the household.",
+    "My practice brings together postpartum and childhood care, parent education, private consultation, and practical household services. I also offer individualized assistance to families navigating significant transitions, including serious illness and bereavement.",
+    "I approach my work with discretion, attention to detail, and respect for the individual preferences, routines, and values of every household I serve.",
   ],
   ctaLabel: "Education & Professional Experience",
   background: {
@@ -42,14 +42,20 @@ export const about = {
         ],
       },
       {
+        // What the practice covers. Not qualifications: those are the two lists above.
         title: "Areas of Practice",
         items: [
-          "Newborn and infant development",
+          "Newborn and infant care",
           "Postpartum family support",
+          "Early childhood development",
+          "Parent and caregiver education",
           "Developmentally responsive caregiving",
-          "Trauma-informed care",
+          "Trauma-informed caregiving",
+          "Childcare and educational research",
           "Household organization and management",
-          "Individualized family support",
+          "Family transition planning",
+          "Legacy preservation",
+          "Practical family support during illness and loss",
         ],
       },
       {

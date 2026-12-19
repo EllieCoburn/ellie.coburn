@@ -140,9 +140,10 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (min-width: 1024px) {
+/* Eight services: four by two on wide screens, two columns on tablets, one on phones. */
+@media (min-width: 1200px) {
   .collection__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     row-gap: var(--s-9);
   }
 }

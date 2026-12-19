@@ -20,7 +20,7 @@ export function personSchema() {
     jobTitle: "Postpartum doula, early childhood educator, and family care professional",
     url: site.url,
     homeLocation: { "@type": "City", name: site.city, address: { "@type": "PostalAddress", addressLocality: site.city, addressRegion: site.region, addressCountry: site.country } },
-    knowsAbout: publishedServices.map((s) => s.name),
+    knowsAbout: publishedServices.map((s) => s.title ?? s.name),
     ...(c.email ? { email: c.email } : {}),
     ...(c.instagramUrl ? { sameAs: [c.instagramUrl] } : {}),
   };

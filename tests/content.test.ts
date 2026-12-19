@@ -16,9 +16,46 @@ import { testimonials, hasKindWords } from "@/content/testimonials";
 import { contact, publicContact } from "@/content/contact";
 
 describe("content guardrails", () => {
-  it("publishes the six services in order and keeps birth support unpublished", () => {
-    expect(publishedServices.map((s) => s.number)).toEqual(["01", "02", "03", "04", "05", "06"]);
+  it("publishes the eight services in order and keeps birth support unpublished", () => {
+    expect(publishedServices.map((s) => s.number)).toEqual(["01", "02", "03", "04", "05", "06", "07", "08"]);
+    expect(publishedServices.slice(6).map((s) => s.slug)).toEqual(["consultation", "end-of-life-bereavement"]);
     expect(services.find((s) => s.slug === "birth-support")?.published).toBe(false);
+  });
+
+  it("uses Ellie's titles, calls to action and scope statements for the two new services", () => {
+    const c = publishedServices.find((s) => s.slug === "consultation")!;
+    const e = publishedServices.find((s) => s.slug === "end-of-life-bereavement")!;
+    expect([c.name, c.title, c.ctaLabel]).toEqual(["Consultation", "Private Family Consultation & Parent Education", "Inquire About a Consultation"]);
+    expect([e.navName, e.name, e.ctaLabel]).toEqual(["End of Life", "End-of-Life & Bereavement Support", "Inquire About Support"]);
+    expect(c.notes?.[0].text).toMatch(/^My consultations are educational and informational in nature\./);
+    expect(e.notes?.[0].text).toMatch(/^My services are practical, educational, and nonmedical\./);
+    // Both are estimated individually: no hourly rate is shown for them.
+    expect(blocksForService("consultation")).toEqual([]);
+    expect(blocksForService("end-of-life-bereavement")).toEqual([]);
+  });
+
+  it("publishes no withheld or excluded role or service (PROFESSIONAL_SCOPE_OF_PRACTICE.md)", () => {
+    const publicText = JSON.stringify([
+      publishedServices,
+      publishedFaqGroups,
+    ]);
+    for (const banned of [
+      /end-of-life doula/i,
+      /death doula/i,
+      /death midwife/i,
+      /grief counselor/i,
+      /sleep consultant/i,
+      /\bvigil/i,
+      /\brespite/i,
+      /legacy photography/i,
+      /companionship/i,
+      /advance directive/i,
+      /palliative/i,
+      /certified/i,
+      /\bCPR\b/,
+      /adoptive mother/i,
+    ])
+      expect(publicText).not.toMatch(banned);
   });
 
   it("gives every published service a summary, highlights, an introduction and content", () => {
@@ -83,8 +120,9 @@ describe("content guardrails", () => {
   });
 
   it("publishes no discount, package total or saving (EDITORIAL_GUIDELINES.md §13)", () => {
+    const estimated = publishedServices.map((s) => s.investmentText ?? "");
     const faqText = faqGroups.flatMap((g) => g.items).filter((i) => i.published).map((i) => `${i.question} ${i.answer ?? ""}`);
-    const publicText = [JSON.stringify(investmentCopy), JSON.stringify(investmentSummary), investmentLead(), ...faqText].join(" ");
+    const publicText = [JSON.stringify(investmentCopy), JSON.stringify(investmentSummary), investmentLead(), ...estimated, ...faqText].join(" ");
     expect(publicText).not.toMatch(/%|\bsave|saving|discount|\boff\b/i);
     expect(investmentLead()).toBe("Daytime support is offered at $55 per hour, with overnight care offered at $62 per hour.");
     // Only the two standard rates may appear as dollar figures.
