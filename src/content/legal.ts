@@ -105,7 +105,7 @@ export const terms = {
     {
       heading: "Deep cleaning",
       paragraphs: [
-        "Deep cleaning is done by the cleaning partners I work with, not by me. I'm in your home with them while they work, and the scope and arrangement for a deep clean are agreed with you in advance.",
+        "Deep cleaning is carried out by a team of professional cleaners I work alongside. I remain onsite throughout, and the scope and arrangement are agreed with you in advance.",
       ],
     },
     {

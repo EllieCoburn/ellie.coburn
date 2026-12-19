@@ -64,7 +64,7 @@ export const pricing: ServicePricing[] = [
     summary: "Based on the scope of care",
     rates: [
       { label: "Routine housekeeping", amount: null, unit: "hour", published: false },
-      { label: "Deep cleaning with partners", amount: null, unit: "project", from: true, published: false },
+      { label: "Deep cleaning", amount: null, unit: "project", from: true, published: false },
     ],
   },
   {

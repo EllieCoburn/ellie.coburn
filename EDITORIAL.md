@@ -15,10 +15,11 @@ nonjudgmental, and confident in what she can do.
 
 - **First person singular.** I, me, my. You, your family, your household. Never "we" for
   the practice, never "our team". There is no agency and no other caregiver.
-- **Deep cleaning is done by Ellie's cleaning partners, not by Ellie.** She is onsite
-  with them throughout, making sure it's done well, and uses that time for other work
-  (organizing, laundry, meals). Say "my cleaning partners"; never describe a deep clean
-  as something she does herself. Don't invent details about the partners (names,
+- **Deep cleaning is done by a team of professional cleaners, not by Ellie.** She works
+  alongside them, stays onsite to oversee the details, and uses that time for other work
+  (organizing, laundry, meals). Say "a trusted team of professional cleaners" (her
+  wording). Never say "partners" (she finds it odd) and never describe a deep clean as
+  something she does herself. Don't invent details about the team (names,
   insurance, vetting, pricing) until Ellie confirms them. Routine housekeeping, resets,
   laundry and linens remain her own work.
 - **Specific over general.** "While you're spending the afternoon with your children, I

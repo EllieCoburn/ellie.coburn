@@ -218,13 +218,13 @@ export const services: Service[] = [
     number: "03",
     name: "Housekeeping",
     published: true,
-    shortLine: "Routine housekeeping, laundry, fresh linens, and deep cleans with my cleaning partners.",
+    shortLine: "Routine housekeeping, laundry, fresh linens, and deep cleaning with a trusted team.",
     plateLine: "Clean floors, an empty sink, and a bed made with fresh linens.",
     accent: "stone",
     seo: {
       title: "Housekeeping in San Diego | Ellie Coburn",
       description:
-        "Routine housekeeping, household resets, laundry and linen care, guest preparation, and deep cleans with my cleaning partners for San Diego families.",
+        "Routine housekeeping, household resets, laundry and linen care, guest preparation, and deep cleaning with a trusted team for San Diego families.",
     },
     headline: "The pleasure of coming home.",
     intro:
@@ -283,21 +283,20 @@ export const services: Service[] = [
           },
           {
             number: "01",
-            // Deep cleaning is done by Ellie's cleaning partners, with Ellie onsite throughout.
-            // Never describe it as work she does herself (CLAUDE.md).
-            title: "Deep Cleaning with My Partners",
+            // Ellie's own wording (2026-12-19). Deep cleaning is done by a team of
+            // professional cleaners with Ellie onsite; never describe it as her own work.
+            title: "Deep Cleaning",
             description:
-              "For a deep clean, I bring in the cleaning partners I work with. I'm there with them the whole time, making sure it's done well, and while they clean I can organize, do the laundry or prepare a meal.",
+              "For more extensive cleaning needs, I work alongside a trusted team of professional cleaners. I remain onsite throughout the service to oversee the details and can simultaneously assist with home organization, laundry, meal preparation, or other household priorities.",
             items: [
-              "Kitchens in detail",
-              "Bathrooms in detail",
+              "Thorough kitchen and bathroom cleaning",
               "Showers and bathtubs",
-              "Surfaces, dusting, vacuuming and mopping",
-              "Baseboards, doors and doorframes",
+              "Dusting, vacuuming, and mopping",
+              "Baseboards, doors, and doorframes",
               "Cabinet exteriors and windowsills",
               "Mirrors and high-touch surfaces",
               "Appliance exteriors",
-              "The places that are easy to overlook",
+              "Detailed cleaning of hard-to-reach and often overlooked areas",
             ],
           },
           {

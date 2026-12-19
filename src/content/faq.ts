@@ -132,7 +132,7 @@ export const faqGroups: FaqGroup[] = [
         id: "deep-clean",
         question: "What is included in a deep clean?",
         answer:
-          "My cleaning partners do the deep cleaning, and I'm there with them throughout to make sure it's done well. While they work, I can organize, do laundry or prepare meals. A deep clean usually covers kitchens and bathrooms in detail, dusting, floors, baseboards, doors and doorframes, cabinet exteriors, windowsills, mirrors and high-touch surfaces. Oven, refrigerator and cabinet interiors can be added. We agree on the scope and the arrangement before the day.",
+          "For deep cleaning, I work alongside a trusted team of professional cleaners and remain onsite throughout to oversee the details, while I help with organization, laundry, meals or other priorities. A deep clean usually covers kitchens and bathrooms in detail, dusting, floors, baseboards, doors and doorframes, cabinet exteriors, windowsills, mirrors and high-touch surfaces. Oven, refrigerator and cabinet interiors can be added. We agree on the scope and the arrangement before the day.",
         published: true,
       },
       {

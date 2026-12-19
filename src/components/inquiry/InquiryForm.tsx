@@ -39,7 +39,7 @@ const TIMING_LABELS: Record<(typeof POSTPARTUM_TIMING)[number], string> = {
   unsure: "Not sure yet",
 };
 const CLEAN_LABELS: Record<(typeof CLEAN_TYPES)[number], string> = {
-  deep: "A deep clean with my cleaning partners",
+  deep: "Deep cleaning",
   routine: "Routine housekeeping",
   both: "Both",
   unsure: "Not sure yet",
