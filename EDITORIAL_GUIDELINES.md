@@ -32,7 +32,7 @@ page titles, metadata and structured data (Ellie, 2026-12-19). The header and fo
 wordmark stays "Ellie Coburn".
 
 **Academic background**
-- Master of Education in Early Childhood Education
+- Master of Education in Early Childhood Education, magna cum laude
 - Bachelor of Science in Biocultural Anthropology, cum laude
 - Minor in History
 - Certificate in Medical Humanities
