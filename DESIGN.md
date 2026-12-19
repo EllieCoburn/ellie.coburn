@@ -111,7 +111,7 @@ the inquiry action → footer.
    4:5 photograph. Whole entry is one link. No boxes, icons, badges or numbers.
 3. **About.** Two columns on the warm band: the approved portrait (4:5) on cols 1–5,
    sticky on desktop; the name in wordmark style, the approved biography and the
-   "Education & Professional Experience" disclosure (four short lists in two columns) on
+   "Education & Professional Qualifications" disclosure (four short lists in two columns) on
    cols 7–12. Mobile: portrait, then text. No credentials table.
 4. **Ways to Work Together.** Green band, four featured arrangements in a row, the
    rest behind "More arrangements". Each links to the inquiry form with the arrangement

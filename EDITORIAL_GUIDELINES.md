@@ -21,38 +21,55 @@ Established 2026-12-19 from Ellie's copywriting and positioning brief.
   a broad range of services in the home. Housekeeping, meal preparation, organization and
   household management have the same standing as postpartum and infant care.
 
-## 2. Credentials and background (verified by Ellie)
+## 2. Credentials and background (stated by Ellie, revised 2026-12-19)
 
-Publish only from this list. Use it selectively: the site isn't a résumé.
+Publish only from this list. Use it selectively: the site isn't a résumé. Ellie
+restated her credentials on 2026-12-19; the About section uses her wording.
 
-**Education**
+**Designation:** Ellie Coburn, M.Ed., PCD(DONA) (the About heading). Elsewhere the
+signature stays "Ellie Coburn, M.Ed." unless she asks otherwise.
+
+**Academic background**
 - Master of Education in Early Childhood Education
 - Bachelor of Science in Biocultural Anthropology, cum laude
 - Minor in History
 - Certificate in Medical Humanities
-- Additional study in psychology and anthropology
+- Associate degrees in Psychology, Anthropology, and Political Science
+
+**Credentials and certifications** (keep evidence and renewal dates on file;
+SERVICE_VERIFICATION_CHECKLIST.md)
+- Certified Postpartum Doula, DONA International (PCD(DONA))
+- Child Development Program Director Permit, California Commission on Teacher
+  Credentialing
+- CPR, Basic Life Support (BLS) and First Aid certifications, current
 
 **Experience**
-- Nearly a decade of hands-on caregiving experience
-- Ownership and administration of early childhood programs (never name or link them)
-- Postpartum doula and overnight newborn care
-- Private infant and childhood care
-- Licensed resource parent since 2017
-- Care across more than 16 foster placements
-- Families with multiple children
+- Nearly a decade of supporting children and families
+- Ownership and administration of successful early childhood programs (never name or
+  link them)
+- Newborn, infant and overnight postpartum care; private childcare
+- Foster parent since 2017, with more than 25 placements, many of them infants coming
+  directly from the NICU
+- Experience supporting children with complex developmental and behavioral needs
+- Firsthand experience of foster care, adoption and family transitions, including her
+  own adoptive motherhood (published by Ellie's choice, 2026-12-19, in her biography
+  only)
 
 **Training and approaches**
-- Postpartum doula training and birth doula training (training, not certification)
-- Positive Discipline parent education
-- Developmentally appropriate practice; trauma-informed caregiving
+- Birth doula training (training, not certification)
+- Positive Discipline parent education; California mandated reporter training
+- Trauma-informed caregiving; developmentally appropriate practice; responsive infant
+  caregiving
 - RIE, Reggio Emilia and Waldorf-informed approaches ("informed by", never "trained in"
   or "certified")
 
-**Never invent or imply:** certifications, clinical qualifications, medical licenses,
-CPR/first aid, years of experience in a single service, memberships, insurance, awards,
+**Never invent or imply:** other certifications, clinical qualifications, medical
+licenses, years of experience in a single service, memberships, insurance, awards,
 client outcomes, testimonials or employment history. Academic study is not clinical
-training. Never disclose details about Ellie's children, former foster placements,
-clients or family circumstances. Her adoptive motherhood is private and is not published.
+training, and NICU-graduate care is caregiving, not nursing. Never identify a foster
+placement or disclose details about Ellie's children, clients or family circumstances
+beyond what her biography says. Don't repeat the adoption or NICU details outside the
+biography and its lists.
 
 ## 3. The eight services
 
@@ -189,45 +206,53 @@ Arrangement links read "Inquire" with the arrangement's name for screen readers.
 
 ## 10. Approved biography (About section)
 
-Heading: **Ellie Coburn, M.Ed.** (set in the wordmark style). Ellie's own wording
-(revised 2026-12-19). Preserve it exactly; it is the one place on the site where her
-personal motivation is stated.
+Heading: **Ellie Coburn, M.Ed., PCD(DONA)** (set in the wordmark style). Ellie's own
+wording (revised 2026-12-19). Preserve it exactly; it is the one place on the site where
+her personal motivation and history are stated.
 
-> I am a San Diego-based postpartum doula, early childhood educator, and family care
-> professional with nearly a decade of experience supporting children and families
-> across a variety of personal and professional settings.
+> I am a DONA International Certified Postpartum Doula, early childhood educator, and
+> family care professional based in San Diego, with nearly a decade of experience
+> supporting children and families.
 >
 > I hold a master's degree in Early Childhood Education, a bachelor's degree in
-> Biocultural Anthropology, and a Certificate in Medical Humanities. My professional
-> background includes extensive experience in newborn and infant care, foster parenting,
+> Biocultural Anthropology, and a Certificate in Medical Humanities. I also hold a Child
+> Development Program Director Permit through the California Commission on Teacher
+> Credentialing and maintain current certifications in CPR, Basic Life Support, and
+> First Aid.
+>
+> My professional background includes extensive experience in newborn and infant care,
 > private childcare, and the ownership and administration of successful early childhood
 > programs.
 >
+> Since becoming a foster parent in 2017, I have welcomed more than 25 placements into my
+> home, many of whom were infants coming directly from the Neonatal Intensive Care Unit
+> (NICU). These experiences, alongside my own journey through adoptive motherhood, have
+> profoundly shaped my understanding of child development, responsive caregiving, and the
+> importance of individualized family support.
+>
 > Throughout my career, I have developed a particular interest in whole-family care and
-> the relationship between individual wellbeing, caregiving, and the functioning of the
-> household.
+> the relationship between individual wellbeing, caregiving, and the home environment.
 >
-> While I have found tremendous fulfillment in developing and leading programs that
-> serve families on a larger scale, the work I feel most called to has always been
-> providing direct, individualized support to families within their own homes. I deeply
-> value the relationships that develop through this work and the opportunity to become
-> intimately familiar with the needs, preferences, and circumstances of each family I
-> serve.
+> While I have found tremendous fulfillment in developing and leading programs that serve
+> families on a larger scale, the work I feel most called to has always been working
+> directly with families in their homes. I particularly value the relationships that
+> develop through this work and the opportunity to provide a level of personal attention
+> and continuity that is unique to private practice.
 >
-> My private practice affords me the opportunity to bring the breadth of my education,
-> professional experience, and personal interests together in a more individualized
-> capacity. My services encompass postpartum and childhood care, parent education,
-> private consultation, and household management, as well as support for families
-> navigating significant life transitions, including serious illness and bereavement.
+> My practice brings together my professional expertise and personal passion for
+> caregiving through postpartum support, private childcare, parent education,
+> consultation, and household management. I also provide practical assistance to
+> families navigating significant life transitions, including serious illness and
+> bereavement.
 >
-> I approach my work with discretion, attention to detail, and a profound respect for
-> the trust involved in welcoming someone into your home and family life.
+> I approach my work with discretion, attention to detail, and a profound respect for the
+> trust involved in welcoming someone into your home and family life.
 
-"Areas of Practice" in the disclosure describes what the practice covers and is kept
-separate from the Education and Professional Experience lists (qualifications).
+The disclosure beneath it is "Education & Professional Qualifications", with four lists
+in Ellie's wording: Academic Background, Credentials & Certifications, Professional &
+Caregiving Experience, and Specialized Training & Approaches.
 
-No closing quotation, sentimental conclusion, badges or statistics beneath it. Full
-credentials sit behind the "Education & Professional Experience" disclosure.
+No closing quotation, sentimental conclusion, badges or statistics beneath it.
 
 ## 11. Automated email
 

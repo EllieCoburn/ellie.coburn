@@ -74,13 +74,13 @@ the browser re-checks the date. Never add counts, countdowns or "spots left".
 
 ## 5. About (`about.ts`)
 
-`heading` ("Ellie Coburn, M.Ed."), `bio` (Ellie's approved biography; preserve the
-wording), `ctaLabel` ("Education & Professional Experience"), `background.groups`
-(Education, Professional Experience, Areas of Practice, Training & Approaches) and
-`photos.portrait`. Publish only credentials listed in EDITORIAL_GUIDELINES.md §2. No
-certification claims (CPR, first aid) until verified; nothing about foster placements,
-Ellie's children, former clients or family members; never name or link the early
-childhood program she owns.
+`heading` ("Ellie Coburn, M.Ed., PCD(DONA)"), `bio` (Ellie's own biography; preserve the
+wording), `ctaLabel` ("Education & Professional Qualifications"), `background.groups`
+(Academic Background, Credentials & Certifications, Professional & Caregiving
+Experience, Specialized Training & Approaches) and `photos.portrait`. Publish only
+credentials listed in EDITORIAL_GUIDELINES.md §2, and remove a certification if it
+lapses. Nothing that identifies a foster placement, Ellie's children, former clients or
+family members; never name or link the early childhood programs she owns.
 
 ## 6. Signature Offerings (`signature-offerings.ts`)
 

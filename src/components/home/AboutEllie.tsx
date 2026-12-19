@@ -4,7 +4,7 @@ import { Photo, getPhoto } from "@/components/Photo";
 /**
  * About (DESIGN.md §6, pattern 3). Two columns: the approved portrait on the left;
  * name and designation in the wordmark style, the biography and an
- * "Education & Professional Experience" disclosure on the right. Without an approved
+ * "Education & Professional Qualifications" disclosure on the right. Without an approved
  * portrait the text takes the full width; nothing is drawn in its place.
  */
 export function AboutEllie() {

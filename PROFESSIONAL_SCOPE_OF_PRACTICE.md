@@ -50,7 +50,8 @@ Experience statements use only the verified list in EDITORIAL_GUIDELINES.md §2.
 
 - **Description:** daytime and overnight nonclinical postpartum and newborn care, with
   postpartum household assistance.
-- **Experience:** postpartum doula training; postpartum doula and overnight newborn care;
+- **Experience:** Certified Postpartum Doula, DONA International (PCD(DONA)); postpartum
+  doula and overnight newborn care;
   nearly a decade of caregiving.
 - **Permitted:** direct newborn care, feeding assistance following the family's plan,
   bottle and pump-part care, diapering and soothing, newborn care education, sibling
@@ -67,17 +68,20 @@ Experience statements use only the verified list in EDITORIAL_GUIDELINES.md §2.
 ### 02 Infancy & Childhood (Status A)
 
 - **Description:** private infant and childcare in the family's home.
-- **Experience:** private infant and childhood care; ownership and administration of an
-  early childhood programs; licensed resource parent since 2017.
+- **Experience:** private infant and childhood care; ownership and administration of
+  early childhood programs; foster parent since 2017 with more than 25 placements, many
+  of them infants coming directly from the NICU; Child Development Program Director
+  Permit (CTC); current CPR, BLS and First Aid certifications (stated by Ellie,
+  2026-12-19).
 - **Permitted:** care, play, routines, meals, outings agreed in advance.
 - **Needs verification:** transporting children (insurance and vehicle; currently
-  "arranged separately"). CPR and first aid are not claimed.
+  "arranged separately"). Certification evidence and renewal dates (checklist).
 - **Outside scope:** developmental assessment, behavioral intervention, therapy.
 - **Regulatory considerations:** a single in-home caregiver working for one family is
   generally outside child care facility licensing, but direct-hire employment rules
   (household employer, payroll) may apply. Check this.
-- **Outstanding decisions:** CPR/first aid certification (do not publish until shown);
-  transportation.
+- **Outstanding decisions:** transportation. NICU-graduate experience is caregiving,
+  not nursing: don't offer medical care of infants with ongoing medical needs.
 
 ### 03 Housekeeping (Status A)
 
@@ -217,11 +221,11 @@ question, and updates this file:
   there is none.
 - Birth doula services (`birth-support`, `published: false`)
 
-### Not published for privacy
+### Personal history
 
-- Ellie's adoptive motherhood. The integration brief listed "Personal experience as an
-  adoptive mother" as background; EDITORIAL_GUIDELINES.md §2 keeps it private. It is
-  not published until Ellie confirms otherwise in writing.
+- Ellie's adoptive motherhood, foster history (since 2017, more than 25 placements) and
+  NICU-graduate care are published in her About biography and its lists, in her own
+  words (2026-12-19). Nowhere else, and never a detail that identifies a child.
 
 ## 4. Home care (Health and Safety Code §1796.10 and following)
 

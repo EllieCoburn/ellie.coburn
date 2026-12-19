@@ -37,9 +37,13 @@ lasting personal professional identity.
   open evidence items are in [SERVICE_VERIFICATION_CHECKLIST.md](SERVICE_VERIFICATION_CHECKLIST.md).
   Both files are internal and never published. Withheld services never appear in
   navigation, copy, form options, FAQs, metadata, structured data or client bundles.
-- **Adoptive motherhood stays private.** The 2026-12-19 integration brief listed it as
-  background; EDITORIAL_GUIDELINES.md §2 keeps it unpublished until Ellie confirms
-  otherwise.
+- **Adoptive motherhood** is mentioned in the About biography only, in Ellie's own
+  words (her choice, 2026-12-19). Don't repeat it, or her foster and NICU history,
+  anywhere else, and never identify a placement.
+- **Certifications** (DONA postpartum doula, CTC Program Director Permit, CPR, BLS,
+  First Aid) are Ellie's own statements (2026-12-19). Keep evidence and renewal dates in
+  SERVICE_VERIFICATION_CHECKLIST.md, and remove a certification from the site if it
+  lapses.
 - **Birth doula services** are not part of the public site. They may exist only as an
   unpublished service in configuration.
 - **Independence:** this practice is entirely separate from Yalla (the early childhood

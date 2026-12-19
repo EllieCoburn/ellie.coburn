@@ -215,9 +215,8 @@ signature with "San Diego, California". Notification labels aligned with the for
       Consultation FAQ.
     - **Consultation pricing.** No rate is shown; the page says you provide an estimate
       in advance. If you'd like a published consultation rate or structure, confirm it.
-    - **Adoptive motherhood.** The brief listed "personal experience as an adoptive
-      mother" as background. Earlier guidance keeps it private, so it isn't published.
-      Confirm in writing if you want it added.
+    - **Adoptive motherhood.** Resolved 2026-12-19: you included it in your revised
+      biography, which is published as written.
     - **"My name should remain the principal serif element."** The site has no serif
       while the typeface is undecided. The name stays the primary typographic element
       in the current face.

@@ -22,8 +22,8 @@ retired. This file keeps only the rules below, which still apply in full.
 
 ## 2. Accuracy and honesty (hard rules)
 
-- **No invented facts:** credentials, years of experience, certifications (CPR, BLS,
-  first aid), culinary or organizing qualifications, insurance, awards, client counts,
+- **No invented facts:** credentials, years of experience, certifications beyond those
+  Ellie has stated (EDITORIAL_GUIDELINES.md §2), culinary or organizing qualifications, insurance, awards, client counts,
   ratings, addresses, phone numbers, email addresses, prices, policies, availability
   counts.
 - **No invented testimonials.** Only approved, genuine quotations with permission,
@@ -35,8 +35,9 @@ retired. This file keeps only the rules below, which still apply in full.
   health or any other outcome.
 - **No guaranteed inclusions.** Service lists describe the scope of the practice; scope,
   priorities and time are agreed in advance.
-- **No private details** about foster placements, Ellie's children, former clients or
-  her family members.
+- **No private details** about individual foster placements, Ellie's children, former
+  clients or her family members. Her biography's own general statement about fostering,
+  NICU infants and adoptive motherhood is the only exception.
 - **Independence.** The practice is Ellie's own. Her ownership and administration of
   early childhood programs may be mentioned as biography. Never name or link those
   programs, and never imply services are provided, insured or managed through them.

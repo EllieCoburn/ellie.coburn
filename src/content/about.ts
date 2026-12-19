@@ -2,71 +2,72 @@
  * Ellie's biography and background. See CONTENT_GUIDE.md §5 and
  * EDITORIAL_GUIDELINES.md §2 (approved identity and credentials).
  *
- * Rules: publish only credentials Ellie has stated; no current certification claims
- * (CPR, BLS, first aid) until verified; no details about foster placements, her
- * children, former clients or family members; never name or link the early childhood
- * program she owns.
+ * Everything here is Ellie's own wording and her own statement of her credentials
+ * (2026-12-19). Rules: publish only credentials Ellie has stated; keep certification
+ * evidence and expiry dates in SERVICE_VERIFICATION_CHECKLIST.md; never identify a
+ * foster placement, her children, former clients or family members; never name or
+ * link the early childhood programs she owns.
  */
 export const about = {
   /** Set in the wordmark style. */
-  heading: "Ellie Coburn, M.Ed.",
+  heading: "Ellie Coburn, M.Ed., PCD(DONA)",
   /** Ellie's own biography (her wording, revised 2026-12-19). Preserve it exactly. */
   bio: [
-    "I am a San Diego-based postpartum doula, early childhood educator, and family care professional with nearly a decade of experience supporting children and families across a variety of personal and professional settings.",
-    "I hold a master's degree in Early Childhood Education, a bachelor's degree in Biocultural Anthropology, and a Certificate in Medical Humanities. My professional background includes extensive experience in newborn and infant care, foster parenting, private childcare, and the ownership and administration of successful early childhood programs.",
-    "Throughout my career, I have developed a particular interest in whole-family care and the relationship between individual wellbeing, caregiving, and the functioning of the household.",
-    "While I have found tremendous fulfillment in developing and leading programs that serve families on a larger scale, the work I feel most called to has always been providing direct, individualized support to families within their own homes. I deeply value the relationships that develop through this work and the opportunity to become intimately familiar with the needs, preferences, and circumstances of each family I serve.",
-    "My private practice affords me the opportunity to bring the breadth of my education, professional experience, and personal interests together in a more individualized capacity. My services encompass postpartum and childhood care, parent education, private consultation, and household management, as well as support for families navigating significant life transitions, including serious illness and bereavement.",
+    "I am a DONA International Certified Postpartum Doula, early childhood educator, and family care professional based in San Diego, with nearly a decade of experience supporting children and families.",
+    "I hold a master's degree in Early Childhood Education, a bachelor's degree in Biocultural Anthropology, and a Certificate in Medical Humanities. I also hold a Child Development Program Director Permit through the California Commission on Teacher Credentialing and maintain current certifications in CPR, Basic Life Support, and First Aid.",
+    "My professional background includes extensive experience in newborn and infant care, private childcare, and the ownership and administration of successful early childhood programs.",
+    "Since becoming a foster parent in 2017, I have welcomed more than 25 placements into my home, many of whom were infants coming directly from the Neonatal Intensive Care Unit (NICU). These experiences, alongside my own journey through adoptive motherhood, have profoundly shaped my understanding of child development, responsive caregiving, and the importance of individualized family support.",
+    "Throughout my career, I have developed a particular interest in whole-family care and the relationship between individual wellbeing, caregiving, and the home environment.",
+    "While I have found tremendous fulfillment in developing and leading programs that serve families on a larger scale, the work I feel most called to has always been working directly with families in their homes. I particularly value the relationships that develop through this work and the opportunity to provide a level of personal attention and continuity that is unique to private practice.",
+    "My practice brings together my professional expertise and personal passion for caregiving through postpartum support, private childcare, parent education, consultation, and household management. I also provide practical assistance to families navigating significant life transitions, including serious illness and bereavement.",
     "I approach my work with discretion, attention to detail, and a profound respect for the trust involved in welcoming someone into your home and family life.",
   ],
-  ctaLabel: "Education & Professional Experience",
+  ctaLabel: "Education & Professional Qualifications",
   background: {
     groups: [
       {
-        title: "Education",
+        title: "Academic Background",
         items: [
           "Master of Education in Early Childhood Education",
           "Bachelor of Science in Biocultural Anthropology, cum laude",
           "Minor in History",
           "Certificate in Medical Humanities",
-          "Additional study in psychology and anthropology",
+          "Associate degrees in Psychology, Anthropology, and Political Science",
         ],
       },
       {
-        title: "Professional Experience",
+        // Stated by Ellie (2026-12-19). Keep copies and renewal dates on file
+        // (SERVICE_VERIFICATION_CHECKLIST.md); remove an item if it lapses.
+        title: "Credentials & Certifications",
         items: [
-          "Ownership and administration of early childhood programs",
-          "Postpartum doula and overnight newborn care",
-          "Private infant and childhood care",
-          "Licensed resource parent since 2017",
-          "Care across more than 16 foster placements",
+          "Certified Postpartum Doula \u2014 DONA International",
+          "Child Development Program Director Permit \u2014 California Commission on Teacher Credentialing",
+          "Basic Life Support (BLS) Certification",
+          "Cardiopulmonary Resuscitation (CPR) Certification",
+          "First Aid Certification",
         ],
       },
       {
-        // What the practice covers. Not qualifications: those are the two lists above.
-        title: "Areas of Practice",
+        title: "Professional & Caregiving Experience",
         items: [
-          "Newborn and infant care",
-          "Postpartum family support",
-          "Early childhood development",
-          "Parent and caregiver education",
-          "Developmentally responsive caregiving",
-          "Trauma-informed caregiving",
-          "Childcare and educational research",
-          "Household organization and management",
-          "Family transition planning",
-          "Legacy preservation",
-          "Practical family support during illness and loss",
+          "Ownership and administration of successful early childhood programs",
+          "Extensive experience in newborn, infant, and overnight postpartum care",
+          "Private childcare and individualized family support",
+          "Foster parent since 2017, with more than 25 placements",
+          "Extensive experience caring for infants following NICU discharge",
+          "Experience supporting children with complex developmental and behavioral needs",
+          "Firsthand experience navigating foster care, adoption, and family transitions",
         ],
       },
       {
-        // Training Ellie has stated. Not certifications: don't describe these as
-        // certified or current credentials until she confirms them.
-        title: "Training & Approaches",
+        title: "Specialized Training & Approaches",
         items: [
-          "Postpartum doula training",
           "Birth doula training",
           "Positive Discipline parent education",
+          "California mandated reporter training",
+          "Trauma-informed caregiving",
+          "Developmentally appropriate practice",
+          "Responsive infant caregiving",
           "RIE, Reggio Emilia, and Waldorf-informed approaches",
         ],
       },

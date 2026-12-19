@@ -43,9 +43,17 @@ Created 2026-12-19. Nothing has been confirmed yet.
       service is considered. Evidence:
 - [ ] Adult caregiving training. Required before adult companionship, respite or
       personal care. Evidence:
-- [ ] CPR / first aid certification. Not claimed anywhere until shown. Evidence:
-- [ ] Postpartum and birth doula training records (stated as training, not
-      certification). Evidence:
+Ellie stated these on 2026-12-19 and they are published in her biography. Record a
+copy and the renewal date of each; remove an item from the site if it lapses.
+
+- [ ] DONA International postpartum doula certification (PCD(DONA)): certificate,
+      renewal date, and DONA's rules on using the designation. Evidence:
+- [ ] Child Development Program Director Permit (CTC): permit number, expiry. Evidence:
+- [ ] CPR certification: card, expiry. Evidence:
+- [ ] Basic Life Support (BLS) certification: card, expiry. Evidence:
+- [ ] First Aid certification: card, expiry. Evidence:
+- [ ] California mandated reporter training: completion date. Evidence:
+- [ ] Birth doula training record (stated as training, not certification). Evidence:
 
 ## Consultation operations
 
