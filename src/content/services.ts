@@ -218,20 +218,20 @@ export const services: Service[] = [
     number: "03",
     name: "Housekeeping",
     published: true,
-    shortLine: "Deep cleaning, routine housekeeping, laundry, and the pleasure of fresh linens.",
+    shortLine: "Routine housekeeping, laundry, fresh linens, and deep cleans with my cleaning partners.",
     plateLine: "Clean floors, an empty sink, and a bed made with fresh linens.",
     accent: "stone",
     seo: {
-      title: "Housekeeping & Deep Cleaning in San Diego | Ellie Coburn",
+      title: "Housekeeping in San Diego | Ellie Coburn",
       description:
-        "Restorative deep cleaning, routine housekeeping, household resets, laundry and linen care, and guest preparation for San Diego families.",
+        "Routine housekeeping, household resets, laundry and linen care, guest preparation, and deep cleans with my cleaning partners for San Diego families.",
     },
     headline: "The pleasure of coming home.",
     intro:
       "There is something particularly lovely about walking into a home that has been freshly cared for. Clean floors, an empty sink, folded laundry, and the feeling of climbing into a bed made with fresh linens.",
     body: [
       "I genuinely enjoy the work of keeping a home. There's a particular satisfaction in tending to the details that are so easily overlooked in the middle of a busy week.",
-      "Whether you're looking for a thorough deep clean, recurring housekeeping, or a little help getting everything back in order, we'll establish what would make the greatest difference in your home.",
+      "Whether you're looking for recurring housekeeping, a little help getting everything back in order, or a deep clean, we'll establish what would make the greatest difference in your home.",
     ],
     blocks: [
       { type: "body" },
@@ -240,23 +240,6 @@ export const services: Service[] = [
         heading: "Ways I can help.",
         note: "Scope, priorities, estimated time, products and any specialized requests are agreed in advance, so you'll know what each visit includes.",
         categories: [
-          {
-            number: "01",
-            title: "Restorative Housekeeping",
-            description:
-              "A comprehensive deep clean focused on restoring freshness, cleanliness and order throughout the home.",
-            items: [
-              "Thorough kitchen cleaning",
-              "Bathroom deep cleaning",
-              "Showers and bathtubs",
-              "Surfaces, dusting, vacuuming and mopping",
-              "Baseboards, doors and doorframes",
-              "Cabinet exteriors and windowsills",
-              "Mirrors and high-touch surfaces",
-              "Appliance exteriors",
-              "The places that are easy to overlook",
-            ],
-          },
           {
             number: "02",
             title: "Routine Housekeeping",
@@ -296,6 +279,25 @@ export const services: Service[] = [
               "Fresh bedding, towels and linens",
               "Bathroom preparation",
               "Tidying and refreshing common areas",
+            ],
+          },
+          {
+            number: "01",
+            // Deep cleaning is done by Ellie's cleaning partners, with Ellie onsite throughout.
+            // Never describe it as work she does herself (CLAUDE.md).
+            title: "Deep Cleaning with My Partners",
+            description:
+              "For a deep clean, I bring in the cleaning partners I work with. I'm there with them the whole time, making sure it's done well, and while they clean I can organize, do the laundry or prepare a meal.",
+            items: [
+              "Kitchens in detail",
+              "Bathrooms in detail",
+              "Showers and bathtubs",
+              "Surfaces, dusting, vacuuming and mopping",
+              "Baseboards, doors and doorframes",
+              "Cabinet exteriors and windowsills",
+              "Mirrors and high-touch surfaces",
+              "Appliance exteriors",
+              "The places that are easy to overlook",
             ],
           },
           {

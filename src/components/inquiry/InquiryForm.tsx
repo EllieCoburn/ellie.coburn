@@ -39,7 +39,7 @@ const TIMING_LABELS: Record<(typeof POSTPARTUM_TIMING)[number], string> = {
   unsure: "Not sure yet",
 };
 const CLEAN_LABELS: Record<(typeof CLEAN_TYPES)[number], string> = {
-  deep: "A deep clean",
+  deep: "A deep clean with my cleaning partners",
   routine: "Routine housekeeping",
   both: "Both",
   unsure: "Not sure yet",
@@ -332,7 +332,7 @@ export function InquiryForm(props: InquiryFormProps) {
             </div>
             <Radios
               name="hkCleanType"
-              legend="Deep cleaning or routine housekeeping?"
+              legend="Routine housekeeping or a deep clean?"
               options={CLEAN_TYPES.map((t) => [t, CLEAN_LABELS[t]] as [string, string])}
               value={values.hkCleanType}
               onChange={(v) => set("hkCleanType", v)}

@@ -100,7 +100,7 @@
     grid-column: 1 / span 9;
   }
   .statement--right .statement__text {
-    grid-column: 5 / span 8;
+    grid-column: 1 / span 9;
   }
 }
 
@@ -288,7 +288,7 @@
     column-gap: var(--gutter);
   }
   .notes__list:only-child {
-    grid-column: 4 / span 6;
+    grid-column: 1 / span 6;
     grid-template-columns: minmax(0, 1fr);
   }
 }

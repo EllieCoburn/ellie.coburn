@@ -103,6 +103,12 @@ export const terms = {
       ],
     },
     {
+      heading: "Deep cleaning",
+      paragraphs: [
+        "Deep cleaning is done by the cleaning partners I work with, not by me. I'm in your home with them while they work, and the scope and arrangement for a deep clean are agreed with you in advance.",
+      ],
+    },
+    {
       heading: "Independent practice",
       paragraphs: [
         "This is my own independent practice. It isn't provided, managed or insured through any other organization I'm involved with.",

@@ -232,7 +232,7 @@ native ratio, with text in the remaining columns aligned to the photograph's **b
 edge. Without a photograph, the text spans cols 1–9 and the pattern becomes D.
 
 **D. Statement.** A single serif sentence in `--t-section` or `--t-sub`, left-aligned from
-col 1 (or from col 5 for a deliberate right-hand statement). Nothing else.
+col 1. Nothing else.
 
 **E. Index.** Text rows separated by `--stone` hairlines: a serif name and a DM Sans
 detail, no numbers. Used for the service index, pricing and signature offerings.

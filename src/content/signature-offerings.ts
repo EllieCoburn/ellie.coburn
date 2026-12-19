@@ -42,7 +42,7 @@ export const signatureOfferings: SignatureOffering[] = [
     name: "The Homecoming",
     summary: "Preparing your home for the arrival of your newest family member.",
     inclusions: [
-      "Deep cleaning",
+      "A deep clean with my cleaning partners",
       "Nursery organization",
       "Infant laundry",
       "Fresh bedding",
@@ -91,7 +91,7 @@ export const signatureOfferings: SignatureOffering[] = [
     id: "fresh-start",
     number: "05",
     name: "The Fresh Start",
-    summary: "Deep cleaning, organization and practical household systems, together.",
+    summary: "A deep clean with my cleaning partners while I organize and set up practical household systems.",
     inclusions: [],
     services: ["housekeeping", "organization"],
     featured: false,

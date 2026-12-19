@@ -37,7 +37,7 @@ type Row = [label: string, value: string | undefined];
 interface Section { title: string; rows: Row[] }
 
 const TIMING: Record<string, string> = { daytime: "Daytime", overnight: "Overnight", both: "Daytime and overnight", unsure: "Not sure yet" };
-const CLEAN: Record<string, string> = { deep: "Deep cleaning", routine: "Routine housekeeping", both: "Both", unsure: "Not sure yet" };
+const CLEAN: Record<string, string> = { deep: "Deep clean (with cleaning partners)", routine: "Routine housekeeping", both: "Both", unsure: "Not sure yet" };
 const RECUR: Record<string, string> = { recurring: "Recurring", occasional: "Occasional", unsure: "Not sure yet" };
 const METHOD: Record<string, string> = { email: "Email", text: "Text message", phone: "Phone call" };
 

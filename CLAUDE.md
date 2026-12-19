@@ -20,6 +20,9 @@ lasting personal professional identity.
 - **Positioning:** one experienced, trusted professional who understands the
   interconnected needs of a household. She is not primarily a birth doula, babysitter,
   nanny, cleaning company, professional organizer, virtual assistant or lifestyle coach.
+- **Deep cleaning** is performed by Ellie's cleaning partners with Ellie onsite
+  overseeing it and working alongside (organizing, laundry, meals). Never present deep
+  cleaning as work she does herself (EDITORIAL.md §1).
 - **Birth doula services** are not part of the public site. They may exist only as an
   unpublished service in configuration.
 - **Independence:** this practice is entirely separate from Yalla (the early childhood
