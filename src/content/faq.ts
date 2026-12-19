@@ -72,7 +72,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         id: "packages",
-        question: "Do you offer packages for ongoing support?",
+        question: "Do you offer prepaid arrangements for ongoing support?",
         // Ellie's wording, 2026-12-19. Never add discount figures here
         // (EDITORIAL_GUIDELINES.md §13).
         answer:
