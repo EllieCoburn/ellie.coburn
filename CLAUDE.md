@@ -34,6 +34,10 @@ lasting personal professional identity.
   photographs, accounts, customer data, contact details, booking, payment, admin or email
   infrastructure, and never imply services are provided, insured or managed through
   Yalla. Her directorship may be mentioned in her biography without naming or linking it.
+  **One exception, by Ellie's explicit instruction (2026-12-19):** the hand-drawn loop
+  line (`public/loop-line.svg`) is her own drawing and she chose to use it here. Use it
+  exactly as drawn; never redraw, simplify or replace it. This doesn't open the door to
+  any other Yalla element.
 
 ## Approved terminology
 

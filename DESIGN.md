@@ -90,7 +90,7 @@ add a second family until she has chosen; when she does, update this section,
 
 - 4/8px scale (`--s-1` 4 … `--s-9` 64).
 - Section padding `--section` 48 → 104px; `--section-tight` 40 → 72px between two plain
-  sections, which are divided by a hairline instead of stacking two intervals.
+  sections, which are divided by the loop line (§12.5) instead of stacking two intervals.
 - Grid: 4 columns under 768 (margin 20, gutter 16), 8 columns 768–1023 (32/24), 12
   columns from 1024 (margin `clamp(40px, 4.2vw, 80px)`, gutter 32). Max content 1680px.
 - No `min-height: 100vh` on content sections. No space reserved for missing images.
@@ -213,6 +213,21 @@ Permitted: header show/hide, menu fade/slide (8px), accordion height, photograph
 link underline, button press. 120–500ms with `cubic-bezier(0.2, 0, 0, 1)`. Nothing
 continuous, no parallax or scroll effects. `prefers-reduced-motion` makes every change
 instant.
+
+## 12.5 The loop line (section divider)
+
+Ellie's own hand-drawn loop line, added at her instruction on 2026-12-19. She drew it
+and chose to use it here; it is the site's one shared element with her other work
+(CLAUDE.md, Independence). **Use the drawing exactly as supplied** (`public/loop-line.svg`,
+1440 × 120, its own ink-texture filter): never redraw, smooth, simplify or substitute it.
+
+- Where: between two plain (paper) sections, replacing the hairline, and between the
+  homepage hero and Services. Never on a colored band, inside a section, or between a
+  plain section and a band (the color change already divides them).
+- How: a full-width `::before` that bleeds off both edges, colored through a CSS mask
+  (`--loop-color`, currently `--ink`), height `--loop-height` (60 → 120px), cropped
+  with `cover` so the loops keep their drawn proportions at every width.
+- Decorative only: invisible to assistive technology; no motion.
 
 ## 13. Accessibility
 

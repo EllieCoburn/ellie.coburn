@@ -6,6 +6,8 @@
   --warm: #f4f3ef; /* warm white band (About, feature bands) */
   --stone: #eae9e5; /* natural stone band (How it works, inquiry) */
   --line: #dad9d3; /* hairlines, decorative only */
+  --loop-color: var(--ink); /* the hand-drawn loop line between sections */
+  --loop-height: clamp(3.75rem, 8.4vw, 7.5rem); /* 60 → 120px, as drawn (12:1) */
   --field-line: #8c8e87; /* form field borders, 3.2:1 */
   --ink: #292a28; /* soft graphite: text, 14:1 */
   --charcoal: #20211f; /* deep charcoal: buttons, footer */
