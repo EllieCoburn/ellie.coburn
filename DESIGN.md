@@ -188,12 +188,6 @@ dressed up), §14 (pricing tiers dressed as subscription plans).
   scroll locks only while open.
 - **Footer:** charcoal. Wordmark with descriptor and "San Diego, California"; Services,
   Information and Contact columns (Title Case links); Privacy and Terms.
-- **"You are safe with me" badge** (Ellie's instruction, 2026-12-19): the rainbow and
-  transgender pride flag badge, `public/images/badges/you-are-safe-with-me.webp`, under
-  "San Diego, California" in the footer, 64px (72px from 1024px), with descriptive alt
-  text. It is the site's one deliberate exception to §3 (no decorative color) and §14
-  (no badges): it states who is welcome, not a credential or rating. Use the artwork as
-  supplied; don't recolor or redraw it, and don't repeat it elsewhere.
 
 ## 10. Forms
 
