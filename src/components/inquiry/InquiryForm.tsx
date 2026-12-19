@@ -359,8 +359,8 @@ export function InquiryForm(props: InquiryFormProps) {
             {text("orTransition", "Upcoming move or household transition", { hint: "Optional" })}
           </Conditional>
         )}
-        {has("nourishment") && (
-          <Conditional title="Nourishment">
+        {has("kitchen-pantry") && (
+          <Conditional title="Kitchen & Pantry">
             <div className="fields fields--pair">
               {text("nuHousehold", "Household size", { inputMode: "numeric", width: "short" })}
               {text("nuMeals", "Number of meals")}

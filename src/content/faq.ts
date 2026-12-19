@@ -218,8 +218,8 @@ export const faqGroups: FaqGroup[] = [
     ],
   },
   {
-    id: "nourishment",
-    title: "Nourishment",
+    id: "kitchen-pantry",
+    title: "Kitchen & Pantry",
     items: [
       {
         id: "personalized",

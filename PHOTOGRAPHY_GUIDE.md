@@ -16,7 +16,7 @@ A slot with no approved image changes the composition; it never shows an empty b
    size only. Edit for honest, true-to-life tone before export.
 4. **No stock photography.**
 5. **Balance.** Aim for roughly 20% postpartum, 20% infancy & childhood, and 15% each for
-   housekeeping, organization, nourishment and family concierge. A newborn is never the
+   housekeeping, organization, kitchen and pantry, and family concierge. A newborn is never the
    only image representing the practice.
 6. **Privacy in the frame.** No house numbers, street signs, school names, documents,
    screens or anything that locates a family.
@@ -51,7 +51,7 @@ today.
 | `{service}-opening` ×6 | Service page introduction, right column | 4:3 · 2400×1800 | "What's Included" index |
 | `postpartum-feature` | Postpartum "Planning Overnight Care" band | 4:5 · 1600×2000 | Text only |
 | `housekeeping-feature` | Housekeeping "Deep Cleaning" band | 4:5 · 1600×2000 | Text and list |
-| `nourishment-feature` | Nourishment "Postpartum Meals" band | 4:5 · 1600×2000 | Text only |
+| `nourishment-feature` | Kitchen & Pantry "Postpartum Meals" band | 4:5 · 1600×2000 | Text only |
 | `signature-*` ×4 | Featured arrangements | 3:2 · 1800×1200 | Text only |
 
 Service ids in slot names: `postpartum`, `childhood`, `housekeeping`, `organization`,
@@ -66,7 +66,7 @@ Service ids in slot names: `postpartum`, `childhood`, `housekeeping`, `organizat
    a parent resting while Ellie holds a newborn (postpartum); a child absorbed in play,
    from the child's height (childhood); folded linens or a clean, lived-in kitchen
    (housekeeping); an unstaged, organized pantry or closet (organization); food being
-   prepared on a stovetop or labeled containers (nourishment); a packed bag, a calendar
+   prepared on a stovetop or labeled containers (kitchen and pantry); a packed bag, a calendar
    or gifts being wrapped (concierge); Ellie and a parent talking at a kitchen table
    with notes and children's books, or a calm playroom shelf (consultation); hands
    sorting family photographs or letters, or a handwritten recipe card (end of life).
@@ -74,7 +74,7 @@ Service ids in slot names: `postpartum`, `childhood`, `housekeeping`, `organizat
    photographs, nothing generated, and no identifiable person who is ill.
 3. **Housekeeping and Postpartum openings** (4:3): the two pages families compare most.
 4. **Deep cleaning feature** (4:5): a bright clean surface, no products as props.
-5. **The remaining four openings** and the postpartum and nourishment features.
+5. **The remaining four openings** and the postpartum and kitchen and pantry features.
 6. **Four arrangement images** (3:2).
 7. **Ellie at work** (4:5) for a second About or service image.
 

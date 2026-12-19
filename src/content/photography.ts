@@ -100,7 +100,7 @@ export const photos: PhotoSlot[] = [
   }),
   slot({
     id: "nourishment-feature",
-    placement: "Nourishment page, 'Postpartum Meals' band",
+    placement: "Kitchen & Pantry page, 'Postpartum Meals' band",
     subject: "Labeled containers of prepared food in a refrigerator, or a breakfast plate on a tray",
     orientation: "portrait", ratio: "4:5", width: 1600, height: 2000,
     recommendedFile: "/images/nourishment/prepared-meals.jpg",

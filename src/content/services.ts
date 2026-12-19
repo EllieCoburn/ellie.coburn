@@ -98,7 +98,7 @@ export const services: Service[] = [
     photos: { card: "postpartum-card", opening: "postpartum-opening" },
     faqGroup: "postpartum-childcare",
     ctaLabel: "Inquire About Postpartum Care",
-    related: ["nourishment", "housekeeping", "infancy-childhood"],
+    related: ["kitchen-pantry", "housekeeping", "infancy-childhood"],
   },
 
   {
@@ -276,7 +276,7 @@ export const services: Service[] = [
     photos: { card: "housekeeping-card", opening: "housekeeping-opening" },
     faqGroup: "housekeeping",
     ctaLabel: "Inquire About Housekeeping",
-    related: ["organization", "nourishment", "family-concierge"],
+    related: ["organization", "kitchen-pantry", "family-concierge"],
   },
 
   {
@@ -346,9 +346,9 @@ export const services: Service[] = [
   },
 
   {
-    slug: "nourishment",
+    slug: "kitchen-pantry",
     number: "05",
-    name: "Nourishment",
+    name: "Kitchen & Pantry",
     subtitle: "Meal Planning & In-Home Preparation",
     published: true,
     summary: "Meal planning, grocery shopping, and in-home meal preparation for individuals and families.",
@@ -407,7 +407,7 @@ export const services: Service[] = [
       },
     ],
     photos: { card: "nourishment-card", opening: "nourishment-opening" },
-    faqGroup: "nourishment",
+    faqGroup: "kitchen-pantry",
     ctaLabel: "Inquire About Meal Preparation",
     related: ["housekeeping", "postpartum", "family-concierge"],
   },
@@ -945,7 +945,7 @@ export const services: Service[] = [
     ctaLabel: "Inquire About Support",
     investmentText:
       "Services are arranged individually according to the type of assistance requested, anticipated frequency, and scope of work. I provide a written estimate in advance so that families have a clear understanding of the proposed arrangement.",
-    related: ["family-concierge", "housekeeping", "nourishment"],
+    related: ["family-concierge", "housekeeping", "kitchen-pantry"],
   },
 
   {

@@ -84,7 +84,7 @@ descriptive. The homepage collection, form and related links use the collection 
 | Infancy & Childhood | Infancy & Childhood | |
 | Housekeeping | Housekeeping | |
 | Organization | Home Organization | |
-| Nourishment | Nourishment | Meal Planning & In-Home Preparation |
+| Kitchen & Pantry | Kitchen & Pantry | Meal Planning & In-Home Preparation |
 | Family Concierge | Family Concierge | |
 | Consultation | Private Family Consultation & Parent Education | |
 | End of Life | End-of-Life & Bereavement Support | |

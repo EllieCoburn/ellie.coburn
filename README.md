@@ -1,7 +1,7 @@
 # Ellie Coburn: In Service of Family Life
 
 The website for Ellie Coburn's independent family care practice in San Diego:
-postpartum, infancy & childhood, housekeeping, organization, nourishment and family
+postpartum, infancy & childhood, housekeeping, organization, kitchen and pantry, and family
 concierge.
 
 Next.js (App Router) and TypeScript with plain CSS. No component libraries, no tracking,
@@ -56,7 +56,7 @@ Screenshots go to `qa/screens/` (ignored by git).
 ## Routes
 
 `/` · `/services/postpartum` · `/services/infancy-childhood` · `/services/housekeeping` ·
-`/services/organization` · `/services/nourishment` · `/services/family-concierge` ·
+`/services/organization` · `/services/kitchen-pantry` · `/services/family-concierge` ·
 `/services/consultation` · `/services/end-of-life-bereavement` ·
 `/investment` (Investment) · `/inquire` · `/thank-you` · `/privacy` · `/terms` · `/api/inquiry` (POST) ·
 `/sitemap.xml` · `/robots.txt`

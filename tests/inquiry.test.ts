@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { inquiryFingerprint, normalizeInquiry, validateInquiry } from "@/lib/inquiry";
 
 const opts = {
-  allowedServices: ["postpartum", "infancy-childhood", "housekeeping", "organization", "nourishment", "family-concierge", "consultation", "end-of-life-bereavement"],
+  allowedServices: ["postpartum", "infancy-childhood", "housekeeping", "organization", "kitchen-pantry", "family-concierge", "consultation", "end-of-life-bereavement"],
   allowedOfferings: ["sunday-reset"],
 };
 

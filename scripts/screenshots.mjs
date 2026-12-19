@@ -24,7 +24,7 @@ const PAGES = (
     "/services/infancy-childhood",
     "/services/housekeeping",
     "/services/organization",
-    "/services/nourishment",
+    "/services/kitchen-pantry",
     "/services/family-concierge",
     "/inquire",
     "/thank-you",

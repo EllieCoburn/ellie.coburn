@@ -103,7 +103,7 @@ Experience statements use only the verified list in EDITORIAL_GUIDELINES.md §2.
   valuing items.
 - **Regulatory considerations:** none identified beyond §4.
 
-### 05 Nourishment (Status A)
+### 05 Kitchen & Pantry (Status A; "Nourishment" until 2026-12-19)
 
 - **Permitted:** meal planning to the family's stated preferences and in-home meal
   preparation.

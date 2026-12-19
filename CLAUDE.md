@@ -17,7 +17,7 @@ lasting personal professional identity.
 - **Wordmark:** Ellie Coburn. **Descriptor:** In Service of Family Life.
 - **Eight services, equal in importance, always in this order:**
   01 Postpartum · 02 Infancy & Childhood · 03 Housekeeping · 04 Organization ·
-  05 Nourishment · 06 Family Concierge · 07 Consultation · 08 End of Life
+  05 Kitchen & Pantry · 06 Family Concierge · 07 Consultation · 08 End of Life
   (End-of-Life & Bereavement Support). The numbers are sort keys; services are never
   numbered publicly.
 - **Positioning:** an experienced, educated, highly capable professional who provides a

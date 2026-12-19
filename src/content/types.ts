@@ -10,7 +10,7 @@ export type ServiceSlug =
   | "infancy-childhood"
   | "housekeeping"
   | "organization"
-  | "nourishment"
+  | "kitchen-pantry"
   | "family-concierge"
   | "consultation"
   | "end-of-life-bereavement"

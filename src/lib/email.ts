@@ -106,12 +106,12 @@ export function buildSections(input: InquiryInput, offeringName?: string): Secti
       ["Organization: goals", t("orGoals")],
       ["Organization: move or transition", t("orTransition")],
     );
-  if (has("nourishment"))
+  if (has("kitchen-pantry"))
     details.push(
-      ["Nourishment: household size", t("nuHousehold")],
-      ["Nourishment: meals", t("nuMeals")],
-      ["Nourishment: frequency", t("nuFrequency")],
-      ["Nourishment: preferences", t("nuPreferences")],
+      ["Kitchen & Pantry: household size", t("nuHousehold")],
+      ["Kitchen & Pantry: meals", t("nuMeals")],
+      ["Kitchen & Pantry: frequency", t("nuFrequency")],
+      ["Kitchen & Pantry: preferences", t("nuPreferences")],
     );
   if (has("family-concierge"))
     details.push(
