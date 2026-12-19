@@ -75,5 +75,9 @@ export const about = {
     ],
   },
   /** The approved portrait. Shown here; the hero uses only the separate "hero" slot. */
-  photos: { portrait: "ellie-portrait" },
+  photos: {
+    portrait: "ellie-portrait",
+    /** /about only, in this order (photography.ts). */
+    family: ["family-1", "family-2", "family-3", "family-4"],
+  },
 };

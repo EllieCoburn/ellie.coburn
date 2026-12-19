@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { seo } from "@/content/seo";
 import { about } from "@/content/about";
-import { Photo, hasPicture } from "@/components/Photo";
+import { Photo, getPhoto, hasPicture } from "@/components/Photo";
+import { PhotoAccordion, type AccordionPhoto } from "@/components/about/PhotoAccordion";
 
 export const metadata: Metadata = {
   title: seo.about.title,
@@ -18,6 +19,11 @@ export const metadata: Metadata = {
  */
 export default function AboutPage() {
   const portrait = hasPicture(about.photos.portrait) ? about.photos.portrait : null;
+  // Only approved photographs reach the browser.
+  const family: AccordionPhoto[] = about.photos.family.flatMap((id) => {
+    const p = getPhoto(id);
+    return p ? [{ id: p.id, src: p.src, alt: p.alt, width: p.width, height: p.height, focal: p.focal ?? "50% 50%" }] : [];
+  });
   return (
     <>
       <section className="section about-page" aria-labelledby="about-title">
@@ -39,6 +45,14 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {family.length > 0 && (
+        <section className="section about-photos">
+          <div className="wrap">
+            <PhotoAccordion photos={family} label="Photographs of Ellie with family" />
+          </div>
+        </section>
+      )}
 
       <section className="section tone-warm" aria-labelledby="qualifications-title">
         <div className="wrap about-quals">

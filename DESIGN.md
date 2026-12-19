@@ -148,7 +148,14 @@ secondary pages (§7.6–§7.8, §7.5, /inquire).
 
 The approved portrait (4:5, sticky on desktop, cols 1–5) beside the h1 "Ellie Coburn,
 M.Ed., PCD(DONA)" and the full approved biography (EDITORIAL_GUIDELINES.md §10), the
-first paragraph at lead size. Then, on the warm band, "Education & Professional
+first paragraph at lead size. Then Ellie's four family photographs (approved
+2026-12-19, /about only) as a **side-by-side accordion**: one row, the open photograph
+about 60% of the width on desktop (half on phones), the others narrowed to slivers;
+hover, focus, click or tap opens one; each panel is a button with `aria-pressed`;
+480ms width change, instant with reduced motion; square corners, no captions, no text
+over photographs. (§16: a plain gallery row almost works but shows four small crops;
+the accordion keeps one photograph large while all four stay visible, following
+`design-references/oura.md` on photography-led storytelling.) Then, on the warm band, "Education & Professional
 Qualifications" (heading cols 1–4) and the four lists in two columns (cols 5–12),
 followed by "Inquire About Services".
 
@@ -249,7 +256,8 @@ top with links, inline text prefixed "Error:" for screen readers, `aria-invalid`
   off, before launch.
 - With placeholders off, a missing photograph changes the composition; nothing is
   drawn in its place, and no paragraphs are added to compensate.
-- The only approved photograph today is Ellie's portrait (homepage About and /about).
+- Approved photographs today: Ellie's portrait (homepage About and /about) and four
+  family photographs (the /about accordion only).
   See PHOTOGRAPHY_GUIDE.md for the shot list.
 
 ## 12. Motion

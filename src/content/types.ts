@@ -123,7 +123,7 @@ export interface PhotoSlot {
   /** Documentation only (PHOTOGRAPHY_GUIDE.md). */
   placement: string;
   subject: string;
-  orientation: "portrait" | "landscape";
+  orientation: "portrait" | "landscape" | "square";
   ratio: string;
   recommendedFile: string;
 }

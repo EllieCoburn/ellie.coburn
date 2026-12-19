@@ -41,6 +41,31 @@ export const photos: PhotoSlot[] = [
     alt: "Ellie Coburn outdoors in soft light, smiling, in tortoiseshell glasses and a pale green shirt",
     focal: "50% 30%",
   }),
+  // About page family photographs (side-by-side accordion). Supplied by Ellie on
+  // 2026-12-19, who confirmed that the children are her own (no foster placements),
+  // that the other adult in the beach photograph agreed to appear, and that she has the
+  // photographer's permission for commercial use. Resized and stripped of metadata only.
+  // Never name the people in them, and never reuse these outside /about.
+  ...([
+    ["family-1", "Ellie kneeling beside a toddler choosing pumpkins at a pumpkin patch in afternoon sun", 1333, 2000, "35% 62%"],
+    ["family-2", "Ellie in a sunlit kitchen, holding up a handful of bubbles to a baby bathing in the sink", 1333, 2000, "55% 62%"],
+    ["family-3", "Ellie holding a small child among desert boulders while another child hugs her leg", 1440, 1440, "50% 45%"],
+    ["family-4", "Ellie, another adult and two smiling children standing barefoot on a beach at sunset", 1333, 2000, "50% 58%"],
+  ] as const).map(([id, alt, width, height, focal]) =>
+    slot({
+      id,
+      placement: "About page, family photographs accordion",
+      subject: "Ellie with family, as supplied",
+      orientation: width === height ? "square" : "portrait",
+      ratio: width === height ? "1:1" : "2:3",
+      width, height,
+      recommendedFile: `/images/ellie/${id}.jpg`,
+      src: `/images/ellie/${id}.jpg`,
+      permission: "approved",
+      alt,
+      focal,
+    }),
+  ),
   slot({
     id: "ellie-at-work",
     placement: "Not currently placed. Reserved for a future About or service page photograph of Ellie at work",
