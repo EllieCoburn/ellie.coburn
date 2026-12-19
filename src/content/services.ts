@@ -115,7 +115,7 @@ export const services: Service[] = [
     },
     intro: [
       "I provide individualized childcare for infants and children, drawing on nearly a decade of caregiving experience and a master's degree in Early Childhood Education.",
-      "My experience spans private childcare, foster parenting, newborn care, and the ownership and administration of an early childhood program. I have a particular interest in infancy and early development.",
+      "My experience spans private childcare, foster parenting, newborn care, and the ownership and administration of early childhood programs. I have a particular interest in infancy and early development.",
     ],
     sections: [
       {

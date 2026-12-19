@@ -37,9 +37,9 @@ retired. This file keeps only the rules below, which still apply in full.
   priorities and time are agreed in advance.
 - **No private details** about foster placements, Ellie's children, former clients or
   her family members.
-- **Independence.** The practice is Ellie's own. Her ownership and administration of an
-  early childhood program may be mentioned as biography. Never name or link that
-  program, and never imply services are provided, insured or managed through it.
+- **Independence.** The practice is Ellie's own. Her ownership and administration of
+  early childhood programs may be mentioned as biography. Never name or link those
+  programs, and never imply services are provided, insured or managed through them.
 
 ## 3. Page titles and descriptions
 

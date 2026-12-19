@@ -68,7 +68,7 @@ Experience statements use only the verified list in EDITORIAL_GUIDELINES.md §2.
 
 - **Description:** private infant and childcare in the family's home.
 - **Experience:** private infant and childhood care; ownership and administration of an
-  early childhood program; licensed resource parent since 2017.
+  early childhood programs; licensed resource parent since 2017.
 - **Permitted:** care, play, routines, meals, outings agreed in advance.
 - **Needs verification:** transporting children (insurance and vehicle; currently
   "arranged separately"). CPR and first aid are not claimed.
@@ -131,7 +131,7 @@ Experience statements use only the verified list in EDITORIAL_GUIDELINES.md §2.
   development, parent education, childcare and preschool research, home and learning
   environments, family transitions and travel preparation.
 - **Experience:** M.Ed. in Early Childhood Education; B.S. in Biocultural Anthropology;
-  ownership and administration of an early childhood program; Positive Discipline parent
+  ownership and administration of an early childhood programs; Positive Discipline parent
   education; RIE, Reggio Emilia and Waldorf-informed approaches; licensed resource parent
   since 2017.
 - **Permitted:** educational guidance and general information; written recommendations,
