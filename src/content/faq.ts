@@ -318,11 +318,12 @@ export const faqGroups: FaqGroup[] = [
         published: true,
       },
       {
-        // Confirmed by Ellie on 2026-12-19: both formats.
+        // Confirmed by Ellie on 2026-12-19: both formats, and virtual consultations for
+        // families outside San Diego.
         id: "consultation-format",
         question: "Are consultations held in person or virtually?",
         answer:
-          "Both. Consultations can take place in your home or virtually, and we'll choose the format that suits the questions you'd like to discuss.",
+          "Both. Consultations can take place in your home or virtually, and we'll choose the format that suits the questions you'd like to discuss. Virtual consultations are also available to families outside San Diego.",
         published: true,
       },
     ],

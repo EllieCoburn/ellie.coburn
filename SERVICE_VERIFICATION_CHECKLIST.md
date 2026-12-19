@@ -54,7 +54,11 @@ Created 2026-12-19. Nothing has been confirmed yet.
 - [ ] Consultation pricing structure (short, standard, extended, in-home, virtual,
       written recommendations, research, follow-up). No figures until confirmed.
       Evidence:
-- [ ] Whether virtual consultations are offered outside San Diego. Evidence:
+- [x] Virtual consultations are offered outside San Diego. Evidence: Ellie's written
+      confirmation in the build conversation, 2026-12-19.
+- [ ] Out-of-area clients: confirm that liability coverage and the service agreement
+      apply to virtual consultations with families in other states or countries, and
+      how time zones and payment are handled. Evidence:
 
 ## Food
 

@@ -137,8 +137,9 @@ Experience statements use only the verified list in EDITORIAL_GUIDELINES.md §2.
 - **Permitted:** educational guidance and general information; written recommendations,
   sample routines, comparison guides, research reports, checklists, reading lists,
   questions for licensed professionals.
-- **Formats:** in the family's home and virtually (Ellie, 2026-12-19). Published in
-  the Consultation FAQ.
+- **Formats:** in the family's home and virtually (Ellie, 2026-12-19). Virtual
+  consultations are open to families outside San Diego; in-home work stays in San
+  Diego. Published in the Consultation FAQ.
 - **Needs verification:** pricing structure (short, standard,
   extended, in-home, virtual, written, research, follow-up) has not been set; the site
   says estimates are given in advance.
@@ -165,8 +166,9 @@ Experience statements use only the verified list in EDITORIAL_GUIDELINES.md §2.
 - **Regulatory considerations:** BPC §2052 (unlicensed practice of medicine), §2903
   (psychology) and §4980.02 (marriage and family therapy) were flagged. **Not reviewed
   live.** The site keeps every consultation educational and states the scope once.
-- **Outstanding decisions:** pricing structure; whether consultations are
-  offered outside San Diego (virtual).
+- **Outstanding decisions:** pricing structure. For families outside California,
+  keep consultations strictly educational: other jurisdictions' rules on counseling or
+  advice have not been reviewed.
 
 ### 08 End-of-Life & Bereavement Support (Status A, added 2026-12-19)
 

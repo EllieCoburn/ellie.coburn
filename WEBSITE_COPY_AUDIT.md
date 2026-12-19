@@ -211,7 +211,8 @@ signature with "San Diego, California". Notification labels aligned with the for
    first screen (PHOTOGRAPHY_GUIDE.md, shot list item 1).
 10. **Consultation and End-of-Life & Bereavement Support (added 2026-12-19):**
     - **Consultation formats.** Resolved 2026-12-19: both, in the home and virtually.
-      Answered in the Consultation FAQ.
+      Virtual consultations are open to families outside San Diego. Answered in the
+      Consultation FAQ.
     - **Consultation pricing.** No rate is shown; the page says you provide an estimate
       in advance. If you'd like a published consultation rate or structure, confirm it.
     - **Adoptive motherhood.** The brief listed "personal experience as an adoptive
