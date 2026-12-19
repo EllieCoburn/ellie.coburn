@@ -326,6 +326,19 @@
   margin-top: var(--s-5);
   color: var(--on-dark-muted);
 }
+/* "You are safe with me" badge (DESIGN.md §9). Small, never decorative filler. */
+.footer__badge {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin-top: var(--s-5);
+}
+@media (min-width: 1024px) {
+  .footer__badge {
+    width: 72px;
+    height: 72px;
+  }
+}
 .footer__heading {
   margin-bottom: var(--s-4);
   font-size: var(--t-label);

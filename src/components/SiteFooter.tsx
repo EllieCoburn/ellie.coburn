@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/content/site";
 import { publishedServices, serviceHref } from "@/content/services";
@@ -18,6 +19,14 @@ export function SiteFooter() {
         <div className="footer__brand">
           <Lockup size="footer" href={null} />
           <p className="footer__place">{site.location}</p>
+          {/* Ellie's choice (2026-12-19): DESIGN.md §9, footer badge. */}
+          <Image
+            className="footer__badge"
+            src="/images/badges/you-are-safe-with-me.webp"
+            width={72}
+            height={72}
+            alt="You are safe with me, in the colors of the rainbow and transgender pride flags"
+          />
         </div>
 
         <nav className="footer__col" aria-labelledby="footer-services">
