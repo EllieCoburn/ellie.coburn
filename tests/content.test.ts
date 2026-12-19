@@ -1,7 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { publishedServices, services } from "@/content/services";
 import { faqGroups, publishedFaqGroups } from "@/content/faq";
-import { prepaidTable, publicBlocks, supportBlocks, blocksForService, formatMinimum } from "@/content/pricing";
+import {
+  prepaidProposal,
+  publicBlocks,
+  supportBlocks,
+  blocksForService,
+  formatMinimum,
+  investmentCopy,
+  investmentSummary,
+  investmentLead,
+} from "@/content/pricing";
 import { photos, getPhoto } from "@/content/photography";
 import { testimonials, hasKindWords } from "@/content/testimonials";
 import { contact, publicContact } from "@/content/contact";
@@ -50,8 +59,8 @@ describe("content guardrails", () => {
     expect(formatMinimum(240)).toBe("4-hour minimum");
   });
 
-  it("computes prepaid support blocks from the rates and discounts", () => {
-    const rows = prepaidTable();
+  it("keeps the private prepaid figures for proposals", () => {
+    const rows = prepaidProposal();
     expect(rows.map((r) => [r.hours, r.discount])).toEqual([
       [20, "5% off"],
       [40, "10% off"],
@@ -67,6 +76,19 @@ describe("content guardrails", () => {
   it("shows overnight rates only on services that offer overnight care", () => {
     expect(blocksForService("postpartum").map((b) => b.id)).toEqual(["daytime", "overnight"]);
     expect(blocksForService("housekeeping").map((b) => b.id)).toEqual(["daytime"]);
+    expect(blocksForService("postpartum").map((b) => b.name)).toEqual([
+      "Daytime Postpartum Care",
+      "Overnight Postpartum Care",
+    ]);
+  });
+
+  it("publishes no discount, package total or saving (EDITORIAL_GUIDELINES.md §13)", () => {
+    const faqText = faqGroups.flatMap((g) => g.items).filter((i) => i.published).map((i) => `${i.question} ${i.answer ?? ""}`);
+    const publicText = [JSON.stringify(investmentCopy), JSON.stringify(investmentSummary), investmentLead(), ...faqText].join(" ");
+    expect(publicText).not.toMatch(/%|\bsave|saving|discount|\boff\b/i);
+    expect(investmentLead()).toBe("Daytime support is offered at $55 per hour, with overnight care offered at $62 per hour.");
+    // Only the two standard rates may appear as dollar figures.
+    for (const m of publicText.match(/\$[\d,.]+/g) ?? []) expect(["$55", "$62"]).toContain(m);
   });
 
   it("shows no photograph without approval and alt text", () => {

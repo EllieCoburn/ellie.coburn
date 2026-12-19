@@ -45,7 +45,7 @@ export const howItWorks = {
 export const inquiryCopy = {
   heading: "Service Inquiries",
   supporting:
-    "To inquire about availability, rates, or a particular service, please share a few details about what you're looking for. I'll follow up with you directly to discuss your needs.",
+    "To inquire about availability, investment, or a particular service, please share a few details about what you're looking for. I'll follow up with you directly to discuss your needs.",
   homeCta: "Inquire About Services",
   submit: "Send Inquiry",
   reservationNote: "Sending an inquiry doesn't reserve a date or create any obligation.",

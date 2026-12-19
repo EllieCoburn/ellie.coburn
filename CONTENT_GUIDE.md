@@ -88,31 +88,35 @@ preselects the arrangement in the form. Explain customization once, in the secti
 introduction (`home.ts`), not under each offering. Don't imply fixed inclusions, times
 or prices.
 
-## 7. Service Rates (`pricing.ts`, server-only; page `/investment`)
+## 7. Investment (`pricing.ts`, server-only; page `/investment`)
 
-Ellie books her time in **support blocks**, charged by the hour (confirmed 2026-12-19):
+Hourly rates (confirmed 2026-12-19), public:
 
-| Block | Rate | Minimum |
-|---|---|---|
-| Daytime support | $55 per hour | 90 minutes |
-| Overnight support | $62 per hour | 4 hours |
+| Block | Rate | Minimum | Services |
+|---|---|---|---|
+| Daytime support | $55 per hour | 90 minutes | All six |
+| Overnight support | $62 per hour | 4 hours | Postpartum, Infancy & Childhood |
 
-**Prepaid support blocks:** 5% off for 20 hours, 10% off for 40 hours, 15% off for 65
-hours, applied to either rate.
+**Prepaid arrangements (PRIVATE):** 5% off for 20 hours, 10% off for 40 hours, 15% off
+for 65 hours, applied to either rate. These figures are for Ellie's proposals only. The
+site says only that prepaid arrangements of 20 hours or more receive preferential
+pricing (EDITORIAL_GUIDELINES.md §13).
 
 - `supportBlocks`: name, `rate`, `minimumMinutes`, description, `published`.
-- `prepaid.tiers`: hours and `discountPercent`. Every total, hourly rate and saving on
-  `/investment` is computed from these, so change a number in one place only.
-- `serviceBlocks`: which blocks each service page lists (overnight appears on
-  Postpartum and Infancy & Childhood).
-- `investmentCopy`, `ratesCopy`: the page's words.
+- `prepaid.tiers` and `prepaidProposal()`: the private figures (totals, effective hourly
+  rates, savings) for proposals. Never import them into a page, component or route; a
+  test fails if discount language or other dollar figures reach the public copy.
+- `serviceBlocks`: which rates each service page lists and their labels there
+  ("Daytime Postpartum Care").
+- `investmentSummary`, `investmentCopy`, `investmentLead()`: the public words. The lead
+  sentence is built from the published rates.
 - `pricingPolicies`: questions still open (prepaid expiry, mixing daytime and overnight
-  hours in one prepaid set, when overnight hours begin, deep cleaning team pricing).
-  Each stays hidden until filled in and published.
+  hours, how 20+ hour arrangements between tiers are priced, when overnight hours begin,
+  deep cleaning team pricing). Each stays hidden until filled in and published.
 
 If every block is unpublished, `/investment` returns 404, and the header link, footer
-link and sitemap entry disappear; pages fall back to the "rates vary" paragraph. Keep
-the minimum-booking FAQ answer in `faq.ts` in step with the minimums here.
+link and sitemap entry disappear; pages fall back to the estimate paragraph. Keep the
+minimum-booking FAQ answer in `faq.ts` in step with the minimums here.
 
 **Historical rates are deliberately not stored in the repository.**
 

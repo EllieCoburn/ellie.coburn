@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { anchorId, getService, publishedServices, serviceHref } from "@/content/services";
-import { blocksForService, ratesCopy } from "@/content/pricing";
-import { RateSummary } from "@/components/RateSummary";
+import { blocksForService, investmentSummary } from "@/content/pricing";
+import { InvestmentSummary } from "@/components/InvestmentSummary";
 import { faqGroup } from "@/content/faq";
 import { seo } from "@/content/seo";
 import { Photo, getPhoto } from "@/components/Photo";
@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 /**
  * Service page (DESIGN.md §7): introduction with an index of what's included, the
- * service's sections, scope notes, questions, rates with the inquiry action, and
+ * service's sections, scope notes, questions, Investment with the inquiry action, and
  * related services.
  */
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -149,9 +149,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <section className="section tone-stone sinquire" aria-labelledby="inquire-title">
         <div className="wrap sinquire__grid">
           <div className="sinquire__rates">
-            <h2 className="t-subsection">{ratesCopy.heading}</h2>
-            <RateSummary blocks={blocksForService(service.slug)} />
-            <p className="small muted">{ratesCopy.expensesNote}</p>
+            <h2 className="t-subsection">{investmentSummary.heading}</h2>
+            <InvestmentSummary blocks={blocksForService(service.slug)} text={investmentSummary.serviceText} />
+            <p className="small muted">{investmentSummary.expensesNote}</p>
           </div>
           <div className="sinquire__action">
             <h2 id="inquire-title" className="t-subsection">

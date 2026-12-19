@@ -26,6 +26,7 @@ export const SUPPORT_TYPES = [
   "multiple-weekly",
   "short-term",
   "long-term",
+  "prepaid",
   "project",
   "unsure",
 ] as const;
@@ -40,6 +41,7 @@ export const SUPPORT_LABELS: Record<(typeof SUPPORT_TYPES)[number], string> = {
   "multiple-weekly": "Multiple visits per week",
   "short-term": "Short-term arrangement",
   "long-term": "Ongoing arrangement",
+  prepaid: "Prepaid arrangement (20 hours or more)",
   project: "Project-based",
   unsure: "Not sure yet",
 };

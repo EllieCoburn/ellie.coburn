@@ -43,8 +43,8 @@ environment's network policy and have **not** been reviewed.
 | Token | Hex | Role |
 |---|---|---|
 | `--paper` | `#FCFCFA` | Soft white. The page. |
-| `--warm` | `#F4F3EF` | Warm white band: About, feature bands, prepaid rates. |
-| `--stone` | `#EAE9E5` | Natural stone band: How It Works and the inquiry/rates band. Availability bar. |
+| `--warm` | `#F4F3EF` | Warm white band: About, feature bands. |
+| `--stone` | `#EAE9E5` | Natural stone band: How It Works and the Investment/inquiry band. Availability bar. |
 | `--line` | `#DAD9D3` | Hairlines. Decorative only. |
 | `--field-line` | `#8C8E87` | Form field borders (3.2:1). |
 | `--ink` | `#292A28` | Soft graphite. Text (14:1). |
@@ -98,7 +98,7 @@ add a second family until she has chosen; when she does, update this section,
 ## 6. Homepage
 
 Order: availability line and header → hero → Services → About → Ways to Work Together
-→ Kind Words (only with approved testimonials) → Questions → How It Works with rates and
+→ Kind Words (only with approved testimonials) → Questions → How It Works with Investment and
 the inquiry action → footer.
 
 1. **Hero.** Statement "In Service of Family Life", one supporting line, "Explore
@@ -117,8 +117,9 @@ the inquiry action → footer.
    rest behind "More arrangements". Each links to the inquiry form with the arrangement
    preselected.
 5. **Questions.** Heading left, accordion right.
-6. **How It Works.** Three steps; then Service Rates (published support blocks, prepaid
-   discount, "View Service Rates") beside "Request an Estimate".
+6. **How It Works.** Three steps; then Investment (the hourly rates as text lines, one
+   sentence on prepaid arrangements, "View Investment Details") beside "Inquire About
+   Services".
 
 ## 7. Service pages
 
@@ -129,17 +130,34 @@ the inquiry action → footer.
   `groups` (categories in up to three columns, each with an optional description and
   list), `feature` (a warm band with text and optional list or photograph, e.g. Deep
   Cleaning), `approach` (short titled examples), `list` (one list in columns).
-- Then "Scope of Service" notes, the service's Questions, the stone band with Service
-  Rates and "Availability and Inquiries", and "Related Services".
+- Then "Scope of Service" notes, the service's Questions, the stone band with
+  Investment (the service's own rate labels, e.g. "Daytime Postpartum Care") and
+  "Availability and Inquiries", and "Related Services".
 - A heading never sits alone in an empty column.
 
-## 7.5 Service Rates page (`/investment`)
+## 7.5 Investment page (`/investment`) and Investment summaries
 
-Heading on cols 1–4, content on cols 5–12. Support blocks as two equal blocks with a
-large rate; prepaid support blocks as a real `<table>` (row headers = hours, columns =
-block type, each cell total, hourly rate and saving) on the warm band; an "Estimates"
-section with "Request an Estimate". Every figure comes from `pricing.ts`. Without a
-published rate, the page 404s and its links disappear.
+Revised 2026-12-19 at Ellie's direction: a boutique practice presents its fees with
+discretion. Pricing is easy to find and read, and never visually dominant.
+
+- **Page:** title "Investment" with a one-sentence lead stating both hourly rates; then
+  plain sections on the paper background (hairlines between, heading on cols 1–4,
+  content on cols 5–11): "Hourly Rates" (a `<dl>`: name, then "$55 per hour, 90-minute
+  minimum" at card size and regular weight, then what it covers), "Extended Care
+  Arrangements" (prose only), "Personalized Proposals" with one primary button,
+  "Request a Proposal".
+- **Summaries** (homepage How It Works, service pages): the applicable rates as short
+  text lines (name in weight 560, rate and minimum beneath in body size), one sentence on
+  preferential pricing, "View Investment Details", and the expenses note.
+- **Never:** discount percentages, package totals, effective hourly rates, savings,
+  comparison tables (in any disclosure, modal or tooltip), side-by-side pricing cards,
+  large or bold dollar figures, colored price containers, badges, crossed-out prices,
+  "best value" or "most popular" labels, or more than one button per section.
+- Every figure comes from `pricing.ts`. Without a published rate, the page 404s and its
+  links disappear.
+
+Reference: `design-references/apple.md` (restraint; information set as text, not
+dressed up), §14 (pricing tiers dressed as subscription plans).
 
 ## 8. Controls
 
@@ -158,8 +176,8 @@ published rate, the page 404s and its links disappear.
 
 - **Availability line** above the header on `--stone`: "Booking January & February
   2027" and an "Inquire" link. Expires automatically (`availability.ts`).
-- **Header:** wordmark left; About · Services (submenu) · How It Works · Rates (only
-  with published rates) · Kind Words (only with testimonials) · Contact (small secondary
+- **Header:** wordmark left; About · Services (submenu) · How It Works · Investment
+  (only with published rates) · Kind Words (only with testimonials) · Contact (small secondary
   button). Hides on scroll down, returns on scroll up.
 - **Services submenu:** the six services with summaries in three columns, then "Ways to
   Work Together" and "All Services". Click/Enter/Space to open, Esc and outside click to
@@ -211,7 +229,8 @@ words in headings · thin oversized serif display · beige and olive as the defa
 · a philosophical manifesto or quotation band · empty columns reserved for absent
 images · `min-height: 100vh` sections · stock photography · statistics, trust badges,
 review stars · fake testimonials, countdowns, pop-ups, chat widgets · pricing tiers
-dressed as subscription plans (a factual rate table is fine) · text over photographs.
+dressed as subscription plans · public discounts, package totals or savings (§7.5) ·
+text over photographs.
 
 ## 15. Quality checks
 
@@ -227,4 +246,4 @@ supports the change, that it breaks nothing in §14, and its mobile composition.
 it here in the same change.
 
 *Last revised: 2026-12-19 (redesign; editorial revision with About rebuilt as portrait
-plus biography; Service Rates page).*
+plus biography; Investment page revised for discretion).*

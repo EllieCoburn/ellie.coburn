@@ -94,7 +94,9 @@ discreet. Natural confidence, not formality.
 Newborn care · infant care · postpartum care · overnight care · childcare ·
 private childcare · in-home · housekeeping · deep cleaning · laundry and linen care ·
 household resets · home organization · meal preparation · meal planning ·
-household management · family concierge services · support blocks · an arrangement.
+household management · family concierge services · an arrangement · prepaid
+arrangements · extended care · ongoing support · preferential pricing · investment ·
+proposal.
 
 Children: your child, your children, your baby, infants, toddlers, children, families.
 
@@ -140,8 +142,11 @@ paragraphs.
 Title Case, verb first, short. The approved set:
 
 Explore Services · View Services · View Details · Learn More · Contact Ellie ·
-Inquire About Services · Request an Estimate · Check Availability · Send Inquiry ·
-View Experience & Qualifications · View Service Rates · Return to the Homepage
+Inquire About Services · Request a Proposal · Request an Estimate · Check Availability ·
+Send Inquiry · View Experience & Qualifications · View Investment Details ·
+Return to the Homepage
+
+Never: Book Now · Buy a Package · Purchase Hours · Get a Quote.
 
 Service-specific: Inquire About Postpartum Care · Inquire About Childcare ·
 Inquire About Housekeeping · Inquire About Organization ·
@@ -213,3 +218,35 @@ real email during development.
 3. Does it repeat something the page already says?
 4. Could another provider paste it onto their site unchanged? Then make it specific.
 5. Is every fact on the verified lists above, or confirmed by Ellie?
+
+## 13. Investment and pricing (Ellie, 2026-12-19)
+
+The public site represents a boutique, independently operated professional practice.
+It communicates value through experience, quality of service, discretion, and
+continuity of care, never through discounts.
+
+- **Heading:** "Investment" (navigation, footer, page and section headings). Never
+  "Rates" as a heading; "hourly rate" is fine in ordinary sentences. Where availability
+  is paired with it: "Investment & Availability".
+- **May be published:** the standard hourly rates, their minimums, which services each
+  applies to, and that expenses are separate.
+- **Reserved for proposals and private correspondence:** discount percentages, package
+  totals, effective hourly rates, dollar savings, and comparisons between arrangements.
+  They stay in `src/content/pricing.ts` (server-only) and are never rendered anywhere,
+  including disclosures, modals, tooltips, metadata and structured data.
+- **Prepaid arrangements** are described as "prepaid arrangements of 20 hours or more"
+  with "preferential pricing". Don't list fixed sizes or set an upper limit (Ellie:
+  "don't set a limit"). Don't make the saving the selling point; the value is
+  continuity, familiarity with the household, and consistent, personal scheduling.
+- Never promise priority scheduling, guaranteed availability or other benefits not in
+  the service agreement, and never imply prepaid hours transfer between services unless
+  Ellie confirms it.
+- **Terminology:** Investment · Care Arrangements · Extended Care · Prepaid Arrangements
+  · Preferential Pricing · Ongoing Support · Request a Proposal · Investment Details.
+  Never: Rates (as a heading) · Package Deals · Bulk Hours · Prepaid Support Blocks ·
+  Discounted Rates · Save Money · Best Value · Get a Quote · Buy a Package · Purchase
+  Hours · Book Now · Pricing Breakdown.
+- Contracts, payment terms and required disclosures stay precise: don't replace
+  necessary financial terms with euphemisms there.
+- No subscription-style pricing presentation or promotional financial comparison, now or
+  in future revisions.

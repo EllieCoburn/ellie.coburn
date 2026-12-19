@@ -439,27 +439,20 @@ details[open] > summary .toggle::after {
 
 /* ── Rates (shared by home and service pages) ──────────────── */
 
-.rate-list {
-  align-self: stretch;
-  margin-block: var(--s-4);
-  border-top: 1px solid var(--line);
-}
-.rate-list li {
+/* Investment summary: rates as ordinary text, not a price list (DESIGN.md §7.5). */
+.invest-list {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
+  flex-direction: column;
   gap: var(--s-4);
-  padding-block: 12px;
-  border-bottom: 1px solid var(--line);
+  margin-block: var(--s-2);
 }
-.rate-list__detail {
-  display: block;
-  font-size: var(--t-small);
-  color: var(--muted);
+.invest-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
-.rate-list__value {
-  font-weight: 600;
-  white-space: nowrap;
+.invest-list__name {
+  font-weight: 560;
 }
 .link--arrow {
   display: inline-flex;

@@ -6,8 +6,10 @@ her go-ahead.
 
 ## 1. Confirm content (Ellie)
 
-- [x] Current rates: support blocks and prepaid discounts confirmed 2026-12-19 and
-      published (`src/content/pricing.ts`, `/investment`).
+- [x] Current rates confirmed 2026-12-19 (`src/content/pricing.ts`). Hourly rates and
+      minimums are published on `/investment`; prepaid discounts are private.
+- [ ] Repository visibility: if the GitHub repository is public, the private prepaid
+      figures in `pricing.ts` are readable there. Make it private before launch.
 - [ ] Open pricing questions: prepaid expiry, mixing daytime and overnight hours,
       when overnight hours begin, deep cleaning team pricing (`pricingPolicies`).
 - [ ] Answers to the four unpublished questions: advance notice, meeting first,

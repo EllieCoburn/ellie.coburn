@@ -24,9 +24,9 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         id: "more-than-one",
-        question: "Can I combine multiple services?",
+        question: "Can I combine different services?",
         answer:
-          "Yes. Services can be combined within an individually arranged visit or a recurring schedule. We'll establish the responsibilities, priorities, and anticipated time in advance. When childcare is part of a visit, the children in my care always come first.",
+          "Where appropriate, multiple services can be incorporated into an individualized arrangement. We'll establish your priorities, the anticipated time required, and the associated investment in advance. When childcare is part of a visit, the children in my care always come first.",
         published: true,
       },
       {
@@ -63,11 +63,28 @@ export const faqGroups: FaqGroup[] = [
         published: false,
       },
       {
+        id: "pricing",
+        question: "How is pricing determined?",
+        // Ellie's wording, 2026-12-19.
+        answer:
+          "Pricing depends on the services requested, the anticipated duration of each visit, and the frequency of support. I provide a clear estimate of the anticipated investment before confirming an arrangement.",
+        published: true,
+      },
+      {
+        id: "packages",
+        question: "Do you offer packages for ongoing support?",
+        // Ellie's wording, 2026-12-19. Never add discount figures here
+        // (EDITORIAL_GUIDELINES.md §13).
+        answer:
+          "Yes. I offer prepaid arrangements of 20 hours or more at preferential pricing. I'm happy to provide a detailed overview of the available options and help you determine which arrangement best suits your household.",
+        published: true,
+      },
+      {
         id: "minimum",
         question: "Is there a minimum booking duration?",
         // Confirmed by Ellie on 2026-12-19. Keep in step with pricing.ts.
         answer:
-          "Yes. Daytime support is booked in blocks of at least 90 minutes, and overnight support in blocks of at least 4 hours.",
+          "Yes. Daytime support has a minimum of 90 minutes per visit, and overnight support a minimum of 4 hours.",
         published: true,
       },
       {

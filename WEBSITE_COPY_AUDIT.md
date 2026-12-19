@@ -16,7 +16,7 @@ components (listed in §2). There is no CMS and no other copy source.
 | `services.ts` | All six service pages: titles, summaries, highlights, introductions, sections, scope notes, CTAs, SEO |
 | `signature-offerings.ts` | Ten arrangements |
 | `faq.ts` | All questions and answers (homepage and service pages) |
-| `pricing.ts` | Rates copy, Service Rates page copy |
+| `pricing.ts` | Investment summaries and Investment page copy |
 | `availability.ts` | Availability line |
 | `legal.ts` | Privacy and Terms |
 | `seo.ts` | Titles and descriptions for non-service pages |
@@ -133,11 +133,21 @@ answer now begins "Yes. I work alongside a trusted team of professional cleaners
 **Email:** acknowledgment subject "Thank you for your inquiry", Ellie's body text,
 signature with "San Diego, California". Notification labels aligned with the form.
 
-**Rates:**
-- Heading "Investment" became "Service Rates", and the navigation label is now "Rates".
-- The page lead was rewritten professionally.
-- Fallback text uses Ellie's wording.
-- CTA "Request an Estimate".
+**Investment (revised again 2026-12-19, pricing presentation brief):**
+- "Service Rates" / "Rates" became "Investment" in navigation, footer, headings and
+  metadata.
+- The prepaid comparison table, discount percentages, package totals, effective hourly
+  rates and "You save" figures were removed from public display. The figures stay in
+  `pricing.ts` for proposals.
+- "Prepaid Support Blocks" became "Extended Care Arrangements": prepaid arrangements of
+  20 hours or more at preferential pricing (Ellie: "don't set a limit").
+- Service pages label rates by service ("Daytime Postpartum Care").
+- New FAQs: "How is pricing determined?", "Do you offer packages for ongoing support?";
+  "Can I combine different services?" uses Ellie's wording.
+- Inquiry form: "Prepaid arrangement (20 hours or more)" added as a frequency option
+  (optional).
+- CTAs "Request a Proposal" (Investment page), "Inquire About Services" (homepage),
+  "View Investment Details".
 
 ## 5. Removed or consolidated
 
@@ -189,6 +199,8 @@ signature with "San Diego, California". Notification labels aligned with the for
    - When do overnight hours begin?
    - How is deep cleaning with the team priced? The Housekeeping page currently shows
      only the $55 daytime rate.
+   - How is a prepaid arrangement between tiers priced (for example 30 hours)?
+   - Can prepaid hours be used across different services?
 5. **Overnight support** applies to Postpartum and Infancy & Childhood (overnight
    childcare). Correct?
 6. **Unanswered FAQs (hidden):** how far in advance to inquire, meeting before booking,

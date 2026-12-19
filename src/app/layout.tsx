@@ -60,11 +60,11 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  // "Rates" appears only while a confirmed rate is published; Kind Words only
+  // "Investment" appears only while a confirmed rate is published; Kind Words only
   // with approved testimonials.
   const navItems: NavItem[] = [
     { label: "How It Works", href: "/#how-it-works" },
-    ...(hasPublishedRates() ? [{ label: "Rates", href: "/investment" }] : []),
+    ...(hasPublishedRates() ? [{ label: "Investment", href: "/investment" }] : []),
     ...(hasKindWords ? [{ label: "Kind Words", href: "/#kind-words" }] : []),
   ];
   const navServices = publishedServices.map((s) => ({

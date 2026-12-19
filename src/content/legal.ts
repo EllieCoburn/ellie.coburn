@@ -80,7 +80,7 @@ export const terms = {
     {
       heading: "Pricing",
       paragraphs: [
-        "Current hourly rates and minimum booking times are listed on the Service Rates page. The cost of each arrangement is agreed with you before services begin. Groceries, household supplies, organizing products, and any other purchases are separate and are made only with your agreement.",
+        "Current hourly rates and minimum booking times are listed on the Investment page. Prepaid arrangements and their terms are set out in your written proposal. The cost of each arrangement is agreed with you before services begin. Groceries, household supplies, organizing products, and any other purchases are separate and are made only with your agreement.",
       ],
     },
     {

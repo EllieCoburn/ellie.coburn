@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { howItWorks, inquiryCopy } from "@/content/home";
-import { publicBlocks, ratesCopy } from "@/content/pricing";
-import { RateSummary } from "@/components/RateSummary";
+import { investmentSummary, publicBlocks } from "@/content/pricing";
+import { InvestmentSummary } from "@/components/InvestmentSummary";
 import { getActiveAnnouncement } from "@/lib/availability";
 import { ExpiryGuard } from "@/components/ExpiryGuard";
 
 /**
- * How it works, rates and the page's inquiry action (DESIGN.md §6, pattern 6).
- * Server component: pricing.ts is server-only. The published support blocks appear as
- * a short list linking to /investment; with none, one honest paragraph.
+ * How it works, Investment and the page's inquiry action (DESIGN.md §6, pattern 6).
+ * Server component: pricing.ts is server-only. The published hourly rates appear as
+ * short lines linking to /investment; with none, the estimate paragraph.
  */
 export function HowItWorks() {
   const notice = getActiveAnnouncement({});
@@ -33,14 +33,14 @@ export function HowItWorks() {
         </div>
 
         <div id="rates" className="how__rates">
-          <h3 className="t-subsection how__rates-title">{ratesCopy.heading}</h3>
+          <h3 className="t-subsection how__rates-title">{investmentSummary.heading}</h3>
           <div className="how__rates-body">
-            <RateSummary blocks={publicBlocks()} />
-            <p className="small muted">{ratesCopy.expensesNote}</p>
+            <InvestmentSummary blocks={publicBlocks()} text={investmentSummary.homeText} />
+            <p className="small muted">{investmentSummary.expensesNote}</p>
           </div>
           <div className="how__cta">
             <Link href="/inquire" className="btn btn--primary">
-              {ratesCopy.ctaLabel}
+              {investmentSummary.ctaLabel}
             </Link>
             {notice && (
               <ExpiryGuard startDate={notice.startDate} endDate={notice.endDate}>

@@ -8,7 +8,7 @@ import { jsonLd, servicesListSchema } from "@/lib/structured-data";
 
 /*
  * Homepage (DESIGN.md §6): hero → services → about → ways to work together →
- * [kind words] → questions → how it works, rates and inquiry → footer.
+ * [kind words] → questions → how it works, Investment and inquiry → footer.
  * Each section has one job; service detail lives on the service pages.
  */
 export default function Home() {

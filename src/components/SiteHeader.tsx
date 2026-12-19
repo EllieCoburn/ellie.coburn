@@ -27,7 +27,7 @@ export function SiteHeader({
   smsHref,
 }: {
   lockup: React.ReactNode;
-  /** Items after "Services" (How It Works, and Rates / Kind Words when available). */
+  /** Items after "Services" (How It Works, and Investment / Kind Words when available). */
   items: NavItem[];
   services: NavService[];
   smsHref: string | null;

@@ -40,7 +40,7 @@ lasting personal professional identity.
 See EDITORIAL_GUIDELINES.md §5. In short: family care professional · postpartum doula ·
 early childhood educator · newborn care · infant care · private childcare · housekeeping
 · deep cleaning · home organization · meal preparation · family concierge services ·
-household management · support blocks · "an arrangement" (not "a package" or "a plan").
+household management · prepaid arrangements · extended care · "an arrangement" (not "a package" or "a plan").
 Doula care is nonclinical; say so in scope notes, FAQ and Terms, not in the biography.
 
 ## Standing rules for Claude
@@ -81,8 +81,17 @@ Doula care is nonclinical; say so in scope notes, FAQ and Terms, not in the biog
   details, addresses, ratings, statistics or availability.
 - Unconfirmed information lives in `src/content/*` with `published: false` and must not
   reach rendered HTML, client JavaScript, metadata, structured data or the sitemap.
-  Confirmed rates (support blocks and prepaid discounts, 2026-12-19) are published from
-  `src/content/pricing.ts`, which is server-only; historical rates are never stored.
+  Confirmed rates (2026-12-19) live in `src/content/pricing.ts`, which is server-only;
+  historical rates are never stored.
+- **Investment presentation (Ellie, 2026-12-19; EDITORIAL_GUIDELINES.md §13).** The site
+  represents a boutique, independently operated professional practice. Standard hourly
+  rates and minimums may be displayed. Discount percentages, package totals, effective
+  hourly reductions and dollar savings are reserved for personal proposals and private
+  correspondence: never render them, in any form (table, accordion, modal, tooltip,
+  metadata, structured data, hidden HTML or client JavaScript). Prepaid arrangements are
+  described publicly only as "20 hours or more" at "preferential pricing". The public
+  heading is "Investment", never "Rates". No subscription-style pricing or promotional
+  financial comparisons.
 - Never use a client photograph without documented public-use permission
   (`permission: 'approved'` in `src/content/photography.ts`). Never alter people in
   photographs, apply color filters, or use generative fill.
@@ -104,7 +113,7 @@ explicit authorization.
 - `src/app/api/inquiry/route.ts`: the only server endpoint. Resend via `fetch`, no SDK.
 - `src/styles/`: `tokens.css` (mirrors DESIGN.md), `base.css`, `chrome.css` (header,
   menus, footer), `home.css`, `service.css`, `investment.css`, `form.css`.
-- Routes: `/`, `/services/[slug]` (six), `/investment` (Service Rates), `/inquire`,
+- Routes: `/`, `/services/[slug]` (six), `/investment` (Investment), `/inquire`,
   `/thank-you`, `/privacy`, `/terms`.
 - Fonts are self-hosted from `src/fonts/` via `next/font/local`.
 
