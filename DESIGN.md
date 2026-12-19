@@ -216,8 +216,8 @@ found the spacing bizarre: the gaps were large enough to read as missing content
 ### 6.2 Composition patterns (the vocabulary)
 
 **A. Spread.** The homepage opening. Without a photograph: the display statement runs
-across the page on one line; beneath it, the supporting line (cols 1–5) and the service
-line with one primary button and one text link (cols 7–11). With an approved hero
+across the page on one line; beneath it, on the same left edge (cols 1–6), the supporting
+line, the service line, one primary button and one text link. With an approved hero
 photograph, the text takes cols 1–7 and the photograph bleeds off the right edge
 (cols 9–12). Mobile: everything stacked, then the photograph (4:5, full-bleed).
 
@@ -309,7 +309,7 @@ Every photograph slot is optional and is read from `src/content/photography.ts`.
 without an approved image **changes the composition**. It never shows a grey box, a
 broken image, a filename or an empty rectangle:
 
-- Spread → the title runs full width with the text beneath in two columns.
+- Spread → the title runs full width with the text stacked beneath it on the left.
 - Service opening → the linen introduction band.
 - Plate → becomes a Statement (D) or widens the text.
 - Index panel → no panel; the index rows run full width.

@@ -37,20 +37,20 @@
 @media (min-width: 1024px) {
   .spread__grid {
     padding-top: var(--s-9);
-    row-gap: var(--s-7);
+    row-gap: var(--s-6);
   }
   /* Without a photograph the title runs the width of the page on one line. */
   .spread__title {
     grid-column: 1 / -1;
     max-width: none;
   }
+  /* Everything beneath the title shares its left edge. */
   .spread__supporting {
-    grid-column: 1 / span 5;
-    max-width: 26rem;
+    grid-column: 1 / span 6;
+    max-width: 30rem;
   }
   .spread__side {
-    grid-column: 7 / span 5;
-    padding-top: 0.35em;
+    grid-column: 1 / span 6;
   }
 
   .spread--photo .spread__grid {
@@ -105,7 +105,7 @@
   }
   .opening__body,
   .opening__last {
-    grid-column: 5 / span 6;
+    grid-column: 1 / span 6;
   }
   .opening--plate .opening__media {
     grid-column: 1 / span 4;
@@ -701,12 +701,7 @@ details[open] > summary .toggle::before {
 }
 @media (min-width: 768px) {
   .area__text {
-    grid-column: 2 / span 6;
-  }
-}
-@media (min-width: 1024px) {
-  .area__text {
-    grid-column: 6 / span 6;
+    grid-column: 1 / span 6;
   }
 }
 
