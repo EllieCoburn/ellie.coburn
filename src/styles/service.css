@@ -4,44 +4,34 @@
 
 .chapter-open {
   padding-top: var(--s-7);
-  padding-bottom: var(--s-8);
-  row-gap: var(--s-4);
-  align-items: end;
-}
-.chapter-open__numeral {
-  font-family: var(--serif);
-  font-weight: 300;
-  font-size: var(--t-numeral);
-  line-height: 0.8;
-  letter-spacing: -0.05em;
-  font-variant-numeric: lining-nums;
-  font-variation-settings: "opsz" 72;
+  padding-bottom: var(--s-7);
 }
 .chapter-open__title {
   display: grid;
-  gap: var(--s-5);
+  gap: var(--s-4);
   font-weight: inherit;
+}
+/* The service's name, set in the serif at a quieter size above the headline. */
+.chapter-open__name {
+  display: block;
+  font-family: var(--serif);
+  font-size: var(--t-sub);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.15;
+  color: var(--olive-ink);
 }
 .chapter-open__headline {
   display: block;
-  max-width: 11em;
-}
-@media (max-width: 767px) {
-  /* Numerals shrink to ~96px and sit above the headline (DESIGN.md §12). */
-  .chapter-open__numeral {
-    font-size: 6rem;
-  }
+  max-width: 13em;
 }
 @media (min-width: 1024px) {
   .chapter-open {
     padding-top: var(--s-9);
-    padding-bottom: var(--s-9);
-  }
-  .chapter-open__numeral {
-    grid-column: 1 / span 3;
+    padding-bottom: var(--s-8);
   }
   .chapter-open__title {
-    grid-column: 4 / span 9;
+    grid-column: 1 / span 10;
   }
 }
 
@@ -69,7 +59,7 @@
 }
 @media (min-width: 1024px) {
   .chapter-intro__text {
-    grid-column: 4 / span 7;
+    grid-column: 1 / span 8;
   }
 }
 
@@ -83,12 +73,12 @@
 }
 @media (min-width: 768px) {
   .sbody__text {
-    grid-column: 2 / span 6;
+    grid-column: 1 / span 6;
   }
 }
 @media (min-width: 1024px) {
   .sbody__text {
-    grid-column: 4 / span 6;
+    grid-column: 1 / span 7;
   }
 }
 
@@ -102,12 +92,12 @@
 }
 @media (min-width: 768px) {
   .statement__text {
-    grid-column: 2 / -1;
+    grid-column: 1 / -1;
   }
 }
 @media (min-width: 1024px) {
   .statement__text {
-    grid-column: 3 / span 8;
+    grid-column: 1 / span 9;
   }
   .statement--right .statement__text {
     grid-column: 5 / span 8;
@@ -163,11 +153,8 @@
   break-inside: avoid;
 }
 @media (min-width: 1024px) {
-  .chapter-row__num {
-    grid-column: 1 / span 1;
-  }
   .chapter-row__title {
-    grid-column: 2 / span 4;
+    grid-column: 1 / span 5;
   }
   .chapter-row__detail {
     grid-column: 7 / span 6;
@@ -381,7 +368,7 @@
 }
 .chapter-nav__link {
   display: grid;
-  grid-template-columns: 2.75rem 1fr;
+  grid-template-columns: 1fr;
   align-items: baseline;
   min-height: 52px;
   padding-block: 12px;
@@ -405,13 +392,6 @@
   display: grid;
   gap: var(--s-3);
   text-decoration: none;
-}
-.chapter-next__num {
-  font-family: var(--serif);
-  font-weight: 300;
-  font-size: clamp(4rem, 3rem + 4vw, 7.5rem);
-  line-height: 0.85;
-  letter-spacing: -0.04em;
 }
 .chapter-next:hover .chapter-next__name {
   font-style: italic;

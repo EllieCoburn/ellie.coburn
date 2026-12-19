@@ -218,21 +218,17 @@
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gutter);
-  padding-block: var(--s-7) var(--s-8);
-}
-.submenu__label {
-  grid-column: 1 / span 3;
-  padding-top: 14px;
+  padding-block: var(--s-6) var(--s-7);
 }
 .submenu__list {
-  grid-column: 4 / span 8;
+  grid-column: 1 / span 9;
 }
 .submenu__list li + li {
   border-top: var(--hairline);
 }
 .submenu__link {
   display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   align-items: baseline;
   gap: var(--gutter);
   padding-block: 14px;
@@ -255,7 +251,7 @@
   font-style: italic;
 }
 .submenu__all {
-  grid-column: 4 / span 8;
+  grid-column: 1 / span 9;
   justify-self: start;
   margin-top: var(--s-5);
   font-size: var(--t-small);

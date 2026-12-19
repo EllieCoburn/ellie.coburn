@@ -14,7 +14,6 @@ export function KindWords() {
     <section id="kind-words" className="kind-words pt-chapter" aria-labelledby="kind-title">
       <div className="wrap grid">
         <header className="kind-words__head">
-          <p className="t-index muted">{kindWordsIntro.label}</p>
           <Rich as="h2" id="kind-title" className="t-section" text={kindWordsIntro.heading} />
         </header>
         <div className="kind-words__list">

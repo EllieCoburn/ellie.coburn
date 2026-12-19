@@ -9,73 +9,67 @@
 /* ── A. Spread ──────────────────────────────────────────────── */
 
 .spread__grid {
-  row-gap: var(--s-8);
-  padding-top: var(--s-8);
+  row-gap: var(--s-6);
+  padding-top: var(--s-7);
 }
 .spread__title {
-  margin-top: var(--s-5);
   max-width: 9em;
 }
-.spread__supporting {
-  margin-top: var(--s-6);
-  max-width: 24rem;
-}
 .spread__line {
-  margin-top: var(--s-4);
   max-width: 28rem;
 }
 .spread__actions {
-  margin-top: var(--s-7);
-}
-.spread__contents .t-index {
-  margin-bottom: var(--s-4);
-}
-.contents__link {
-  display: grid;
-  grid-template-columns: 2.75rem 1fr;
-  align-items: baseline;
-  min-height: 52px;
-  padding-block: 12px;
-  text-decoration: none;
-}
-.contents__name {
-  font-family: var(--serif);
-  font-size: var(--t-lead);
-  font-weight: 300;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
-}
-.contents__link:hover .contents__name,
-.contents__link:focus-visible .contents__name {
-  font-style: italic;
+  margin-top: var(--s-6);
 }
 .spread__media {
   margin-inline: calc(-1 * var(--margin));
 }
 
 @media (min-width: 768px) {
-  .spread__text {
-    grid-column: 1 / span 7;
-  }
-  .spread__contents {
+  .spread__supporting {
     grid-column: 1 / span 5;
+  }
+  .spread__side {
+    grid-column: 1 / span 6;
   }
 }
 
 @media (min-width: 1024px) {
   .spread__grid {
     padding-top: var(--s-9);
+    row-gap: var(--s-7);
+  }
+  /* Without a photograph the title runs the width of the page on one line. */
+  .spread__title {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+  .spread__supporting {
+    grid-column: 1 / span 5;
+    max-width: 26rem;
+  }
+  .spread__side {
+    grid-column: 7 / span 5;
+    padding-top: 0.35em;
+  }
+
+  .spread--photo .spread__grid {
     align-items: end;
   }
-  .spread__text {
+  .spread--photo .spread__title,
+  .spread--photo .spread__supporting,
+  .spread--photo .spread__side {
     grid-column: 1 / span 7;
+    max-width: 9em;
   }
-  .spread__contents {
-    grid-column: 9 / span 4;
-    padding-bottom: 6px;
+  .spread--photo .spread__supporting,
+  .spread--photo .spread__side {
+    max-width: 30rem;
+    padding-top: 0;
   }
-  .spread__media {
+  .spread--photo .spread__media {
     grid-column: 9 / -1;
+    grid-row: 1 / span 3;
     margin-inline: 0 calc(-1 * var(--margin));
   }
 }
@@ -97,12 +91,12 @@
 }
 @media (min-width: 768px) {
   .opening__text {
-    grid-column: 2 / span 7;
+    grid-column: 1 / span 7;
   }
 }
 @media (min-width: 1024px) {
   .opening__text {
-    grid-column: 2 / span 9;
+    grid-column: 1 / span 10;
     grid-template-columns: repeat(9, minmax(0, 1fr));
     column-gap: var(--gutter);
   }
@@ -111,7 +105,7 @@
   }
   .opening__body,
   .opening__last {
-    grid-column: 4 / span 6;
+    grid-column: 5 / span 6;
   }
   .opening--plate .opening__media {
     grid-column: 1 / span 4;
@@ -125,9 +119,6 @@
 
 .about__grid {
   row-gap: var(--s-7);
-}
-.about__head .t-section {
-  margin-top: var(--s-5);
 }
 .about__prose {
   margin-top: var(--s-5);
@@ -173,29 +164,55 @@
   margin-top: var(--s-7);
 }
 
+/* Phones and tablets: heading, then the portrait, then the text. */
+.about__portrait {
+  max-width: 30rem;
+}
+
 @media (min-width: 1024px) {
   .about__head {
-    grid-column: 1 / span 6;
+    grid-column: 1 / span 7;
   }
   .about__body {
-    grid-column: 4 / span 6;
+    grid-column: 1 / span 7;
   }
   .about__margin {
-    grid-column: 10 / span 3;
+    grid-column: 9 / span 4;
     align-self: start;
     margin-top: calc(var(--t-lead) * 1.38 * 3);
     padding-left: 0;
     border-left: 0;
   }
-  .about__portrait {
-    grid-column: 1 / span 3;
-    grid-row: 2;
-  }
   .about__more {
-    grid-column: 4 / -1;
+    grid-column: 1 / -1;
+  }
+
+  /* With the portrait: photograph on the left, the biography beside it. */
+  .about--portrait .about__grid {
+    row-gap: 0;
+  }
+  .about--portrait .about__portrait {
+    grid-column: 1 / span 5;
+    grid-row: 1 / span 3;
+    align-self: start;
+    max-width: none;
+  }
+  .about--portrait .about__head,
+  .about--portrait .about__body,
+  .about--portrait .about__more {
+    grid-column: 7 / -1;
+  }
+  .about--portrait .about__body {
+    margin-top: var(--s-6);
+  }
+  .about--portrait .about__more {
+    margin-top: var(--s-6);
   }
   .about__background .ledger {
     margin-top: var(--s-8);
+  }
+  .about--portrait .about__background .ledger {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
@@ -249,20 +266,20 @@
 
 .services__head {
   row-gap: var(--s-5);
-  margin-bottom: var(--s-8);
-}
-.services__heading .t-section {
-  margin-top: var(--s-5);
+  margin-bottom: var(--s-7);
 }
 .services__intro {
   max-width: 32rem;
 }
 @media (min-width: 1024px) {
+  .services__head {
+    margin-bottom: var(--s-8);
+  }
   .services__heading {
     grid-column: 1 / span 6;
   }
   .services__intro {
-    grid-column: 8 / span 5;
+    grid-column: 7 / span 6;
     align-self: end;
   }
 }
@@ -274,25 +291,22 @@
 }
 .sindex__link {
   display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
-    "num name arrow"
-    ". line line";
+    "name arrow"
+    "line line";
   align-items: baseline;
   row-gap: var(--s-2);
   padding-block: var(--s-5);
   text-decoration: none;
 }
-.sindex__link .num {
-  grid-area: num;
-}
 .sindex__name {
   grid-area: name;
   font-family: var(--serif);
-  font-size: var(--t-service);
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
   font-weight: 300;
-  line-height: 1.04;
-  letter-spacing: -0.022em;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
   font-variation-settings: "opsz" 72;
 }
 .sindex__line {
@@ -324,22 +338,29 @@
   display: none;
 }
 
-@media (min-width: 1024px) {
-  .sindex {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-  .sindex__rows {
-    grid-column: 1 / span 7;
-  }
+@media (min-width: 768px) {
+  /* Name and line side by side once there's room. */
   .sindex__link {
-    grid-template-columns: 4rem minmax(0, 1fr) 2rem;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 2rem;
+    grid-template-areas: "name line arrow";
     column-gap: var(--gutter);
+  }
+}
+
+@media (min-width: 1024px) {
+  .sindex__link {
     padding-block: var(--s-6);
   }
-  .sindex__inline {
+  .sindex--panel {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .sindex--panel .sindex__rows {
+    grid-column: 1 / span 7;
+  }
+  .sindex--panel .sindex__inline {
     display: none;
   }
-  .sindex__panel {
+  .sindex--panel .sindex__panel {
     display: block;
     grid-column: 9 / span 4;
   }
@@ -356,38 +377,11 @@
   .sindex__plate.is-active {
     opacity: 1;
   }
-  .sindex__caption {
-    margin-top: var(--s-4);
-  }
-  .sindex__rows li.is-active .sindex__name {
-    font-style: italic;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .sindex__plate {
     transition: none;
   }
-}
-
-/* Typographic plate: the photograph's stand-in (DESIGN.md §7.4). */
-.plate {
-  aspect-ratio: 4 / 5;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: var(--s-6);
-  background: var(--linen);
-}
-.plate__num {
-  font-family: var(--serif);
-  font-weight: 300;
-  font-size: clamp(5rem, 3rem + 5vw, 9rem);
-  line-height: 0.85;
-  letter-spacing: -0.04em;
-  font-variant-numeric: lining-nums;
-}
-.plate__line {
-  max-width: 12em;
 }
 
 /* Chapter accents (DESIGN.md §3.2): numerals and one rule or band only. */
@@ -441,7 +435,7 @@
 
 .signature__head {
   row-gap: var(--s-5);
-  margin-bottom: var(--s-8);
+  margin-bottom: var(--s-7);
 }
 .signature__intro {
   display: grid;
@@ -461,9 +455,6 @@
 .offering__grid {
   row-gap: var(--s-4);
   padding-block: var(--s-6);
-}
-.offering__name {
-  margin-top: var(--s-2);
 }
 .offering__summary {
   margin-top: var(--s-3);
@@ -494,12 +485,8 @@
     padding-block: var(--s-7);
     align-items: start;
   }
-  .offering__num {
-    grid-column: 1 / span 1;
-    padding-top: 0.9em;
-  }
   .offering__main {
-    grid-column: 2 / span 4;
+    grid-column: 1 / span 5;
   }
   .offering__inclusions {
     grid-column: 6 / span 4;
@@ -562,14 +549,11 @@ details[open] > summary .toggle::before {
   align-items: center;
 }
 @media (min-width: 1024px) {
-  .more-offering .num {
-    grid-column: 1 / span 1;
-  }
   .more-offering__name {
-    grid-column: 2 / span 4;
+    grid-column: 1 / span 5;
   }
   .more-offering__summary {
-    grid-column: 7 / span 4;
+    grid-column: 6 / span 5;
   }
   .more-offering__cta {
     grid-column: 11 / span 2;
@@ -596,9 +580,6 @@ details[open] > summary .toggle::before {
 .investment .wrap {
   row-gap: var(--s-6);
 }
-.investment__head .t-section {
-  margin-top: var(--s-5);
-}
 .investment__intro {
   max-width: 34rem;
 }
@@ -607,16 +588,13 @@ details[open] > summary .toggle::before {
 }
 .investment__row {
   display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
-    "num name"
-    ". detail";
+    "name"
+    "detail";
   row-gap: var(--s-1);
   align-items: baseline;
   padding-block: var(--s-4);
-}
-.investment__row .num {
-  grid-area: num;
 }
 .investment__name {
   grid-area: name;
@@ -666,13 +644,9 @@ details[open] > summary .toggle::before {
     grid-template-areas: none;
     column-gap: var(--gutter);
   }
-  .investment__row .num {
-    grid-area: auto;
-    grid-column: 1;
-  }
   .investment__name {
     grid-area: auto;
-    grid-column: 2 / span 5;
+    grid-column: 1 / span 6;
   }
   .investment__detail {
     grid-area: auto;

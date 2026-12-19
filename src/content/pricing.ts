@@ -10,7 +10,7 @@ import type { ServiceSlug } from "./types";
 
 export const investmentIntro = {
   label: "Investment",
-  heading: "Finding the right *arrangement*.",
+  heading: "Finding the right arrangement.",
   paragraphs: [
     "Some families know exactly what they're looking for. Others would benefit from a combination of services that changes a little from week to week.",
     "I'm happy to discuss what would feel most helpful to your household and provide a clear understanding of the anticipated investment before we make a commitment.",

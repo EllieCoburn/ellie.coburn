@@ -20,8 +20,7 @@ disagree, this file wins. Where it is silent, follow **§18 Deciding something n
 Warm uncoated paper. A light serif that speaks in full sentences. A quiet sans for the
 facts. Long pauses. Photographs, when they arrive, sit square-cornered on the page like
 plates in a monograph. The six services are chapters of one book: each has its own
-number, its own accent and its own composition, and all of them share the same paper,
-type and margins.
+composition, and all of them share the same paper, type and margins.
 
 From **Oura** it takes warmth, paper, a light and tightly tracked serif, long silences,
 close documentary photography, the single dark band, and asymmetric splits where media
@@ -31,9 +30,11 @@ divider, the frosted header on scroll-up, and motion that only confirms what you
 
 What makes it *this* site and neither reference:
 
-1. **The book metaphor is literal.** The homepage opens as a title page beside a contents
-   page. Services are numbered chapters (01–06). Each service page opens with its
-   chapter number and closes with "Next chapter".
+1. **Book-like, not book-themed.** Pages read like a well-set book: a title, generous
+   but purposeful margins, and each service page closing with the next service. There
+   are **no chapter numbers, numbered lists of services or small capital labels**.
+   Ellie found them artificial ("very AI generated"), and they were removed on
+   2026-12-19. Don't reintroduce them.
 2. **Deep olive, not blue.** The one action color is drawn from olive branches and
    linen, not from a technology brand.
 3. **Typography carries the site on its own.** The site must look finished with no
@@ -87,14 +88,13 @@ Every pairing used in the site appears above or was measured before use. Values 
 refined from the brief's starting palette: olive, tobacco and clay fail AA for body text
 on ivory, so each has a darker `-ink` partner for small text.
 
-### 3.2 Chapter accents
+### 3.2 Service accents
 
-Each service chapter has an accent used **only** for its chapter numeral and one band or
-rule on its page. Numerals are large text, so each accent used as a numeral passes 3:1
-(clay uses `--clay-numeral`; housekeeping's numeral is walnut, with stone carried by the
-rule above its linen introduction band):
+Each service has an accent used **only** for one band or rule on its page. (These
+accents once colored large chapter numerals; those numerals are gone, so `--clay-numeral`
+and the decorative numeral roles in §3.1 are currently unused.)
 
-| 01 Postpartum | 02 Infancy & Childhood | 03 Housekeeping | 04 Organization | 05 Nourishment | 06 Family Concierge |
+| Postpartum | Infancy & Childhood | Housekeeping | Organization | Nourishment | Family Concierge |
 |---|---|---|---|---|---|
 | clay | olive | stone/linen | tobacco | deep olive | espresso |
 
@@ -149,7 +149,7 @@ serif files from 279KB to 181KB.
 | `--t-body` | `clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem)` | 17px | 19px | DM Sans 400 | 1.6 | 0 |
 | `--t-small` | `clamp(0.9375rem, 0.9rem + 0.15vw, 1.0625rem)` | 15px | 17px | DM Sans 400 | 1.55 | 0 |
 | `--t-nav` | `0.9375rem` | 15px | 15px | DM Sans 400 | 1.2 | 0.005em |
-| `--t-index` | `0.75rem` | 12px | 12px | DM Sans 500, uppercase or numerals | 1.2 | 0.1em |
+| `--t-index` | `0.9375rem` | 15px | 15px | DM Sans 500, sentence case | 1.3 | 0 |
 
 Rules:
 
@@ -162,11 +162,13 @@ Rules:
 - **Serif for feeling, sans for facts** (Oura). Headlines, statements, quotations, service
   names and leads are Newsreader. Lists of inclusions, prices, labels, FAQ answers, forms,
   navigation and buttons are DM Sans.
-- **Italic carries meaning, not decoration.** One italic phrase per heading at most,
-  marking the word that matters ("In Service of *Family* Life", "Care for *you*, too.").
-- `--t-index` is the editorial indexing voice: chapter numbers "01"–"06", the small
-  "San Diego, California" label, and FAQ group names. It is never a generic eyebrow
-  stacked above every heading (§16).
+- **Italic is rare.** The hero ("In Service of *Family* Life") is the only heading with
+  an italic word. An italic word in every heading reads as a template; leave headings
+  roman. Italic stays available inside sentences and for the service name above a
+  service page's headline.
+- `--t-index` is a small **sentence-case** label in DM Sans 500, never uppercase or
+  letter-spaced. It's for column headings in the footer, "Often paired with", "Next" and
+  form groups, never as an eyebrow above a section heading (§16).
 - Numerals in indexes and prices: `font-variant-numeric: tabular-nums lining-nums`.
 
 ---
@@ -182,9 +184,12 @@ Rules:
 
 | Interval | Token | Mobile | Desktop | Use when… |
 |---|---|---|---|---|
-| **Breath** | `--gap-breath` | 64px | 104px | The next section continues the same thought. |
-| **Chapter** | `--gap-chapter` | 96px | 168px | A new subject begins. Default. |
-| **Silence** | `--gap-silence` | 128px | 232px | Before a single closing line. Once per page. |
+| **Breath** | `--gap-breath` | 40px | 64px | The next section continues the same thought. |
+| **Chapter** | `--gap-chapter` | 64px | 112px | A new subject begins. Default. |
+| **Silence** | `--gap-silence` | 88px | 152px | Before a single closing line. Once per page. |
+
+Tightened on 2026-12-19 (from 64/96/128 mobile and 104/168/232 desktop) after Ellie
+found the spacing bizarre: the gaps were large enough to read as missing content.
 
 - **No two consecutive gaps use the same interval**, unless one of them sits on a color
   change.
@@ -210,30 +215,33 @@ Rules:
 
 ### 6.2 Composition patterns (the vocabulary)
 
-**A. Spread.** The homepage opening. Left (cols 1–7): index label, the display statement,
-supporting copy, one primary button and one text link. Right (cols 9–12): either a
-portrait-format photograph bleeding off the right edge, or, with no photograph, the
-**contents**, a quiet numbered list of the six chapters with hairline rules, like the
-contents page of a book. Mobile: statement first, then the photograph (4:5, full-bleed)
-or the contents list.
+**A. Spread.** The homepage opening. Without a photograph: the display statement runs
+across the page on one line; beneath it, the supporting line (cols 1–5) and the service
+line with one primary button and one text link (cols 7–11). With an approved hero
+photograph, the text takes cols 1–7 and the photograph bleeds off the right edge
+(cols 9–12). Mobile: everything stacked, then the photograph (4:5, full-bleed).
 
-**B. Chapter opening.** Service pages. A very large chapter numeral in the chapter accent
-(Newsreader 300, `clamp(6rem, 4rem + 9vw, 13rem)`), the service name in `--t-index`
-beside it, then the editorial headline in `--t-section` on cols 1–9. Followed by a
+**B. Service opening.** Service pages. The service name in Newsreader 300 italic at
+`--t-sub` in `--olive-ink`, then the editorial headline in `--t-section`, both from col 1
+and inside the `h1`. Followed by a
 full-bleed landscape photograph (16:9 desktop, 4:5 mobile) or, without one, a
 linen band holding the introduction set large in `--t-lead`.
 
 **C. Plate.** One photograph on cols 1–7 or 6–12 (never the same side twice in a row),
 native ratio, with text in the remaining columns aligned to the photograph's **bottom**
-edge. Without a photograph, the text spans cols 2–9 and the pattern becomes D.
+edge. Without a photograph, the text spans cols 1–9 and the pattern becomes D.
 
 **D. Statement.** A single serif sentence in `--t-section` or `--t-sub`, left-aligned from
-col 2 or 3. Nothing else. A section may contain a single sentence.
+col 1 (or from col 5 for a deliberate right-hand statement). Nothing else.
 
-**E. Index.** Text rows separated by `--stone` hairlines: small number, large serif name,
-DM Sans detail on the right. Used for the service index, pricing and signature
-offerings. **Replaces card grids.** On desktop the service index pairs with a sticky
-companion panel (photograph or typographic plate) that follows the focused/hovered row.
+**E. Index.** Text rows separated by `--stone` hairlines: a serif name and a DM Sans
+detail, no numbers. Used for the service index, pricing and signature offerings.
+**Replaces card grids.** Without photographs the rows run the full width. Once any
+service has an approved index photograph, the rows take cols 1–7 and a sticky panel on
+cols 9–12 shows the photograph of the focused/hovered row.
+
+Text starts at the page's left edge (col 1) unless it sits beside something. A text
+block indented into the middle of the page with nothing to its left reads as a mistake.
 
 **F. Ledger.** Two or three columns of DM Sans lists under small serif subheads, used for
 service inclusions. Columns are unequal (e.g. 5/4/3) and top-aligned, never boxed.
@@ -301,13 +309,13 @@ Every photograph slot is optional and is read from `src/content/photography.ts`.
 without an approved image **changes the composition**. It never shows a grey box, a
 broken image, a filename or an empty rectangle:
 
-- Spread → the contents list takes the right column.
-- Chapter opening → the linen introduction band.
+- Spread → the title runs full width with the text beneath in two columns.
+- Service opening → the linen introduction band.
 - Plate → becomes a Statement (D) or widens the text.
-- Index panel → a typographic plate: the service's descriptor in `--t-sub` italic on
-  linen, with its chapter numeral in the accent color.
+- Index panel → no panel; the index rows run full width.
 - Portrait of Ellie → the About section becomes a two-column text spread with a pull
-  sentence in the margin.
+  sentence in the margin. (Ellie's portrait was supplied and approved on 2026-12-19, so
+  About now shows it on cols 1–5 with the biography on cols 7–12.)
 
 ---
 
@@ -323,7 +331,7 @@ broken image, a filename or an empty rectangle:
   outlined pill (1px walnut, 40px tall). It's the only bordered item in the header and
   never filled, so it never competes with the page's primary button.
 - **Services** opens an editorial submenu: a single panel on ivory, a hairline above,
-  the six chapters as a numbered list in Newsreader 300 `--t-sub`, each with its
+  the six services as a list in Newsreader 300 `--t-sub`, each with its
   one-line descriptor in DM Sans `--t-small`, and "All services" at the end. One
   photograph may sit to the right when approved. Opens on click/Enter/Space (not hover
   alone), closes on Esc, outside click or focus leaving; `aria-expanded` and
@@ -432,11 +440,10 @@ Breakpoints: 480 · 768 · 1024 · 1280 · 1440 · 1728. Verified at 320, 375, 3
 **Mobile is composed, not collapsed:**
 
 - Spread: statement, supporting line, buttons stacked full-width (primary first), then
-  the contents list or a full-bleed 4:5 photograph.
-- Service index: each row shows number, name and descriptor directly (no hover reliance);
+  a full-bleed 4:5 photograph when one is approved.
+- Service index: each row shows name and descriptor directly (no hover reliance);
   photographs, when present, sit inline under each row at 3:2.
 - Ledgers become single columns with the small serif subheads kept.
-- Chapter numerals shrink to ~96px and sit above the headline, not beside it.
 - Margin notes (H) drop below their paragraph, indented 16px with a 1px `--stone` rule.
 - Forms are single column; choice rows are full-width 56px targets.
 - The bottom of every service page keeps a visible inquiry action without a sticky bar.
@@ -468,7 +475,7 @@ error association and announced status. Automated checks are not a compliance cl
 ## 15. Consistency across pages
 
 Shared everywhere: header, availability line, footer, ivory paper, type scale, intervals,
-the action color, focus ring, chapter numbering. Varied per page: which patterns appear
+the action color, focus ring. Varied per page: which patterns appear
 and in what order. Each service page uses at least three patterns no other service page
 uses in the same order (see the recipes in `src/content/services.ts`).
 
@@ -488,6 +495,10 @@ exception **and** noted in the commit.
 | Icon containers, floating circular icons, decorative Lucide/Heroicons | Words |
 | Alternating image-left/image-right rows | Vary patterns (§6.3) |
 | An eyebrow above every heading | Index labels only where they index |
+| Chapter numbers (01–06), numbered service lists, giant decorative numerals | Names alone |
+| Small uppercase letter-spaced labels ("SERVICES", "ABOUT") | Nothing, or a sentence-case `--t-index` label where a column needs a heading |
+| An italic word in every heading | Roman headings; italic in the hero only |
+| Text blocks indented into the middle of the page with nothing beside them | Start at col 1 |
 | Gradients, mesh gradients, glassmorphism, blur blobs | Paper and bands |
 | SaaS landing architecture (hero → logos → features → testimonials → pricing tiers → FAQ → CTA) | Chapters built from §6.2 |
 | Identical spacing between sections | Three intervals (§5.2) |
@@ -554,6 +565,8 @@ Then add it to this file in the same change.
 | Frosted header on scroll-up | | ● |
 | `scale()` press feedback | | ● |
 | Hairline index rows, accordion precision | footer lists | ● |
-| Book metaphor (title page + contents, numbered chapters), olive action, square plates, typography-only resilience | **this site's own** | |
+| Book-like pacing, olive action, square plates, typography-only resilience | **this site's own** | |
 
-*Last revised: 2026-12-19. Update this date and §19 whenever the system changes.*
+*Last revised: 2026-12-19 (numbers, small capital labels and heading italics removed;
+intervals tightened; Ellie's portrait added). Update this date and §19 whenever the
+system changes.*

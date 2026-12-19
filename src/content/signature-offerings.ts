@@ -8,7 +8,7 @@
 import type { SignatureOffering } from "./types";
 
 export const signatureIntro = {
-  heading: "Signature *Offerings*",
+  heading: "Signature offerings",
   copy: "A few of my favorite ways to bring different kinds of support together.",
   note:
     "Each offering is a starting point. We'll shape it around your priorities, and plan the order of things so that caring for children always has my full attention.",

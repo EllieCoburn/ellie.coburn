@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 
 export interface NavService {
-  number: string;
   name: string;
   shortLine: string;
   href: string;
@@ -227,18 +226,16 @@ export function SiteHeader({
         onBlur={onSubmenuBlur}
       >
         <div className="wrap submenu__inner">
-          <p className="t-index muted submenu__label">Services</p>
-          <ol className="submenu__list">
+          <ul className="submenu__list">
             {services.map((s) => (
               <li key={s.href}>
                 <Link href={s.href} className="submenu__link" onClick={closeAll} aria-current={pathname === s.href ? "page" : undefined}>
-                  <span className="num">{s.number}</span>
                   <span className="submenu__name">{s.name}</span>
                   <span className="submenu__line">{s.shortLine}</span>
                 </Link>
               </li>
             ))}
-          </ol>
+          </ul>
           <Link href="/#services" className="link link-arrow submenu__all" onClick={closeAll}>
             All services
           </Link>
@@ -265,15 +262,15 @@ export function SiteHeader({
                 Services
                 <span aria-hidden="true">{mobileServicesOpen ? "\u2013" : "+"}</span>
               </button>
-              <ol id={mobileServicesId} className="mobile-panel__services" hidden={!mobileServicesOpen}>
+              <ul id={mobileServicesId} className="mobile-panel__services" hidden={!mobileServicesOpen}>
                 {services.map((s) => (
                   <li key={s.href}>
                     <Link href={s.href} onClick={closeAll} aria-current={pathname === s.href ? "page" : undefined}>
-                      <span className="num">{s.number}</span> {s.name}
+                      {s.name}
                     </Link>
                   </li>
                 ))}
-              </ol>
+              </ul>
             </li>
             {items.map((item) => (
               <li key={item.href}>

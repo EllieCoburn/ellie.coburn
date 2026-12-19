@@ -112,7 +112,7 @@ full stop or a comma instead. No exclamation marks except in a quoted testimonia
 |---|---|---|
 | Headlines | Sentence case, end with a full stop when a sentence, no full stop when a name | "How I can help." / "Postpartum" |
 | Service names | Fixed: Postpartum · Infancy & Childhood · Housekeeping · Organization · Nourishment · Family Concierge | |
-| Numbers | Two-digit chapter numerals: 01–06 | |
+| Numbers | No chapter or list numbering for services. Services are named, never numbered | |
 | Buttons | Verb first, specific, no "Submit"/"Click here"/"Learn more" | "Inquire about housekeeping" |
 | Links | Say where they go | "A little more about my experience" |
 | Place | "San Diego" (not "SD", not "America's Finest City") | |

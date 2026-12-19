@@ -39,7 +39,7 @@
   --t-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
   --t-small: clamp(0.9375rem, 0.9rem + 0.15vw, 1.0625rem);
   --t-nav: 0.9375rem;
-  --t-index: 0.75rem;
+  --t-index: 0.9375rem;
   --t-numeral: clamp(6rem, 4rem + 9vw, 13rem);
 
   /* Space (8px base) */
@@ -56,9 +56,9 @@
   --s-11: 192px;
 
   /* Section intervals (DESIGN.md §5.2): mobile values, desktop below */
-  --gap-breath: 64px;
-  --gap-chapter: 96px;
-  --gap-silence: 128px;
+  --gap-breath: 40px;
+  --gap-chapter: 64px;
+  --gap-silence: 88px;
 
   /* Grid */
   --columns: 4;
@@ -81,9 +81,9 @@
     --columns: 8;
     --margin: 40px;
     --gutter: 24px;
-    --gap-breath: 80px;
-    --gap-chapter: 128px;
-    --gap-silence: 176px;
+    --gap-breath: 56px;
+    --gap-chapter: 88px;
+    --gap-silence: 120px;
   }
 }
 
@@ -92,9 +92,9 @@
     --columns: 12;
     --margin: clamp(48px, 5.6vw, 104px);
     --gutter: 32px;
-    --gap-breath: 104px;
-    --gap-chapter: 168px;
-    --gap-silence: 232px;
+    --gap-breath: 64px;
+    --gap-chapter: 112px;
+    --gap-silence: 152px;
     --header-h: 76px;
   }
 }

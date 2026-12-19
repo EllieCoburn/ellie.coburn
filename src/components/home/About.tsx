@@ -3,26 +3,30 @@ import { Photo, getPhoto } from "@/components/Photo";
 import { Rich, rich } from "@/components/Rich";
 
 /**
- * About. With an approved portrait: portrait beside the biography. Without one: a
- * two-column text spread with the pull sentence in the margin (DESIGN.md §7.4, pattern H).
- * The background opens below as a disclosure, so the homepage stays short.
+ * About. With an approved portrait: the portrait on the left, the biography beside it.
+ * Without one: a two-column text spread with the pull sentence in the margin
+ * (DESIGN.md §7.4, pattern H). The background opens below as a disclosure.
  */
 export function About() {
   const hasPortrait = Boolean(getPhoto(about.photos.portrait));
   const [lead, ...rest] = about.bio;
-  const body = rest.filter((p) => p !== about.pullSentence);
+  // With a portrait there's no margin, so the pull sentence stays in the text.
+  const body = hasPortrait ? rest : rest.filter((p) => p !== about.pullSentence);
 
   return (
-    <section id="about" className="about pt-breath" aria-labelledby="about-title">
+    <section
+      id="about"
+      className={`about pt-chapter${hasPortrait ? " about--portrait" : ""}`}
+      aria-labelledby="about-title"
+    >
       <div className="wrap grid about__grid">
         <header className="about__head">
-          <p className="t-index muted">{about.label}</p>
           <Rich as="h2" id="about-title" className="t-section" text={about.headline} />
         </header>
 
         {hasPortrait && (
           <div className="about__portrait">
-            <Photo id={about.photos.portrait} ratio="4 / 5" sizes="(min-width: 1024px) 34vw, 100vw" />
+            <Photo id={about.photos.portrait} ratio="4 / 5" sizes="(min-width: 1024px) 40vw, 100vw" />
           </div>
         )}
 
@@ -35,12 +39,13 @@ export function About() {
           </div>
         </div>
 
-        <aside className="about__margin">
-          <p className="t-sub about__pull">
-            <em>{about.pullSentence}</em>
-          </p>
-          <Photo id={about.photos.detail} ratio="4 / 5" className="about__detail" sizes="(min-width: 1024px) 20vw, 60vw" />
-        </aside>
+        {!hasPortrait && (
+          <aside className="about__margin">
+            <p className="t-sub about__pull">
+              <em>{about.pullSentence}</em>
+            </p>
+          </aside>
+        )}
 
         <details className="about__more">
           <summary className="about__summary">

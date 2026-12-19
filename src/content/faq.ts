@@ -7,7 +7,7 @@
 import type { FaqGroup } from "./types";
 
 export const faqIntro = {
-  heading: "Things you might be *wondering*.",
+  heading: "Questions families often ask.",
 };
 
 export const faqGroups: FaqGroup[] = [

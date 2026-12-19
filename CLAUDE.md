@@ -44,7 +44,7 @@ family concierge · household management · signature offerings · "an arrangeme
    and [`design-references/apple.md`](design-references/apple.md) before any substantial
    visual decision, and cite the section that supports it.
 3. **Preserve the established identity across all pages:** ivory paper, Newsreader +
-   DM Sans, deep-olive action color, numbered chapters, square photographs, asymmetric
+   DM Sans, deep-olive action color, square photographs, asymmetric
    composition.
 4. **Never introduce generic AI-generated design patterns.** DESIGN.md §16 lists them.
    This includes card grids, rounded containers, shadows, pill labels, icon

@@ -70,7 +70,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     ...(hasKindWords ? [{ label: "Kind Words", href: "/#kind-words" }] : []),
   ];
   const navServices = publishedServices.map((s) => ({
-    number: s.number,
     name: s.name,
     shortLine: s.shortLine,
     href: serviceHref(s.slug),

@@ -7,7 +7,7 @@
  */
 export const about = {
   label: "About",
-  headline: "Hi, I'm *Ellie*.",
+  headline: "Hi, I'm Ellie.",
   /** The first paragraph is set larger as a lead. */
   bio: [
     "I'm a mother, doula, early childhood educator, and private family care professional with a particular interest in the relationship between the wellbeing of children, their caregivers, and the homes they share.",
@@ -21,7 +21,7 @@ export const about = {
   pullSentence: "To me, these are all expressions of care.",
   ctaLabel: "A little more about my experience",
   background: {
-    heading: "A little more about my *background*.",
+    heading: "A little more about my background.",
     lead:
       "Most of what I know about caring for a family I learned by doing it: as a licensed resource parent since 2017, as a mother through adoption, as a postpartum doula, and as the owner and director of an early childhood community here in San Diego. My education gave that experience a framework.",
     groups: [
@@ -67,7 +67,7 @@ export const openingStatement = [
 ];
 
 export const philosophy = {
-  heading: "It's all *care*.",
+  heading: "It's all care.",
   paragraphs: [
     "I've always been interested in the many ways we care for one another.",
     "There's the care involved in holding a newborn through the quiet hours of the night, and the care involved in making sure there's something warm to eat when the morning comes.",

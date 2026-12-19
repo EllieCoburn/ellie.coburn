@@ -32,11 +32,10 @@ export function Signature() {
           </div>
         </header>
 
-        <ol className="rows offerings">
-          {featured.map((o, i) => (
+        <ul className="rows offerings">
+          {featured.map((o) => (
             <li key={o.id} className="offering">
               <div className="grid offering__grid">
-                <span className="num offering__num">{String(i + 1).padStart(2, "0")}</span>
                 <div className="offering__main">
                   <h3 className="t-sub offering__name">{o.name}</h3>
                   <p className="offering__summary">{o.summary}</p>
@@ -44,7 +43,7 @@ export function Signature() {
                 </div>
                 {o.inclusions.length > 0 && (
                   <div className="offering__inclusions">
-                    <p className="t-index muted">Things we might include</p>
+                    <p className="t-index muted">What it might include</p>
                     <ul className="offering__list t-small">
                       {o.inclusions.map((i) => (
                         <li key={i}>{i}</li>
@@ -63,7 +62,7 @@ export function Signature() {
               </div>
             </li>
           ))}
-        </ol>
+        </ul>
 
         {more.length > 0 && (
           <details className="more-offerings">
@@ -73,10 +72,9 @@ export function Signature() {
               </span>
               <span className="toggle" aria-hidden="true" />
             </summary>
-            <ol className="rows more-offerings__list">
-              {more.map((o, i) => (
+            <ul className="rows more-offerings__list">
+              {more.map((o) => (
                 <li key={o.id} className="grid more-offering">
-                  <span className="num">{String(featured.length + i + 1).padStart(2, "0")}</span>
                   <h3 className="t-lead more-offering__name">{o.name}</h3>
                   <p className="t-small more-offering__summary">
                     {o.summary}
@@ -87,7 +85,7 @@ export function Signature() {
                   </Link>
                 </li>
               ))}
-            </ol>
+            </ul>
           </details>
         )}
       </div>

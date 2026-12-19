@@ -40,9 +40,14 @@ export const photos: PhotoSlot[] = [
     id: "ellie-portrait",
     placement: "About section, beside the biography",
     subject: "Ellie at home or in a client-like domestic setting, natural light, relaxed, not a corporate headshot",
-    orientation: "portrait", ratio: "4:5", width: 1600, height: 2000,
+    orientation: "portrait", ratio: "2:3", width: 1333, height: 2000,
     recommendedFile: "/images/ellie/portrait.jpg",
-    alt: "",
+    // Supplied by Ellie for the About section on 2026-12-19. She is the only person in it.
+    // Used exactly as supplied: no retouching, color change or regeneration.
+    src: "/images/ellie/ellie-coburn-portrait.jpg",
+    permission: "approved",
+    alt: "Ellie Coburn outdoors in soft light, smiling, in tortoiseshell glasses and a pale green shirt",
+    focal: "50% 28%",
   }),
   slot({
     id: "ellie-detail",

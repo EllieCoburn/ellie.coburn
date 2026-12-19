@@ -16,7 +16,7 @@ import type { Testimonial } from "./types";
 
 export const kindWordsIntro = {
   label: "Kind Words",
-  heading: "From the families I've *cared for*.",
+  heading: "From the families I've cared for.",
 };
 
 export const testimonials: Testimonial[] = [];

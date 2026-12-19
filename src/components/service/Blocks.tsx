@@ -77,10 +77,9 @@ function Block({ block, service, interval }: { block: ServiceBlock; service: Ser
             {block.note && <p className="t-small muted chapters__note">{block.note}</p>}
           </div>
           <div className="wrap">
-            <ol className="rows chapters">
+            <ul className="rows chapters">
               {block.categories.map((c) => (
                 <li key={c.title} className="grid chapter-row">
-                  {c.number && <span className="num chapter-row__num">{c.number}</span>}
                   {/* h3 under a section heading; h2 when the block has none (no skipped levels). */}
                   {block.heading ? (
                     <h3 className="t-sub chapter-row__title">{c.title}</h3>
@@ -99,7 +98,7 @@ function Block({ block, service, interval }: { block: ServiceBlock; service: Ser
                   </div>
                 </li>
               ))}
-            </ol>
+            </ul>
           </div>
         </section>
       );
@@ -217,7 +216,6 @@ function Category({ c }: { c: ServiceCategory }) {
   return (
     <div className="ledger__col">
       <h3 className="ledger__title">
-        {c.number && <span className="num ledger__num">{c.number}</span>}
         {c.title}
       </h3>
       {c.description && <p className="ledger__desc">{c.description}</p>}

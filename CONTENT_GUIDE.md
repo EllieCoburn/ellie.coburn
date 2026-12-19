@@ -24,13 +24,17 @@ Text fields accept `*asterisks*` around one phrase to set it in italic:
   public URL (from `NEXT_PUBLIC_SITE_URL`) and `copyrightStartYear`. Also the
   service-area copy. `radiusMiles` (20) is an internal guide and stays unpublished
   (`radiusPublished: false`). Never add an address, ZIP code or map.
-- `home.ts`: the opening spread (label, statement, supporting line, buttons), the
+- `home.ts`: the opening spread (statement, supporting line, buttons), the
   service index heading and introduction, and the inquiry and thank-you copy.
+
+The `number`, `label`, `contentsLabel` and `plateLine` fields in these files are no
+longer shown anywhere (numbers and small labels were removed on 2026-12-19). Editing them
+changes nothing on the site.
 
 ## 2. Services (`services.ts`)
 
-Six chapters in fixed order. Each has `number`, `name`, `shortLine` (index and menus),
-`plateLine` (the typographic plate shown when no photograph exists), `accent`, `seo`,
+Six services in fixed order. Each has `name`, `shortLine` (index and menus), `accent`,
+`seo`,
 `headline`, `intro`, `body`, `blocks`, `photos`, `faqGroup`, `ctaLabel` and `related`.
 
 `blocks` is the page's composition, a sequence of patterns:
@@ -71,7 +75,7 @@ directs.
 
 Ten named arrangements. `featured: true` puts an offering in the homepage list (keep it to
 three or four); the rest sit in the expandable index. Each has its own inquiry link that
-preselects it in the form. Display numbers follow display order. Don't imply fixed
+preselects it in the form. Don't imply fixed
 inclusions, times or prices.
 
 ## 7. Investment (`pricing.ts`, server-only)

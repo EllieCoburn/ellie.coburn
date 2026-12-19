@@ -12,7 +12,6 @@ export function Investment() {
     <section id="investment" className="band band--linen investment" aria-labelledby="investment-title">
       <div className="wrap grid">
         <header className="investment__head">
-          <p className="t-index muted">{investmentIntro.label}</p>
           <Rich as="h2" id="investment-title" className="t-section" text={investmentIntro.heading} />
         </header>
         <div className="investment__intro prose">
@@ -20,12 +19,11 @@ export function Investment() {
             <p key={p}>{p}</p>
           ))}
         </div>
-        <ol className="rows investment__rows">
+        <ul className="rows investment__rows">
           {publishedServices.map((s) => {
             const p = publicPricing(s.slug);
             return (
               <li key={s.slug} className="investment__row">
-                <span className="num">{s.number}</span>
                 <Link href={serviceHref(s.slug)} className="investment__name">
                   {s.name}
                 </Link>
@@ -46,7 +44,7 @@ export function Investment() {
               </li>
             );
           })}
-        </ol>
+        </ul>
         <div className="investment__foot">
           <p className="t-small muted measure">{investmentIntro.expensesNote}</p>
           <Link href="/inquire" className="link link-arrow investment__cta">

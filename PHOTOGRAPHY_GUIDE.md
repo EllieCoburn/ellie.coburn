@@ -43,10 +43,10 @@ A slot shows nothing until it has a `src`, `permission: "approved"` and non-empt
 |---|---|---|---|---|
 | `hero` | Homepage opening, right column, bleeding off the edge | 4:5 · 2000×2500 | A lived-in family kitchen in morning light; a caregiver and child preparing food, hands in frame | The contents list of the six chapters |
 | `opening-detail` | Beside the opening statement | 4:5 · 1200×1500 | Folded laundry on a bed, or a bottle drying by a sink | Statement on its own |
-| `ellie-portrait` | About, beside the biography | 4:5 · 1600×2000 | Ellie at home, natural light, relaxed; not a corporate headshot | Two-column text with a pull sentence |
+| `ellie-portrait` | About, beside the biography | 4:5 crop · at least 1300px wide | Ellie at home, natural light, relaxed; not a corporate headshot. **In use:** Ellie's own headshot, supplied and approved 2026-12-19 | Two-column text with a pull sentence |
 | `ellie-detail` | About, margin | 4:5 · 1200×1500 | Ellie's hands at work | Pull sentence alone |
 | `philosophy-detail` | Philosophy band | 4:5 · 1200×1500 | Something warm being prepared in the early morning | Text only |
-| `{service}-index` ×6 | Homepage service index panel (desktop); inline under each row on phones | 4:5 · 1600×2000 (shown 3:2 on phones) | See `photography.ts` for each service's brief | Typographic plate: chapter numeral and descriptor on linen |
+| `{service}-index` ×6 | Homepage service index panel (desktop); inline under each row on phones | 4:5 · 1600×2000 (shown 3:2 on phones) | See `photography.ts` for each service's brief | No panel; the service rows run the full width |
 | `{service}-opening` ×6 | Service page opening, full bleed | 16:9 · 2560×1440 (cropped to 4:5 on phones; keep the subject central) | As above | Linen band with the introduction set large |
 | `postpartum-night` | Postpartum "Let me take the night" band | 4:5 · 1200×1500 | A dim nursery at night; no faces needed | Text only |
 | `housekeeping-plate` | Housekeeping page | 3:2 · 2400×1600 | Folded towels or linens in natural light | Caption becomes a statement |

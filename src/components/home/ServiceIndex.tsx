@@ -5,28 +5,26 @@ import { useState, type ReactNode } from "react";
 
 export interface IndexRow {
   slug: string;
-  number: string;
   name: string;
   shortLine: string;
-  plateLine: string;
-  accent: string;
   href: string;
-  /** Server-rendered approved photograph, or null for the typographic plate. */
+  /** Server-rendered approved photograph, or null. */
   photo: ReactNode | null;
 }
 
 /**
- * Pattern E with a companion panel (DESIGN.md §6.2). Every row shows its number, name
- * and line directly; the panel only echoes the focused/hovered row, so nothing depends
- * on hover. On small screens the panel is hidden and photographs sit inline.
+ * Pattern E (DESIGN.md §6.2): rows of name and one line, separated by hairlines. When any
+ * service has an approved photograph, a panel beside the rows shows the photograph of the
+ * focused/hovered row on desktop; every row still shows its name and line directly, so
+ * nothing depends on hover. Without photographs the rows simply run the width of the page.
  */
 export function ServiceIndex({ rows }: { rows: IndexRow[] }) {
   const [active, setActive] = useState(0);
-  const current = rows[active];
+  const hasPanel = rows.some((r) => r.photo);
 
   return (
-    <div className="sindex">
-      <ol className="sindex__rows rows">
+    <div className={`sindex${hasPanel ? " sindex--panel" : ""}`}>
+      <ul className="sindex__rows rows">
         {rows.map((r, i) => (
           <li key={r.slug} className={i === active ? "is-active" : undefined}>
             <Link
@@ -35,7 +33,6 @@ export function ServiceIndex({ rows }: { rows: IndexRow[] }) {
               onMouseEnter={() => setActive(i)}
               onFocus={() => setActive(i)}
             >
-              <span className="num">{r.number}</span>
               <span className="sindex__name">{r.name}</span>
               <span className="sindex__line">{r.shortLine}</span>
               <span className="sindex__arrow" aria-hidden="true">
@@ -45,27 +42,19 @@ export function ServiceIndex({ rows }: { rows: IndexRow[] }) {
             {r.photo && <div className="sindex__inline">{r.photo}</div>}
           </li>
         ))}
-      </ol>
+      </ul>
 
-      <div className="sindex__panel" aria-hidden="true">
-        <div className="sindex__sticky">
-          {rows.map((r, i) => (
-            <div key={r.slug} className={`sindex__plate${i === active ? " is-active" : ""}`} data-accent={r.accent}>
-              {r.photo ?? (
-                <div className="plate">
-                  <span className={`plate__num accent-${r.accent}`}>{r.number}</span>
-                  <p className="t-sub plate__line">
-                    <em>{r.plateLine}</em>
-                  </p>
-                </div>
-              )}
-            </div>
-          ))}
-          <p className="t-small muted sindex__caption">
-            {current.number} &middot; {current.name}
-          </p>
+      {hasPanel && (
+        <div className="sindex__panel" aria-hidden="true">
+          <div className="sindex__sticky">
+            {rows.map((r, i) => (
+              <div key={r.slug} className={`sindex__plate${i === active ? " is-active" : ""}`}>
+                {r.photo}
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

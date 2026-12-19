@@ -52,17 +52,15 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
   return (
     <article className={`chapter chapter--${service.slug}`} data-accent={service.accent}>
-      {/* B. Chapter opening */}
+      {/* B. Opening: the service name, then its headline */}
       <header className="wrap grid chapter-open">
-        <p className={`chapter-open__numeral accent-${service.accent}`} aria-hidden="true">
-          {service.number}
-        </p>
         <h1 className="chapter-open__title">
-          <span className="t-index chapter-open__name">
-            <span className="sr-only">Chapter {service.number}: </span>
+          <span className="chapter-open__name">
             {service.name}
+            <span className="sr-only">: </span>
           </span>
-          <span className="t-section chapter-open__headline">{rich(service.headline)}</span>
+          {/* A word joiner after hyphens keeps "well-fed" together when the headline wraps. */}
+          <span className="t-section chapter-open__headline">{rich(service.headline.replace(/(\w)-(\w)/g, "$1-\u2060$2"))}</span>
         </h1>
       </header>
 
@@ -145,7 +143,6 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 {related.map((r) => (
                   <li key={r.slug}>
                     <Link href={serviceHref(r.slug)} className="chapter-nav__link">
-                      <span className="num">{r.number}</span>
                       <span className="chapter-nav__name">{r.name}</span>
                     </Link>
                   </li>
@@ -157,8 +154,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             </div>
           )}
           <Link href={serviceHref(next.slug)} className="chapter-next">
-            <span className="t-index muted">Next chapter</span>
-            <span className={`chapter-next__num accent-${next.accent}`}>{next.number}</span>
+            <span className="t-index muted">Next</span>
             <Rich as="span" className="t-service chapter-next__name" text={next.name} />
           </Link>
         </div>

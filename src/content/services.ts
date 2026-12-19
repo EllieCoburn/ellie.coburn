@@ -26,7 +26,7 @@ export const services: Service[] = [
       description:
         "Daytime and overnight postpartum doula support in San Diego: responsive newborn care, rest for parents, feeding support within scope, meals and household help.",
     },
-    headline: "Care for *you*, too.",
+    headline: "Care for you, too.",
     intro:
       "The early days of parenthood ask an extraordinary amount of you. My hope is to create a little more room for recovery, rest, connection, and the opportunity to get to know your baby.",
     body: [
@@ -92,7 +92,7 @@ export const services: Service[] = [
       {
         type: "band",
         tone: "espresso",
-        heading: "Let me take the *night*.",
+        heading: "Let me take the night.",
         photo: "postpartum-night",
         paragraphs: [
           "Sleep can be one of the most difficult things to come by in the early weeks and months of parenthood.",
@@ -140,7 +140,7 @@ export const services: Service[] = [
       description:
         "Private newborn, infant, toddler and school-aged childcare in San Diego from an early childhood educator. Occasional, recurring, evening, weekend and overnight care.",
     },
-    headline: "Getting to know your *little* people.",
+    headline: "Getting to know your little people.",
     intro:
       "Individualized care grounded in a deep appreciation for childhood, a respect for the individuality of children, and considerable experience caring for them.",
     body: [
@@ -152,7 +152,7 @@ export const services: Service[] = [
       { type: "body" },
       {
         type: "moments",
-        heading: "A little about my *approach*.",
+        heading: "A little about my approach.",
         intro:
           "My training in early childhood education, including familiarity with RIE, Reggio Emilia and Waldorf approaches, shows up less in theory than in ordinary moments.",
         moments: [
@@ -226,7 +226,7 @@ export const services: Service[] = [
       description:
         "Restorative deep cleaning, routine housekeeping, household resets, laundry and linen care, and guest preparation for San Diego families.",
     },
-    headline: "The pleasure of coming *home*.",
+    headline: "The pleasure of coming home.",
     intro:
       "There is something particularly lovely about walking into a home that has been freshly cared for. Clean floors, an empty sink, folded laundry, and the feeling of climbing into a bed made with fresh linens.",
     body: [
@@ -344,7 +344,7 @@ export const services: Service[] = [
       description:
         "Home organization in San Diego: nurseries, playrooms, children's closets, pantries, wardrobes and linen closets, plus packing and unpacking for moves.",
     },
-    headline: "A place for the things that make up a *life*.",
+    headline: "A place for the things that make up a life.",
     intro:
       "Beautifully organized spaces are lovely to look at. The ones I appreciate most are the ones that make everyday life a little easier to live.",
     body: [
@@ -465,7 +465,7 @@ export const services: Service[] = [
       description:
         "In-home meal preparation for San Diego families: weekly family meals, postpartum meals, children's lunches, freezer meals, grocery and pantry support.",
     },
-    headline: "A well-fed *household*.",
+    headline: "A well-fed household.",
     intro:
       "Sometimes the greatest relief at the end of a long day is opening the refrigerator and finding something delicious already prepared.",
     body: [
@@ -530,7 +530,7 @@ export const services: Service[] = [
       {
         type: "band",
         tone: "deep-olive",
-        heading: "02 · Postpartum *nourishment*",
+        heading: "Postpartum nourishment",
         paragraphs: [
           "Comforting meals, convenient snacks, breakfasts that can be eaten with one hand, prepared lunches, family dinners and a freezer stocked for the weeks ahead. Food that's easy to reach while you recover.",
         ],
@@ -574,7 +574,7 @@ export const services: Service[] = [
       description:
         "Family concierge and household assistance in San Diego: errands, family scheduling, travel packing, care during travel, celebrations and recurring weekly help.",
     },
-    headline: "Consider it *taken care of*.",
+    headline: "Consider it taken care of.",
     intro:
       "For the appointments, errands, preparations, and seemingly endless little responsibilities that occupy so much of family life.",
     body: [
@@ -663,7 +663,7 @@ export const services: Service[] = [
       {
         type: "band",
         tone: "linen",
-        heading: "Arranged *individually*.",
+        heading: "Arranged individually.",
         paragraphs: [
           "Duties, purchasing arrangements, travel terms and responsibilities are agreed with each family before we begin. I don't access private accounts, make purchases, enter agreements, transport children or contact anyone on your behalf unless we've arranged it together in advance.",
         ],
