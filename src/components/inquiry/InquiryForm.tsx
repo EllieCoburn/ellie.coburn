@@ -397,7 +397,6 @@ export function InquiryForm(props: InquiryFormProps) {
             <Radios
               name="csFormat"
               legend="Preferred format"
-              hint="I’ll confirm which formats are available when we speak."
               options={CONSULT_FORMATS.map((t) => [t, CONSULT_FORMAT_LABELS[t]] as [string, string])}
               value={values.csFormat}
               onChange={(v) => set("csFormat", v)}

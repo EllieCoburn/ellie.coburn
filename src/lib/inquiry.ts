@@ -61,7 +61,7 @@ export const CONSULT_TOPIC_LABELS: Record<(typeof CONSULT_TOPICS)[number], strin
   travel: "Travel preparation",
   general: "General consultation",
 };
-/** A preference only: which formats are offered is confirmed in conversation. */
+/** Both formats confirmed by Ellie (2026-12-19). */
 export const CONSULT_FORMATS = ["in-home", "virtual", "no-preference"] as const;
 export const CONSULT_FORMAT_LABELS: Record<(typeof CONSULT_FORMATS)[number], string> = {
   "in-home": "In your home",

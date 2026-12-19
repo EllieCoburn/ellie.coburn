@@ -318,11 +318,12 @@ export const faqGroups: FaqGroup[] = [
         published: true,
       },
       {
-        // Not confirmed: which formats Ellie offers (in your home, virtual).
+        // Confirmed by Ellie on 2026-12-19: both formats.
         id: "consultation-format",
         question: "Are consultations held in person or virtually?",
-        answer: null,
-        published: false,
+        answer:
+          "Both. Consultations can take place in your home or virtually, and we'll choose the format that suits the questions you'd like to discuss.",
+        published: true,
       },
     ],
   },

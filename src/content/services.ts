@@ -512,8 +512,8 @@ export const services: Service[] = [
       description:
         "Individualized educational consultations with Ellie Coburn, M.Ed., covering infant care, early childhood development, childcare selection, and family organization.",
     },
-    // Ellie's wording (2026-12-19). Virtual and in-person formats are not described
-    // publicly until she confirms which she offers (SERVICE_VERIFICATION_CHECKLIST.md).
+    // Ellie's wording (2026-12-19). She offers consultations in the home and virtually
+    // (confirmed 2026-12-19; answered in the FAQ).
     intro: [
       "I offer private consultations to parents and caregivers seeking individualized guidance in areas of infant care, early childhood development, parenting, and household management.",
       "My approach is informed by a master's degree in Early Childhood Education, a bachelor's degree in Biocultural Anthropology, and nearly a decade of experience supporting children and families across a variety of personal and professional settings.",

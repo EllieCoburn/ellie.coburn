@@ -49,8 +49,8 @@ Created 2026-12-19. Nothing has been confirmed yet.
 
 ## Consultation operations
 
-- [ ] Formats offered: in the home, virtual, or both. The form asks only for a
-      preference. Evidence:
+- [x] Formats offered: both, in the home and virtually. Evidence: Ellie's written
+      confirmation in the build conversation, 2026-12-19.
 - [ ] Consultation pricing structure (short, standard, extended, in-home, virtual,
       written recommendations, research, follow-up). No figures until confirmed.
       Evidence:
