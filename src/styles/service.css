@@ -1,406 +1,389 @@
-/* Service chapter pages. DESIGN.md §6.2 B–H, §12. */
+/* Service pages, legal pages and simple pages. DESIGN.md §7. */
 
-/* ── B. Chapter opening ─────────────────────────────────────── */
+/* ── Introduction ──────────────────────────────────────────── */
 
-.chapter-open {
+.service-intro {
   padding-top: var(--s-7);
-  padding-bottom: var(--s-7);
 }
-.chapter-open__title {
+.service-intro__grid {
   display: grid;
-  gap: var(--s-4);
-  font-weight: inherit;
+  gap: var(--s-8) var(--gutter);
 }
-/* The service's name, set in the serif at a quieter size above the headline. */
-.chapter-open__name {
-  display: block;
-  font-family: var(--serif);
-  font-size: var(--t-sub);
-  font-weight: 300;
-  font-style: italic;
-  line-height: 1.15;
-  color: var(--olive-ink);
-}
-.chapter-open__headline {
-  display: block;
-  max-width: 13em;
-}
-@media (min-width: 1024px) {
-  .chapter-open {
-    padding-top: var(--s-9);
-    padding-bottom: var(--s-8);
-  }
-  .chapter-open__title {
-    grid-column: 1 / span 10;
-  }
-}
-
-.chapter-photo .photo {
-  aspect-ratio: 4 / 5 !important;
-}
-@media (min-width: 768px) {
-  .chapter-photo .photo {
-    aspect-ratio: 16 / 9 !important;
-    max-height: 86svh;
-  }
-}
-
-.chapter-intro {
-  padding-block: var(--gap-breath);
-}
-.chapter-intro__text {
-  max-width: 34rem;
-  font-size: clamp(1.375rem, 1.15rem + 0.9vw, 2rem);
-  line-height: 1.32;
-}
-/* Housekeeping's accent is the stone rule (DESIGN.md §3.2). */
-.chapter-intro--stone {
-  border-top: 6px solid var(--stone);
-}
-@media (min-width: 1024px) {
-  .chapter-intro__text {
-    grid-column: 1 / span 8;
-  }
-}
-
-/* ── Body ───────────────────────────────────────────────────── */
-
-.sbody__text {
-  max-width: 36rem;
-}
-.sbody__coda {
-  padding-top: var(--s-3);
-}
-@media (min-width: 768px) {
-  .sbody__text {
-    grid-column: 1 / span 6;
-  }
-}
-@media (min-width: 1024px) {
-  .sbody__text {
-    grid-column: 1 / span 7;
-  }
-}
-
-/* ── D. Statement ───────────────────────────────────────────── */
-
-.statement__text {
-  max-width: 22em;
-}
-.statement .t-section.statement__text {
-  max-width: 14em;
-}
-@media (min-width: 768px) {
-  .statement__text {
-    grid-column: 1 / -1;
-  }
-}
-@media (min-width: 1024px) {
-  .statement__text {
-    grid-column: 1 / span 9;
-  }
-  .statement--right .statement__text {
-    grid-column: 1 / span 9;
-  }
-}
-
-/* ── F. Ledger and section headings ─────────────────────────── */
-
-.sblock__heading {
-  max-width: 14em;
-}
-.sblock__note {
-  margin-top: var(--s-5);
-}
-.sblock__ledger {
-  margin-top: var(--s-8);
-}
-
-/* ── E. Numbered categories ─────────────────────────────────── */
-
-.chapters__head {
-  row-gap: var(--s-5);
-  margin-bottom: var(--s-7);
-}
-.chapters__note {
-  max-width: 30rem;
-}
-@media (min-width: 1024px) {
-  .chapters__heading {
-    grid-column: 1 / span 6;
-  }
-  .chapters__note {
-    grid-column: 8 / span 5;
-    align-self: end;
-  }
-}
-.chapter-row {
-  row-gap: var(--s-3);
-  padding-block: var(--s-6);
-  align-items: baseline;
-}
-.chapter-row__detail {
-  max-width: 36rem;
-}
-.chapter-row__items {
-  margin-top: var(--s-3);
-  color: var(--olive-ink);
-  columns: 2 14rem;
-  column-gap: var(--gutter);
-}
-.chapter-row__items li {
-  padding-block: 3px;
-  break-inside: avoid;
-}
-@media (min-width: 1024px) {
-  .chapter-row__title {
-    grid-column: 1 / span 5;
-  }
-  .chapter-row__detail {
-    grid-column: 7 / span 6;
-  }
-}
-
-/* ── G. Bands on service pages ──────────────────────────────── */
-
-.sband {
-  margin-top: var(--gap-breath);
-}
-.sband .wrap {
-  row-gap: var(--s-6);
-}
-.sband__text {
-  max-width: 34rem;
-}
-.sband__prose {
-  margin-top: var(--s-5);
-}
-.sband.on-dark .sband__prose {
-  color: var(--stone-on-dark);
-}
-@media (min-width: 1024px) {
-  .sband__title {
-    grid-column: 1 / span 5;
-  }
-  .sband__text {
-    grid-column: 7 / span 5;
-  }
-  .sband__media {
-    grid-column: 1 / span 4;
-  }
-}
-/* The next block after a band keeps its own interval. */
-.sband + .sblock {
-  margin-top: 0;
-}
-
-/* ── Moments ─────────────────────────────────────────────────── */
-
-.moments__head {
-  row-gap: var(--s-5);
-  margin-bottom: var(--s-7);
-}
-.moments__intro {
-  max-width: 32rem;
-}
-.moment {
-  row-gap: var(--s-2);
-  padding-block: var(--s-5);
-}
-.moment__title {
-  font-style: italic;
-  font-weight: 300;
-}
-.moment__text {
-  margin: 0;
-  max-width: 36rem;
-}
-@media (min-width: 1024px) {
-  .moments__heading {
-    grid-column: 1 / span 6;
-  }
-  .moments__intro {
-    grid-column: 7 / span 5;
-    align-self: end;
-  }
-  .moment__title {
-    grid-column: 1 / span 4;
-  }
-  .moment__text {
-    grid-column: 6 / span 6;
-  }
-}
-
-/* ── Flow: a list set as running serif text ─────────────────── */
-
-.flow__list {
+.service-intro__text {
   display: flex;
-  flex-wrap: wrap;
-  column-gap: 0.4em;
-  row-gap: 0.1em;
-  max-width: 34em;
-  margin-top: var(--s-5);
+  flex-direction: column;
+  gap: var(--s-4);
+  max-width: 40em;
 }
-.flow__list li:not(:last-child)::after {
-  content: "\00b7";
-  margin-left: 0.4em;
-  color: var(--olive);
-}
-@media (min-width: 1024px) {
-  .flow__heading {
-    grid-column: 1 / span 2;
-    padding-top: 0.9em;
-  }
-  .flow__list {
-    grid-column: 3 / span 9;
-    margin-top: 0;
-  }
-}
-
-/* ── H. Notes ───────────────────────────────────────────────── */
-
-.notes {
-  row-gap: var(--s-6);
-}
-.notes__list {
-  display: grid;
-  gap: var(--s-5);
-}
-.note {
-  padding-left: var(--s-4);
-  border-left: var(--hairline);
-}
-.note__title {
-  font-weight: 500;
-  font-size: var(--t-small);
-}
-.note__text {
-  margin: var(--s-2) 0 0;
-  max-width: 30rem;
-}
-@media (min-width: 1024px) {
-  .notes__heading {
-    grid-column: 1 / span 3;
-  }
-  .notes__list {
-    grid-column: 4 / span 9;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: var(--gutter);
-  }
-  .notes__list:only-child {
-    grid-column: 1 / span 6;
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* ── C. Plate ───────────────────────────────────────────────── */
-
-.splate {
-  row-gap: var(--s-4);
-  align-items: end;
-}
-@media (min-width: 1024px) {
-  .splate--left .splate__media {
-    grid-column: 1 / span 7;
-  }
-  .splate--left .splate__caption {
-    grid-column: 9 / span 3;
-  }
-  .splate--right .splate__media {
-    grid-column: 6 / span 7;
-    grid-row: 1;
-  }
-  .splate--right .splate__caption {
-    grid-column: 2 / span 3;
-    grid-row: 1;
-  }
-}
-
-/* ── Investment row, FAQ, navigation ────────────────────────── */
-
-.chapter-price {
-  row-gap: var(--s-4);
-}
-/* One continuous hairline across the row, gutter included. */
-.chapter-price::before {
-  content: "";
-  grid-column: 1 / -1;
-  border-top: var(--hairline);
+.service-intro__text .t-page {
   margin-bottom: var(--s-2);
 }
-.chapter-price__note {
+.service-intro__text .actions {
   margin-top: var(--s-4);
 }
-.chapter-price__rate {
+.crumb {
+  font-size: var(--t-small);
+  font-weight: 500;
+}
+.crumb__link {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.22em;
+}
+.crumb__link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* "What's included": an index of the page, beside the introduction. */
+.service-index h2 {
+  margin-bottom: var(--s-3);
+}
+.service-index ul {
+  border-top: 1px solid var(--ink);
+}
+.service-index li {
+  border-bottom: 1px solid var(--line);
+}
+.service-index__link {
   display: flex;
-  justify-content: space-between;
-  gap: var(--s-5);
-  padding-block: var(--s-3);
-}
-@media (min-width: 1024px) {
-  .chapter-price__label {
-    grid-column: 1 / span 3;
-    padding-top: 0.8em;
-  }
-  .chapter-price__body {
-    grid-column: 4 / span 7;
-  }
-}
-
-.chapter-faq {
-  row-gap: var(--s-5);
-}
-@media (min-width: 1024px) {
-  .chapter-faq__title {
-    grid-column: 1 / span 3;
-  }
-  .chapter-faq__list {
-    grid-column: 4 / span 8;
-  }
-}
-
-.chapter-nav {
-  row-gap: var(--s-8);
-  align-items: end;
-}
-.chapter-nav__list {
-  margin-top: var(--s-4);
-}
-.chapter-nav__link {
-  display: grid;
-  grid-template-columns: 1fr;
-  align-items: baseline;
-  min-height: 52px;
-  padding-block: 12px;
-  text-decoration: none;
-}
-.chapter-nav__name {
-  font-family: var(--serif);
-  font-size: var(--t-lead);
-  font-weight: 300;
-}
-.chapter-nav__link:hover .chapter-nav__name {
-  font-style: italic;
-}
-.chapter-nav__all {
-  display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  margin-top: var(--s-4);
-}
-.chapter-next {
-  display: grid;
-  gap: var(--s-3);
+  justify-content: space-between;
+  min-height: 48px;
+  padding-block: 10px;
+  font-weight: 500;
   text-decoration: none;
 }
-.chapter-next:hover .chapter-next__name {
-  font-style: italic;
+.service-index__link .arrow {
+  transform: rotate(90deg);
+  color: var(--muted);
+}
+.service-index__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.service-index__link:hover .arrow {
+  transform: rotate(90deg) translateX(2px);
+}
+
+@media (min-width: 1024px) {
+  .service-intro__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+  }
+  .service-intro__text {
+    grid-column: 1 / span 7;
+  }
+  .service-index {
+    grid-column: 9 / -1;
+    padding-top: 2.4rem;
+  }
+  .service-intro__media {
+    grid-column: 8 / -1;
+  }
+}
+
+/* ── Groups: categories with lists ─────────────────────────── */
+
+.sgroups__grid {
+  display: grid;
+  gap: var(--s-8) var(--gutter);
+}
+@media (min-width: 640px) {
+  .sgroups__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 @media (min-width: 1024px) {
-  .chapter-nav__related {
+  .sgroups__grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.sgroup {
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--ink);
+}
+.sgroup__title {
+  margin-bottom: var(--s-3);
+}
+.sgroup__desc {
+  margin-bottom: var(--s-4);
+  color: var(--muted);
+  max-width: 28em;
+}
+
+/* ── Feature band (e.g. Deep Cleaning, Overnight care) ─────── */
+
+.sfeature__grid {
+  display: grid;
+  gap: var(--s-7) var(--gutter);
+}
+.sfeature__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  max-width: 36em;
+}
+.sfeature__text h2 {
+  margin-bottom: var(--s-2);
+}
+.sfeature__items {
+  align-self: start;
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--ink);
+}
+@media (min-width: 640px) {
+  .sfeature__items {
+    columns: 2;
+  }
+}
+@media (min-width: 1024px) {
+  .sfeature__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .sfeature__text {
     grid-column: 1 / span 5;
   }
-  .chapter-next {
-    grid-column: 8 / span 5;
+  .sfeature__items {
+    grid-column: 7 / -1;
+    margin-top: 0.5rem;
   }
+  .sfeature--photo .sfeature__text {
+    grid-column: 1 / span 4;
+  }
+  .sfeature--photo .sfeature__items {
+    grid-column: 5 / span 4;
+    columns: 1;
+  }
+  .sfeature__media {
+    grid-column: 9 / -1;
+  }
+  /* A feature with no list runs wider rather than leaving a column empty. */
+  .sfeature__text:only-child {
+    grid-column: 1 / span 8;
+    max-width: 48em;
+  }
+  .sfeature--photo .sfeature__text:first-child:nth-last-child(2) {
+    grid-column: 1 / span 7;
+  }
+}
+
+/* ── Approach ──────────────────────────────────────────────── */
+
+.sapproach__grid {
+  display: grid;
+  gap: var(--s-7) var(--gutter);
+}
+@media (min-width: 640px) {
+  .sapproach__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .sapproach__grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+.sapproach__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--ink);
+}
+
+/* ── Plain list in columns ─────────────────────────────────── */
+
+.slist__grid {
+  display: grid;
+  gap: var(--s-6) var(--gutter);
+}
+.slist__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.slist__items {
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--ink);
+}
+@media (min-width: 640px) {
+  .slist__items {
+    columns: 2;
+  }
+}
+@media (min-width: 1024px) {
+  .slist__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .slist__head {
+    grid-column: 1 / span 4;
+  }
+  .slist__items {
+    grid-column: 5 / -1;
+    columns: 3;
+  }
+}
+
+/* ── Good to know ──────────────────────────────────────────── */
+
+.snotes__grid {
+  display: grid;
+  gap: var(--s-6) var(--gutter);
+}
+.snotes__list {
+  display: grid;
+  gap: var(--s-6) var(--gutter);
+}
+.snote {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line);
+}
+.snote dt {
+  font-weight: 600;
+}
+.snote dd {
+  font-size: var(--t-small);
+  color: var(--muted);
+  max-width: 34em;
+}
+@media (min-width: 768px) {
+  .snotes__list--2,
+  .snotes__list--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .snotes__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .snotes__grid > h2 {
+    grid-column: 1 / span 4;
+  }
+  .snotes__list {
+    grid-column: 5 / -1;
+  }
+  .snotes__list--1 {
+    grid-column: 5 / span 5;
+  }
+  .snotes__list--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ── Rates and inquiry ─────────────────────────────────────── */
+
+.sinquire__grid {
+  display: grid;
+  gap: var(--s-8) var(--gutter);
+}
+.sinquire__rates,
+.sinquire__action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-4);
+}
+.sinquire__rates {
+  max-width: 36em;
+}
+.sinquire__action .btn {
+  margin-top: var(--s-3);
+}
+@media (min-width: 1024px) {
+  .sinquire__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .sinquire__rates {
+    grid-column: 1 / span 6;
+  }
+  .sinquire__action {
+    grid-column: 8 / -1;
+  }
+}
+
+/* ── Related services ──────────────────────────────────────── */
+
+.srelated__grid {
+  display: grid;
+  gap: var(--s-7) var(--gutter);
+}
+@media (min-width: 768px) {
+  .srelated__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .srelated .section-head {
+    align-items: baseline;
+  }
+  .srelated .section-head > :nth-child(2) {
+    justify-self: end;
+  }
+}
+.svc--compact {
+  border-top-width: 1px;
+}
+
+/* ── Legal pages ───────────────────────────────────────────── */
+
+.legal {
+  padding-block: var(--s-7) var(--section);
+}
+.legal__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  max-width: 44em;
+  margin-bottom: var(--s-9);
+}
+.legal__section {
+  display: grid;
+  gap: var(--s-3) var(--gutter);
+  padding-block: var(--s-6);
+  border-top: 1px solid var(--line);
+}
+.legal__title {
+  font-size: var(--t-card);
+  font-weight: 560;
+  line-height: 1.3;
+}
+.legal__text {
+  max-width: 42em;
+}
+.legal__text p + p,
+.legal__items {
+  margin-top: var(--s-4);
+}
+.legal__items {
+  padding-left: 1.2em;
+  list-style: disc;
+}
+.legal__items li + li {
+  margin-top: 6px;
+}
+@media (min-width: 1024px) {
+  .legal__section {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .legal__title {
+    grid-column: 1 / span 4;
+  }
+  .legal__text {
+    grid-column: 5 / span 7;
+  }
+}
+
+/* ── Simple pages (thank you, not found) ───────────────────── */
+
+.simple-page {
+  padding-block: var(--s-9) var(--section);
+}
+.simple-page__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-5);
+  max-width: 40em;
 }

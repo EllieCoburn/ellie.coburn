@@ -1,6 +1,6 @@
 import type { LegalSection } from "@/content/legal";
 
-/** Privacy and Terms: a body column with section titles in the margin (pattern H). */
+/** Privacy and Terms: section titles beside a readable body column. */
 export function LegalPage({
   heading,
   intro,
@@ -13,11 +13,11 @@ export function LegalPage({
   sections: LegalSection[];
 }) {
   return (
-    <article className="wrap grid legal pb-chapter">
+    <article className="wrap legal">
       <header className="legal__head">
-        <h1 className="t-section">{heading}</h1>
+        <h1 className="t-page">{heading}</h1>
         <p className="t-lead legal__intro">{intro}</p>
-        <p className="t-small muted">Last updated {updated}</p>
+        <p className="small muted">Last updated {updated}</p>
       </header>
       <div className="legal__body">
         {sections.map((s) => (

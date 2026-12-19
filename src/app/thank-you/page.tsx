@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { seo } from "@/content/seo";
 import { inquiryCopy } from "@/content/home";
-import { Rich } from "@/components/Rich";
 
 /*
  * Reached only after the server confirmed delivery (InquiryForm pushes here on a
@@ -17,16 +16,14 @@ export const metadata: Metadata = {
 export default function ThankYouPage() {
   const s = inquiryCopy.success;
   return (
-    <section className="wrap grid thanks pb-chapter">
-      <div className="thanks__text">
-        <Rich as="h1" className="t-hero thanks__title" text={s.heading} />
-        <p className="t-lead thanks__body">{s.body}</p>
-        <p className="t-small muted">{s.note}</p>
-        <p className="thanks__sign t-sub">
-          <em>Warmly, Ellie</em>
-        </p>
-        <Link href="/" className="link link-arrow">
-          Back to the beginning
+    <section className="wrap simple-page">
+      <div className="simple-page__text">
+        <h1 className="t-page">{s.heading}</h1>
+        <p className="t-lead">{s.body}</p>
+        <p className="muted">{s.note}</p>
+        <p>Warmly, Ellie</p>
+        <Link href="/" className="btn btn--secondary">
+          Back to the homepage
         </Link>
       </div>
     </section>

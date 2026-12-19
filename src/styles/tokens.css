@@ -1,100 +1,79 @@
-/*
- * Design tokens. Mirrors DESIGN.md §3–§11. Change a value here and in DESIGN.md
- * together, never one without the other.
- */
+/* Design tokens. Mirrors DESIGN.md §3–§5. Change a value here and there together. */
+
 :root {
-  /* Color: surfaces */
-  --porcelain: #faf8f4;
-  --ivory: #f5f2eb;
-  --linen: #eae5db;
-  --stone: #d8d1c4;
-  /* Color: ink and dark surfaces */
-  --walnut: #302b27;
-  --espresso: #39332e;
-  --deep-olive: #4d5344;
-  --deep-olive-hover: #40463a;
-  /* Color: accents */
-  --olive: #757967;
-  --olive-ink: #62665a;
-  --tobacco: #99765c;
-  --tobacco-ink: #7e5e46;
-  --clay: #ac8a79;
-  /* Clay deepened to pass 3:1 for large numerals on ivory (3.6) and linen (3.2). */
-  --clay-numeral: #987767;
-  --stone-on-dark: #d8d1c4;
-  --error: #8c2f1c;
-  --hairline: 1px solid var(--stone);
-  --hairline-dark: 1px solid rgba(245, 242, 235, 0.16);
+  /* Color (DESIGN.md §3). Contrast measured on --paper unless noted. */
+  --paper: #fcfcfa; /* soft white: the page */
+  --warm: #f4f3ef; /* warm white band (About, feature bands) */
+  --stone: #eae9e5; /* natural stone band (How it works, inquiry) */
+  --line: #dad9d3; /* hairlines, decorative only */
+  --field-line: #8c8e87; /* form field borders, 3.2:1 */
+  --ink: #292a28; /* soft graphite: text, 14:1 */
+  --charcoal: #20211f; /* deep charcoal: buttons, footer */
+  --muted: #5f615b; /* secondary text, 6.1:1 (5.2:1 on stone) */
+  --green: #596253; /* muted natural green: one band per page, 6.2:1 with paper */
+  --green-ink: #4e5648; /* green as small text, 7.4:1 */
+  --on-dark: #fcfcfa;
+  --on-dark-muted: rgba(252, 252, 250, 0.8); /* 4.7:1 on green, 12:1 on charcoal */
+  --on-dark-line: rgba(252, 252, 250, 0.28);
+  --error: #9a2e1a; /* 7.3:1 */
+  --btn-hover: #3b3d38;
 
-  /* Type families (set by next/font in layout.tsx) */
-  --serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
-  --sans: var(--font-dm-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Type (DESIGN.md §4). One family: Instrument Sans, variable weight and width. */
+  --sans: var(--font-sans), system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --display-stretch: 92%;
 
-  /* Type scale (fluid 375 → 1440) */
-  --t-hero: clamp(3.25rem, 1.95rem + 5.6vw, 7.25rem);
-  --t-section: clamp(2.5rem, 1.75rem + 3.2vw, 4.75rem);
-  --t-service: clamp(2.25rem, 1.7rem + 2.3vw, 3.625rem);
-  --t-sub: clamp(1.5rem, 1.25rem + 1vw, 2.25rem);
-  --t-lead: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
-  --t-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
-  --t-small: clamp(0.9375rem, 0.9rem + 0.15vw, 1.0625rem);
-  --t-nav: 0.9375rem;
-  --t-index: 0.9375rem;
-  --t-numeral: clamp(6rem, 4rem + 9vw, 13rem);
+  --t-hero: clamp(2.5rem, 1.6rem + 3.4vw, 4.5rem); /* 40 → 72 */
+  --t-page: clamp(2.375rem, 1.8rem + 2.2vw, 3.75rem); /* 38 → 60 */
+  --t-section: clamp(1.875rem, 1.45rem + 1.6vw, 3rem); /* 30 → 48 */
+  --t-subsection: clamp(1.625rem, 1.35rem + 1vw, 2.25rem); /* 26 → 36 */
+  --t-service: clamp(1.5rem, 1.3rem + 0.75vw, 2rem); /* 24 → 32 */
+  --t-card: clamp(1.1875rem, 1.1rem + 0.35vw, 1.4375rem); /* 19 → 23 */
+  --t-lead: clamp(1.1875rem, 1.08rem + 0.45vw, 1.4375rem); /* 19 → 23 */
+  --t-lead-sm: clamp(1.125rem, 1.07rem + 0.25vw, 1.3125rem); /* 18 → 21 */
+  --t-body: clamp(1rem, 0.96rem + 0.18vw, 1.125rem); /* 16 → 18 */
+  --t-small: 0.9375rem; /* 15 */
+  --t-nav: 0.9375rem; /* 15 */
+  --t-label: 0.875rem; /* 14 */
 
-  /* Space (8px base) */
+  /* Space (DESIGN.md §5) */
   --s-1: 4px;
   --s-2: 8px;
   --s-3: 12px;
   --s-4: 16px;
-  --s-5: 24px;
-  --s-6: 32px;
-  --s-7: 48px;
-  --s-8: 64px;
-  --s-9: 96px;
-  --s-10: 128px;
-  --s-11: 192px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-7: 32px;
+  --s-8: 48px;
+  --s-9: 64px;
+  --section: clamp(3rem, 1.6rem + 4.4vw, 6.5rem); /* 48 → 90 (1440) → 104 */
+  --section-tight: clamp(2.5rem, 1.7rem + 2.6vw, 4.5rem); /* 40 → 64 (1440) → 72 */
+  --head-gap: clamp(1.5rem, 1rem + 1.6vw, 2.75rem); /* heading row → content */
 
-  /* Section intervals (DESIGN.md §5.2): mobile values, desktop below */
-  --gap-breath: 40px;
-  --gap-chapter: 64px;
-  --gap-silence: 88px;
-
-  /* Grid */
-  --columns: 4;
-  --margin: 22px;
+  /* Grid (DESIGN.md §5.3) */
+  --margin: 20px;
   --gutter: 16px;
-  --max: 1560px;
+  --content-max: 1680px;
+  --header-h: 60px;
 
-  /* Header */
-  --header-h: 64px;
-
-  /* Motion */
+  /* Shape and motion */
+  --radius: 4px;
   --ease: cubic-bezier(0.2, 0, 0, 1);
   --dur-press: 120ms;
-  --dur-ui: 220ms;
-  --dur-image: 600ms;
+  --dur-ui: 200ms;
+  --dur-image: 500ms;
 }
 
 @media (min-width: 768px) {
   :root {
-    --columns: 8;
-    --margin: 40px;
+    --margin: 32px;
     --gutter: 24px;
-    --gap-breath: 56px;
-    --gap-chapter: 88px;
-    --gap-silence: 120px;
   }
 }
 
 @media (min-width: 1024px) {
   :root {
-    --columns: 12;
-    --margin: clamp(48px, 5.6vw, 104px);
+    --margin: clamp(40px, 4.2vw, 80px);
     --gutter: 32px;
-    --gap-breath: 64px;
-    --gap-chapter: 112px;
-    --gap-silence: 152px;
-    --header-h: 76px;
+    --header-h: 72px;
   }
 }

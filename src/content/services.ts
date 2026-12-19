@@ -1,682 +1,531 @@
 /**
- * The six service collections (and one unpublished service).
+ * The six services (and one unpublished service).
  *
  * - `published: false` removes a service from navigation, routes, sitemap, metadata
  *   and structured data.
  * - Order in this array is the order everywhere on the site.
- * - `blocks` is the page composition. Each chapter deliberately uses a different sequence
- *   of patterns (DESIGN.md §15). Keep them different.
+ * - Copy is plain and specific: what the work is, in Ellie's own voice (EDITORIAL.md).
+ *   No taglines or poetic headlines.
  *
  * See CONTENT_GUIDE.md §2.
  */
 import type { Service, ServiceSlug } from "./types";
 
 export const services: Service[] = [
-  // ───────────────────────────────────────────── 01
   {
     slug: "postpartum",
     number: "01",
     name: "Postpartum",
     published: true,
-    shortLine: "Daytime and overnight care in the early weeks, for your baby and for you.",
-    plateLine: "Room for recovery, rest, and getting to know your baby.",
-    accent: "clay",
+    summary: "Daytime and overnight doula support for families welcoming a new baby.",
+    highlights: ["Overnight newborn care", "Feeding support within your plan", "Meals, laundry and household help", "Help for older siblings"],
     seo: {
       title: "Postpartum Doula & Overnight Newborn Care in San Diego | Ellie Coburn",
       description:
-        "Daytime and overnight postpartum doula support in San Diego: responsive newborn care, rest for parents, feeding support within scope, meals and household help.",
+        "Daytime and overnight postpartum doula support in San Diego: newborn care, rest for parents, feeding support within scope, meals, laundry and household help.",
     },
-    headline: "Care for you, too.",
-    intro:
-      "The early days of parenthood ask an extraordinary amount of you. My hope is to create a little more room for recovery, rest, connection, and the opportunity to get to know your baby.",
-    body: [
-      "Some days you may want to spend our entire visit together, talking through the little things that have come up since bringing your baby home. On others, you may want to hand me your little one, take a long shower, and climb back into bed.",
-      "There is room for both.",
+    intro: [
+      "I provide daytime and overnight postpartum doula support in the weeks and months after a baby arrives.",
+      "Each visit is shaped around what you need that day. Some days that means caring for your baby while you sleep or shower. Other days it means talking through questions, preparing meals, or getting the laundry done.",
     ],
-    blocks: [
-      { type: "body" },
+    sections: [
       {
-        type: "ledger",
-        heading: "What postpartum care can include.",
-        columns: 3,
+        type: "groups",
+        id: "included",
+        heading: "What postpartum care includes",
         categories: [
           {
-            title: "Daytime postpartum care",
+            title: "Daytime care",
             items: [
-              "Responsive newborn care",
-              "Opportunities for parental rest",
+              "Newborn care while you rest",
               "Feeding support within scope",
-              "Bottle preparation",
-              "Washing bottles and pump parts",
+              "Bottle preparation and cleaning",
+              "Washing pump parts",
               "Diapering and soothing",
-              "Practical newborn care education",
-              "Infant laundry",
-              "Nursery organization",
-              "Sibling adjustment",
-              "Meal and snack preparation",
-              "Household resets",
-              "Emotional support",
+              "Practical newborn care questions",
+              "Help for older siblings",
             ],
           },
           {
-            title: "Overnight postpartum care",
+            title: "Overnight care",
             items: [
-              "Attentive overnight newborn care",
-              "Responsive soothing",
-              "Diaper changes",
-              "Agreed-upon feeding support",
+              "Overnight newborn care",
+              "Diaper changes and soothing",
               "Bringing baby to a nursing parent",
-              "Bottle feeding according to your arrangements",
-              "Returning baby to an appropriate sleep space",
-              "Washing feeding equipment",
-              "Preparing supplies for the following day",
-              "Quiet infant-related household help",
+              "Bottle feeds as you've arranged",
+              "Settling baby in a safe sleep space",
               "Notes on the night",
               "A morning handoff",
             ],
           },
           {
-            title: "Postpartum household support",
+            title: "Around the house",
             items: [
+              "Meal and snack preparation",
+              "Infant and family laundry",
               "Fresh linens",
-              "Meal preparation",
-              "Laundry",
               "Nursery resets",
-              "Household replenishment",
-              "Preparing the home for a new baby",
-              "Practical support for older siblings",
+              "Restocking supplies",
+              "Getting the house ready before baby arrives",
             ],
           },
         ],
       },
       {
-        type: "band",
-        tone: "espresso",
-        heading: "Let me take the night.",
-        photo: "postpartum-night",
-        paragraphs: [
-          "Sleep can be one of the most difficult things to come by in the early weeks and months of parenthood.",
-          "During our nights together, we'll establish a rhythm that respects your feeding preferences, your baby's needs, and the ways in which you'd like to be involved.",
-          "For some families, that means bringing baby to a parent to nurse and taking over again immediately afterward. For others, it means managing agreed-upon bottle feeds while the household rests.",
-          "My goal is to make your night feel considerably lighter.",
-        ],
-      },
-      {
-        type: "notes",
-        heading: "A few things to know.",
-        notes: [
-          {
-            title: "Nonclinical support",
-            text: "Doula care is practical and emotional, not medical. Questions about your recovery or your baby's health belong with your healthcare providers, and I'm always glad to help you write them down.",
-          },
-          {
-            title: "Your feeding plan",
-            text: "I follow the feeding arrangements you choose. For feeding difficulties, I'll encourage you to reach out to a lactation consultant or your pediatrician.",
-          },
-          {
-            title: "Awake overnight",
-            text: "How the night is spent, and what rest looks like for everyone, is agreed before our first night together.",
-          },
+        type: "feature",
+        id: "overnight",
+        heading: "How overnight care works",
+        photo: "postpartum-feature",
+        text: [
+          "Before our first night, we agree on how feeds will work. Some families want their baby brought to them to nurse and then handed back. Others prefer that I take care of bottle feeds so everyone else can sleep.",
+          "Through the night I change, soothe and settle your baby, wash bottles and pump parts, and set up what you'll need the next day. In the morning I hand over notes on how the night went.",
         ],
       },
     ],
-    photos: { opening: "postpartum-opening", index: "postpartum-index", menu: "postpartum-index" },
+    notes: [
+      {
+        title: "Nonclinical support",
+        text: "Doula care is practical and emotional, not medical. Questions about your recovery or your baby's health belong with your healthcare providers.",
+      },
+      {
+        title: "Your feeding plan",
+        text: "I follow the feeding plan you choose. For feeding difficulties, I'll encourage you to contact a lactation consultant or your pediatrician.",
+      },
+    ],
+    photos: { card: "postpartum-card", opening: "postpartum-opening" },
     faqGroup: "postpartum-childcare",
     ctaLabel: "Inquire about postpartum care",
     related: ["nourishment", "housekeeping", "infancy-childhood"],
   },
 
-  // ───────────────────────────────────────────── 02
   {
     slug: "infancy-childhood",
     number: "02",
     name: "Infancy & Childhood",
     published: true,
-    shortLine: "Private care for newborns through school-aged children, occasional or recurring.",
-    plateLine: "Care grounded in familiarity, predictability, and trust.",
-    accent: "olive",
+    summary: "Experienced private childcare for newborns through school-aged children, occasional or recurring.",
+    highlights: ["Newborn and infant care", "Toddlers through school age", "Evenings, weekends and overnights", "Care during appointments"],
     seo: {
       title: "Private Infant & Child Care in San Diego | Ellie Coburn",
       description:
         "Private newborn, infant, toddler and school-aged childcare in San Diego from an early childhood educator. Occasional, recurring, evening, weekend and overnight care.",
     },
-    headline: "Getting to know your little people.",
-    intro:
-      "Individualized care grounded in a deep appreciation for childhood, a respect for the individuality of children, and considerable experience caring for them.",
-    body: [
-      "I have a particular love for infancy and an immense appreciation for how much is happening during these earliest months of life.",
-      "I approach babies as capable, communicative individuals. I take the time to observe their cues, learn their preferences, and establish a relationship grounded in familiarity, predictability, and trust.",
-      "As children grow, I'm equally delighted by their emerging personalities, their imaginations, and the wonderfully individual ways they make sense of the world.",
+    intro: [
+      "I provide private childcare for newborns through school-aged children, either occasionally or on a regular schedule.",
+      "My background is in early childhood education, and I have a particular affinity for infants. With older children, I follow your family's routines and plan the day around what each child is interested in.",
     ],
-    blocks: [
-      { type: "body" },
+    sections: [
       {
-        type: "moments",
-        heading: "A little about my approach.",
+        type: "list",
+        id: "care",
+        heading: "Care I offer",
+        items: [
+          "Newborn care",
+          "Infant care",
+          "Toddler care",
+          "Preschool-aged care",
+          "School-aged care",
+          "Sibling care",
+          "Occasional care",
+          "Recurring care",
+          "Evening care",
+          "Weekend care",
+          "Overnight care",
+          "Care during appointments",
+          "School breaks",
+          "Care during special events",
+        ],
+      },
+      {
+        type: "approach",
+        id: "approach",
+        heading: "How I work with children",
         intro:
-          "My training in early childhood education, including familiarity with RIE, Reggio Emilia and Waldorf approaches, shows up less in theory than in ordinary moments.",
-        moments: [
+          "My training includes RIE, Reggio Emilia and Waldorf approaches. Day to day, that looks like this.",
+        items: [
           {
             title: "Diaper changes",
-            text: "I tell a baby what I'm about to do before I do it, and wait a moment for them to join in. It's one of the first conversations we have.",
+            text: "I tell babies what I'm about to do before I do it, and give them a moment to respond.",
           },
           {
             title: "Meals",
-            text: "Children eat with me at the table, at their own pace, with the foods your family has chosen. I'm there for company, not to count bites.",
+            text: "Children eat at the table, at their own pace, with the foods your family has chosen. I don't push or count bites.",
           },
           {
             title: "Transitions",
-            text: "Leaving the park goes better with a little warning. I give children time to finish what they're doing and to say goodbye to it.",
+            text: "Children get a warning before it's time to leave the park, and time to finish what they're doing.",
           },
           {
             title: "Play",
-            text: "I set out a few open-ended things and then mostly watch. Children usually know exactly what they want to work on.",
+            text: "I set out a few open-ended materials and let children lead.",
           },
           {
             title: "Rest",
-            text: "I follow the rhythm your family has established and keep the time before rest quiet and predictable.",
+            text: "I follow your nap and bedtime routines and keep the time before rest calm and predictable.",
           },
         ],
       },
-      {
-        type: "flow",
-        heading: "Care I offer.",
-        items: [
-          "Private newborn care",
-          "Infant care",
-          "Toddler care",
-          "Preschool-aged childcare",
-          "School-aged childcare",
-          "Occasional childcare",
-          "Recurring childcare",
-          "Evening care",
-          "Weekend care",
-          "Overnight childcare",
-          "Sibling care",
-          "Parent respite",
-          "Childcare during appointments",
-          "School-break help",
-          "Care during special events",
-          "Developmentally appropriate play",
-          "Support for your daily rhythm",
-        ],
-      },
-      {
-        type: "statement",
-        text: "One of the most meaningful ways we can care for children is by caring for the people who love and raise them.",
-      },
     ],
-    photos: { opening: "childhood-opening", index: "childhood-index", menu: "childhood-index" },
+    photos: { card: "childhood-card", opening: "childhood-opening" },
     faqGroup: "postpartum-childcare",
     ctaLabel: "Inquire about childcare",
     related: ["postpartum", "organization", "family-concierge"],
   },
 
-  // ───────────────────────────────────────────── 03
   {
     slug: "housekeeping",
     number: "03",
     name: "Housekeeping",
     published: true,
-    shortLine: "Routine housekeeping, laundry, fresh linens, and deep cleaning with a trusted team.",
-    plateLine: "Clean floors, an empty sink, and a bed made with fresh linens.",
-    accent: "stone",
+    summary: "Routine housekeeping, deep cleaning, laundry, and household resets.",
+    highlights: ["Weekly or one-time cleaning", "Laundry and fresh linens", "Household resets", "Deep cleaning with a professional team"],
     seo: {
       title: "Housekeeping in San Diego | Ellie Coburn",
       description:
-        "Routine housekeeping, household resets, laundry and linen care, guest preparation, and deep cleaning with a trusted team for San Diego families.",
+        "Routine housekeeping, household resets, laundry and linen care, guest preparation, and deep cleaning with a team of professional cleaners in San Diego.",
     },
-    headline: "The pleasure of coming home.",
-    intro:
-      "There is something particularly lovely about walking into a home that has been freshly cared for. Clean floors, an empty sink, folded laundry, and the feeling of climbing into a bed made with fresh linens.",
-    body: [
-      "I genuinely enjoy the work of keeping a home. There's a particular satisfaction in tending to the details that are so easily overlooked in the middle of a busy week.",
-      "Whether you're looking for recurring housekeeping, a little help getting everything back in order, or a deep clean, we'll establish what would make the greatest difference in your home.",
+    intro: [
+      "I offer routine housekeeping, laundry and linen care, and household resets, either on a recurring schedule or as a one-time visit.",
+      "For deep cleaning, I work alongside a team of professional cleaners and stay onsite to oversee the work.",
     ],
-    blocks: [
-      { type: "body" },
+    sections: [
       {
-        type: "chapters",
-        heading: "Ways I can help.",
-        note: "Scope, priorities, estimated time, products and any specialized requests are agreed in advance, so you'll know what each visit includes.",
+        type: "groups",
+        id: "housekeeping",
+        heading: "Housekeeping visits",
+        intro: "This is work I do myself. Scope, priorities, timing and products are agreed before each visit.",
         categories: [
           {
-            number: "02",
-            title: "Routine Housekeeping",
-            description: "Recurring cleaning and upkeep on a rhythm that suits your home.",
+            title: "Routine housekeeping",
+            description: "Weekly, or on a schedule that suits your home.",
             items: [
               "Kitchen and bathroom cleaning",
               "Dusting, vacuuming and mopping",
-              "Surface care",
-              "Bed making",
+              "Surface cleaning",
+              "Making beds",
               "General tidying",
-              "Household maintenance tasks",
             ],
           },
           {
-            number: "03",
-            title: "Household Resets",
-            description:
-              "Restoring order after a busy week, travel, illness, a celebration, or a significant transition.",
+            title: "Household resets",
+            description: "Getting the house back in order after a busy week, travel, illness, or a celebration.",
           },
           {
-            number: "04",
-            title: "Garment & Linen Care",
+            title: "Laundry and linens",
             items: [
               "Washing, drying and folding",
               "Putting clothes away",
               "Changing bedding",
               "Replenishing towels",
               "Children's and infant laundry",
-              "Linen organization",
+              "Linen closet upkeep",
             ],
           },
           {
-            number: "05",
-            title: "Guest Preparation",
+            title: "Guest preparation",
             items: [
-              "Guest bedroom preparation",
-              "Fresh bedding, towels and linens",
+              "Preparing the guest room",
+              "Fresh bedding and towels",
               "Bathroom preparation",
-              "Tidying and refreshing common areas",
+              "Tidying common areas",
             ],
           },
           {
-            number: "01",
-            // Ellie's own wording (2026-12-19). Deep cleaning is done by a team of
-            // professional cleaners with Ellie onsite; never describe it as her own work.
-            title: "Deep Cleaning",
-            description:
-              "For more extensive cleaning needs, I work alongside a trusted team of professional cleaners. I remain onsite throughout the service to oversee the details and can simultaneously assist with home organization, laundry, meal preparation, or other household priorities.",
-            items: [
-              "Thorough kitchen and bathroom cleaning",
-              "Showers and bathtubs",
-              "Dusting, vacuuming, and mopping",
-              "Baseboards, doors, and doorframes",
-              "Cabinet exteriors and windowsills",
-              "Mirrors and high-touch surfaces",
-              "Appliance exteriors",
-              "Detailed cleaning of hard-to-reach and often overlooked areas",
-            ],
-          },
-          {
-            number: "06",
-            title: "Specialized Household Tasks",
-            description: "Added by request when we plan a visit.",
+            title: "Add-on tasks",
+            description: "Available on request.",
             items: [
               "Refrigerator interiors",
-              "Cabinet interiors",
               "Oven interiors",
-              "Pantry resets",
+              "Cabinet interiors",
               "Interior windows",
-              "Detailed laundry help",
+              "Pantry resets",
             ],
           },
         ],
       },
-      { type: "plate", photo: "housekeeping-plate", side: "right", caption: "Fresh linens, folded." },
       {
-        type: "notes",
-        notes: [
-          {
-            title: "What I don't offer",
-            text: "Hazardous waste cleanup, mold remediation, pest control, biohazard cleanup and specialized restoration are best left to specialists.",
-          },
+        // Ellie's own wording (2026-12-19, revised in the redesign brief). Deep cleaning is
+        // done by a team of professional cleaners with Ellie onsite; never describe it as
+        // her own work, and never call the team "partners".
+        type: "feature",
+        id: "deep-cleaning",
+        heading: "Deep Cleaning",
+        photo: "housekeeping-feature",
+        text: [
+          "For more extensive cleaning needs, I work alongside a trusted team of professional cleaners. I remain onsite throughout the service to oversee the details and can also assist with organization, laundry, meal preparation, or other household priorities.",
+        ],
+        items: [
+          "Kitchen and bathroom cleaning",
+          "Showers and bathtubs",
+          "Dusting and surface cleaning",
+          "Vacuuming and mopping",
+          "Baseboards and doorframes",
+          "Cabinet and appliance exteriors",
+          "Mirrors and windowsills",
+          "High-touch surfaces",
+          "Detailed cleaning of hard-to-reach areas",
         ],
       },
     ],
-    photos: { opening: "housekeeping-opening", index: "housekeeping-index", menu: "housekeeping-index" },
+    notes: [
+      {
+        title: "What I don't offer",
+        text: "Hazardous waste, mold remediation, pest control and biohazard cleanup are best left to specialists.",
+      },
+    ],
+    photos: { card: "housekeeping-card", opening: "housekeeping-opening" },
     faqGroup: "housekeeping",
     ctaLabel: "Inquire about housekeeping",
     related: ["organization", "nourishment", "family-concierge"],
   },
 
-  // ───────────────────────────────────────────── 04
   {
     slug: "organization",
     number: "04",
     name: "Organization",
     published: true,
-    shortLine: "Practical systems for nurseries, playrooms, pantries, wardrobes, and moves.",
-    plateLine: "Systems that reflect the way your family actually lives.",
-    accent: "tobacco",
+    summary: "Practical organization for kitchens, closets, nurseries, playrooms, and entire homes.",
+    highlights: ["Pantries and kitchens", "Nurseries and playrooms", "Closets and linen closets", "Packing and unpacking"],
     seo: {
       title: "Home Organization in San Diego | Ellie Coburn",
       description:
-        "Home organization in San Diego: nurseries, playrooms, children's closets, pantries, wardrobes and linen closets, plus packing and unpacking for moves.",
+        "Home organization in San Diego: kitchens, pantries, nurseries, playrooms, children's closets, wardrobes and linen closets, plus packing and unpacking for moves.",
     },
-    headline: "A place for the things that make up a life.",
-    intro:
-      "Beautifully organized spaces are lovely to look at. The ones I appreciate most are the ones that make everyday life a little easier to live.",
-    body: [
-      "I enjoy learning how a household works, what tends to accumulate, where things get lost, and which parts of the day could run a little more smoothly.",
-      "From there, we can create practical systems that reflect the way your family actually lives.",
+    intro: [
+      "I organize the spaces families use most: kitchens, pantries, closets, nurseries and playrooms. I also help with packing and unpacking when you move.",
+      "I start by learning how your household works and where things pile up, then set up systems that are easy to keep up. Nothing is thrown away, donated or bought without your approval.",
     ],
-    blocks: [
-      { type: "body" },
+    sections: [
       {
-        type: "statement",
-        text: "Nothing is discarded, donated, purchased or removed without your say-so.",
-      },
-      {
-        type: "ledger",
-        heading: "Spaces and projects.",
-        columns: 2,
+        type: "groups",
+        id: "spaces",
+        heading: "Spaces and projects",
         categories: [
           {
-            number: "01",
-            title: "Whole-Home Organization",
-            items: [
-              "Decluttering help",
-              "Household editing",
-              "Storage planning",
-              "Functional systems",
-              "Room-by-room organization",
-              "Everyday household flow",
-            ],
-          },
-          {
-            number: "02",
-            title: "Children's Spaces",
-            items: [
-              "Playroom organization",
-              "Toy rotation systems",
-              "Books and art supplies",
-              "Children's closets",
-              "School supply systems",
-              "Storage children can reach and use",
-            ],
-          },
-          {
-            number: "03",
-            title: "Nursery Preparation",
-            items: [
-              "Nursery organization",
-              "Infant wardrobe",
-              "Diapering and feeding stations",
-              "Baby supply organization",
-              "Clothing size transitions",
-              "Preparation before baby arrives",
-            ],
-          },
-          {
-            number: "04",
-            title: "Wardrobe & Linen Organization",
-            items: [
-              "Closet organization",
-              "Seasonal wardrobe transitions",
-              "Sorting children's clothing",
-              "Linen closets",
-              "Garment storage",
-              "Donation preparation, with your approval",
-            ],
-          },
-          {
-            number: "05",
-            title: "Kitchen & Pantry Organization",
+            title: "Kitchens and pantries",
             items: [
               "Pantry and refrigerator organization",
-              "Cabinet organization",
-              "Functional kitchen systems",
+              "Cabinets and drawers",
               "Food inventory",
-              "Household replenishment lists",
+              "Restocking lists",
             ],
           },
           {
-            number: "06",
-            title: "Home Transitions",
+            title: "Nurseries",
+            items: [
+              "Setting up before baby arrives",
+              "Clothing sorted by size",
+              "Diapering and feeding stations",
+              "Baby supplies",
+            ],
+          },
+          {
+            title: "Children's spaces",
+            items: [
+              "Playrooms",
+              "Toy rotation",
+              "Books and art supplies",
+              "Children's closets",
+              "School supplies",
+              "Storage children can reach",
+            ],
+          },
+          {
+            title: "Closets and linens",
+            items: [
+              "Closet organization",
+              "Seasonal wardrobe changes",
+              "Outgrown children's clothing",
+              "Linen closets",
+              "Donations, with your approval",
+            ],
+          },
+          {
+            title: "Whole home",
+            items: [
+              "Decluttering, room by room",
+              "Storage planning",
+              "Systems for everyday routines",
+            ],
+          },
+          {
+            title: "Moves and transitions",
             items: [
               "Packing and unpacking",
-              "Moving preparation",
-              "New household systems",
-              "Preparing for a new family member",
-              "Post-travel organization",
+              "Preparing for a move",
+              "Setting up a new home",
+              "Unpacking after a trip",
             ],
-          },
-        ],
-      },
-      { type: "plate", photo: "organization-plate", side: "left", caption: "A pantry that makes sense at 7 a.m." },
-      {
-        type: "notes",
-        notes: [
-          {
-            title: "Products and containers",
-            text: "Organizing products aren't included in my rate. If something would genuinely help, we'll agree on it, and on a budget, before anything is bought.",
           },
         ],
       },
     ],
-    photos: { opening: "organization-opening", index: "organization-index", menu: "organization-index" },
+    notes: [
+      {
+        title: "Products and containers",
+        text: "Organizing products aren't included in my rate. If something would help, we'll agree on it, and on a budget, before anything is bought.",
+      },
+    ],
+    photos: { card: "organization-card", opening: "organization-opening" },
     faqGroup: "organization",
     ctaLabel: "Inquire about organization",
     related: ["housekeeping", "family-concierge", "postpartum"],
   },
 
-  // ───────────────────────────────────────────── 05
   {
     slug: "nourishment",
     number: "05",
     name: "Nourishment",
     published: true,
-    shortLine: "Meal preparation, grocery support, and a kitchen left clean behind me.",
-    plateLine: "Something delicious already waiting in the refrigerator.",
-    accent: "deep-olive",
+    summary: "Meal preparation, grocery shopping, and kitchen support, planned around your household's preferences.",
+    highlights: ["Weekly family meals", "School lunches and snacks", "Freezer meals", "Grocery shopping"],
     seo: {
       title: "In-Home Meal Preparation in San Diego | Ellie Coburn",
       description:
-        "In-home meal preparation for San Diego families: weekly family meals, postpartum meals, children's lunches, freezer meals, grocery and pantry support.",
+        "In-home meal preparation for San Diego families: weekly family meals, postpartum meals, children's lunches, freezer meals, grocery shopping and kitchen cleanup.",
     },
-    headline: "A well-fed household.",
-    intro:
-      "Sometimes the greatest relief at the end of a long day is opening the refrigerator and finding something delicious already prepared.",
-    body: [
-      "Planning meals, keeping the kitchen stocked, preparing food, and cleaning up afterward take a considerable amount of time and energy.",
-      "I enjoy helping families make space for the pleasure of sitting down to eat together by taking on some of the work that happens beforehand.",
+    intro: [
+      "I prepare meals in your kitchen, planned around how your household likes to eat: weekly dinners, school lunches, breakfasts, snacks and meals for the freezer.",
+      "I can do the grocery shopping beforehand, and I leave the kitchen clean when I'm done.",
     ],
-    blocks: [
-      { type: "body" },
-      { type: "plate", photo: "nourishment-plate", side: "right", caption: "Soup for tomorrow, and the day after." },
+    sections: [
       {
-        type: "chapters",
-        heading: "What I can prepare.",
+        type: "groups",
+        id: "meals",
+        heading: "What I prepare",
         categories: [
           {
-            number: "01",
-            title: "Personalized Meal Preparation",
+            title: "Family meals",
             items: [
               "Weekly meal preparation",
-              "Family-style meals",
-              "Individual portions",
               "Breakfast, lunch and dinner",
+              "Family-style or individual portions",
+              "Freezer meals",
               "Snacks",
-              "Freezer-friendly meals",
             ],
           },
           {
-            number: "03",
-            title: "Children's Meals",
-            items: [
-              "Lunchboxes",
-              "Children's meals",
-              "Family snacks",
-              "Breakfast",
-              "Age-appropriate food, following your instructions",
-            ],
+            title: "Children's meals",
+            items: ["School lunches", "Breakfasts", "After-school snacks", "Food for younger children, following your instructions"],
           },
           {
-            number: "04",
-            title: "Grocery & Pantry Support",
-            items: [
-              "Grocery shopping",
-              "Grocery lists",
-              "Pantry inventory",
-              "Refrigerator organization",
-              "Ingredient preparation",
-              "Household replenishment",
-            ],
+            title: "Groceries and pantry",
+            items: ["Grocery lists", "Grocery shopping", "Pantry inventory", "Ingredient preparation", "Restocking"],
           },
           {
-            number: "05",
-            title: "Kitchen Care",
-            items: [
-              "Kitchen resets",
-              "Clean-up after cooking",
-              "Food storage",
-              "Dishwashing",
-              "Refrigerator organization",
-            ],
+            title: "Kitchen cleanup",
+            items: ["Dishes", "Cleaning up after cooking", "Food storage and labeling", "Refrigerator organization"],
           },
         ],
       },
       {
-        type: "band",
-        tone: "deep-olive",
-        heading: "Postpartum nourishment",
-        paragraphs: [
-          "Comforting meals, convenient snacks, breakfasts that can be eaten with one hand, prepared lunches, family dinners and a freezer stocked for the weeks ahead. Food that's easy to reach while you recover.",
-        ],
-      },
-      {
-        type: "notes",
-        heading: "Good to know.",
-        notes: [
-          {
-            title: "Prepared in your kitchen",
-            text: "Meals are cooked in your home, with your equipment, and stored the way you like.",
-          },
-          {
-            title: "Groceries are separate",
-            text: "Groceries are a household expense, separate from my service fee. We'll agree on how they're purchased.",
-          },
-          {
-            title: "Preferences, not prescriptions",
-            text: "I cook to your household's preferences and instructions. I'm not a dietitian, I don't provide medical or therapeutic diets, and I can't guarantee allergen-free preparation.",
-          },
+        type: "feature",
+        id: "postpartum-meals",
+        heading: "Meals after a new baby",
+        photo: "nourishment-feature",
+        text: [
+          "Breakfasts you can eat with one hand, snacks within reach, lunches ready in the refrigerator, family dinners, and a freezer stocked for the weeks ahead.",
         ],
       },
     ],
-    photos: { opening: "nourishment-opening", index: "nourishment-index", menu: "nourishment-index" },
+    notes: [
+      {
+        title: "Prepared in your kitchen",
+        text: "Meals are cooked in your home, with your equipment, and stored the way you like.",
+      },
+      {
+        title: "Groceries are separate",
+        text: "Groceries are a household expense, separate from my service fee. We'll agree on how they're purchased.",
+      },
+      {
+        title: "Preferences, not prescriptions",
+        text: "I cook to your household's preferences. I'm not a dietitian, I don't provide medical or therapeutic diets, and I can't guarantee allergen-free preparation.",
+      },
+    ],
+    photos: { card: "nourishment-card", opening: "nourishment-opening" },
     faqGroup: "nourishment",
     ctaLabel: "Inquire about meal preparation",
     related: ["housekeeping", "postpartum", "family-concierge"],
   },
 
-  // ───────────────────────────────────────────── 06
   {
     slug: "family-concierge",
     number: "06",
     name: "Family Concierge",
     published: true,
-    shortLine: "Errands, travel preparation, celebrations, and the details of a household week.",
-    plateLine: "The lists, the preparations, and everything ready when it's needed.",
-    accent: "espresso",
+    summary: "Errands, household administration, travel preparation, and ongoing family assistance.",
+    highlights: ["Errands and returns", "Calendars and appointments", "Packing for trips", "Birthdays and holidays"],
     seo: {
       title: "Family Concierge & Personal Assistance in San Diego | Ellie Coburn",
       description:
         "Family concierge and household assistance in San Diego: errands, family scheduling, travel packing, care during travel, celebrations and recurring weekly help.",
     },
-    headline: "Consider it taken care of.",
-    intro:
-      "For the appointments, errands, preparations, and seemingly endless little responsibilities that occupy so much of family life.",
-    body: [
-      "There's a remarkable amount of planning that goes into keeping a household running.",
-      "I enjoy the details. The lists, the preparations, the things that need to be remembered, and the satisfaction of having everything ready when it's needed.",
-      "Whether you're looking for help with a particular project or someone to become a familiar part of your weekly routine, we can create an arrangement that reflects the needs of your household.",
+    intro: [
+      "Family concierge covers the errands, scheduling and preparation that keep a household running: returns, appointments, packing for a trip, getting ready for a birthday.",
+      "Some families ask for help with a single project. Others have me come in every week.",
     ],
-    blocks: [
-      { type: "body" },
+    sections: [
       {
-        type: "chapters",
+        type: "groups",
+        id: "help",
+        heading: "What I can take on",
         categories: [
           {
-            number: "01",
-            title: "Personal & Household Assistance",
-            items: [
-              "Personal errands",
-              "Household shopping",
-              "Returns and exchanges",
-              "Supply replenishment",
-              "Gift sourcing and wrapping",
-              "Donation preparation",
-            ],
+            title: "Errands",
+            items: ["Household shopping", "Returns and exchanges", "Restocking supplies", "Buying and wrapping gifts", "Donation drop-offs"],
           },
           {
-            number: "02",
-            title: "Family Administration",
+            title: "Family administration",
             items: [
-              "Family calendar organization",
-              "Appointment coordination",
-              "Household scheduling",
-              "Vendor coordination",
-              "Household task lists",
-              "School preparation",
+              "Family calendar",
+              "Booking appointments",
+              "Coordinating with vendors",
+              "Household to-do lists",
+              "Back-to-school preparation",
               "Organizing family paperwork",
             ],
           },
           {
-            number: "03",
-            title: "Travel Preparation",
+            title: "Travel preparation",
             items: [
-              "Packing",
-              "Children's packing lists",
-              "Infant travel preparation",
-              "Travel supply organization",
-              "Preparing the house before you leave",
-              "Unpacking, laundry and household restoration when you return",
+              "Packing lists",
+              "Packing for children and babies",
+              "Getting the house ready before you leave",
+              "Unpacking and laundry when you return",
             ],
           },
           {
-            number: "04",
-            title: "Travel Care",
+            title: "Care while traveling",
             items: [
-              "Childcare during family travel",
+              "Childcare during family trips",
               "Infant care at your accommodations",
               "Help at destination events",
-              "Overnight arrangements",
-              "Keeping familiar routines while away",
+              "Keeping routines while away",
             ],
           },
           {
-            number: "05",
-            title: "Celebrations & Hospitality",
-            items: [
-              "Birthday preparation",
-              "Gift purchasing and wrapping",
-              "Guest preparation",
-              "Holiday preparation",
-              "Help on the day",
-              "Resetting the house afterward",
-            ],
+            title: "Birthdays and holidays",
+            items: ["Birthday preparation", "Holiday preparation", "Getting ready for guests", "Help on the day", "Cleanup afterward"],
           },
           {
-            number: "06",
-            title: "Recurring Family Assistance",
-            items: [
-              "Weekly household help",
-              "Personalized combinations of services",
-              "Practical support through transitions",
-              "Recurring administrative help",
-              "Family-specific projects",
-            ],
+            title: "Weekly help",
+            items: ["A regular weekly visit", "A mix of services that changes as needed", "Ongoing household projects"],
           },
-        ],
-      },
-      {
-        type: "band",
-        tone: "linen",
-        heading: "Arranged individually.",
-        paragraphs: [
-          "Duties, purchasing arrangements, travel terms and responsibilities are agreed with each family before we begin. I don't access private accounts, make purchases, enter agreements, transport children or contact anyone on your behalf unless we've arranged it together in advance.",
         ],
       },
     ],
-    photos: { opening: "concierge-opening", index: "concierge-index", menu: "concierge-index" },
+    notes: [
+      {
+        title: "Arranged in advance",
+        text: "Duties, purchasing and travel arrangements are agreed with each family beforehand. I don't access private accounts, make purchases, sign agreements, transport children or contact anyone on your behalf unless we've arranged it together.",
+      },
+    ],
+    photos: { card: "concierge-card", opening: "concierge-opening" },
     faqGroup: "concierge",
-    ctaLabel: "Inquire about family concierge services",
+    ctaLabel: "Inquire about family concierge",
     related: ["organization", "housekeeping", "infancy-childhood"],
   },
 
-  // ───────────────────────────────────────────── unpublished
   {
     // Kept for the future. Not routed, linked, indexed or described anywhere while
     // `published` is false.
@@ -684,17 +533,14 @@ export const services: Service[] = [
     number: "07",
     name: "Birth Support",
     published: false,
-    shortLine: "Continuous, nonclinical support during labor and birth.",
-    plateLine: "Continuous support during labor and birth.",
-    accent: "clay",
+    summary: "Continuous, nonclinical support during labor and birth.",
+    highlights: [],
     seo: {
       title: "Birth Doula Support in San Diego | Ellie Coburn",
       description: "Nonclinical birth doula support in San Diego.",
     },
-    headline: "Birth support.",
-    intro: "Draft. Not published.",
-    body: [],
-    blocks: [{ type: "body" }],
+    intro: ["Draft. Not published."],
+    sections: [],
     photos: {},
     ctaLabel: "Inquire about birth support",
     related: ["postpartum"],
@@ -709,4 +555,13 @@ export function getService(slug: string) {
 
 export function serviceHref(slug: ServiceSlug) {
   return `/services/${slug}`;
+}
+
+/** Stable anchor ids for a service page's categories, e.g. "routine-housekeeping". */
+export function anchorId(title: string) {
+  return title
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 }

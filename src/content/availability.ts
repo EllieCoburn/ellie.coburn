@@ -1,5 +1,5 @@
 /**
- * Availability notice shown as a single quiet line above the header.
+ * Availability notice: one short line above the header. Keep it under about 40 characters.
  * Dates are inclusive and interpreted in America/Los_Angeles.
  * When the end date passes, the notice disappears on its own. See CONTENT_GUIDE.md §4.
  *
@@ -25,8 +25,7 @@ export const announcements: Announcement[] = [
   {
     id: "winter-2027",
     enabled: true,
-    message: "Currently welcoming new families for January and February 2027.",
-    shortMessage: "January & February 2027 availability",
+    message: "Booking January & February 2027",
     startDate: "2026-12-01",
     endDate: "2027-02-28",
     cta: { label: "Inquire", href: "/inquire" },

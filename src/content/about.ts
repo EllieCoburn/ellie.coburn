@@ -6,24 +6,23 @@
  * never name or link the early childhood community Ellie directs.
  */
 export const about = {
-  label: "About",
   headline: "Hi, I'm Ellie.",
-  /** The first paragraph is set larger as a lead. */
+  /** Ellie's own draft (redesign brief, 2026-12), lightly edited. The first paragraph is set larger. */
   bio: [
-    "I'm a mother, doula, early childhood educator, and private family care professional with a particular interest in the relationship between the wellbeing of children, their caregivers, and the homes they share.",
-    "I've spent much of my adult life caring for children and coming alongside the families they belong to. Through my experiences as a foster parent, adoptive mother, educator, and postpartum doula, I've developed a deep appreciation for the extraordinary amount of work that goes into raising a family and maintaining a home.",
-    "I love caring for newborns. I also genuinely enjoy organizing a pantry, preparing a week's worth of meals, restoring order to a well-loved playroom, and the particular satisfaction of leaving someone with a freshly cleaned home and an empty laundry basket.",
-    "To me, these are all expressions of care.",
-    "My work brings together my professional background in childhood development and postpartum support with my appreciation for the practical, often invisible work of family life.",
-    "Whether you're welcoming a baby, returning to work, navigating a particularly demanding season, or simply hoping to reclaim a little of your time, I'd love to explore how I might be able to support you.",
+    "I'm a mother, postpartum doula, and early childhood educator based in San Diego.",
+    "I've spent nearly a decade caring for children and supporting families: as a foster parent, as a private caregiver, and as the owner of an early childhood program. I hold a master's degree in early childhood education, and I have a particular affinity for newborns and infants.",
+    "I also enjoy the work of keeping a home. Organizing, cooking, cleaning, and taking care of the practical side of family life are all things I find satisfying.",
+    "My services bring these together, so you can ask for the kind of help you actually need.",
   ],
-  /** Pulled out and set in the margin when no portrait is available. */
-  pullSentence: "To me, these are all expressions of care.",
-  ctaLabel: "A little more about my experience",
+  /** Short facts beside the biography. Each one is stated elsewhere in Ellie's own copy. */
+  facts: [
+    { label: "Education", value: "Master's degree in early childhood education" },
+    { label: "Postpartum", value: "Postpartum doula (nonclinical)" },
+    { label: "Foster care", value: "Licensed resource parent since 2017" },
+    { label: "Based in", value: "San Diego, California" },
+  ],
+  ctaLabel: "Experience and qualifications",
   background: {
-    heading: "A little more about my background.",
-    lead:
-      "Most of what I know about caring for a family I learned by doing it: as a licensed resource parent since 2017, as a mother through adoption, as a postpartum doula, and as the owner and director of an early childhood community here in San Diego. My education gave that experience a framework.",
     groups: [
       {
         title: "Experience",
@@ -38,7 +37,7 @@ export const about = {
         ],
       },
       {
-        title: "Education & training",
+        title: "Education and training",
         items: [
           "Master's degree in Early Childhood Education",
           "B.S. in Biocultural Anthropology, minor in History",
@@ -57,22 +56,9 @@ export const about = {
       },
     ],
   },
-  photos: { portrait: "ellie-portrait", detail: "ellie-detail" },
-};
-
-export const openingStatement = [
-  "There is an extraordinary amount of work that goes into caring for a family.",
-  "Some of it happens in the middle of the night with a newborn. Some of it happens over a kitchen counter, between loads of laundry, or in the quiet preparation that makes tomorrow a little easier.",
-  "I have a deep appreciation for *all of it*.",
-];
-
-export const philosophy = {
-  heading: "It's all care.",
-  paragraphs: [
-    "I've always been interested in the many ways we care for one another.",
-    "There's the care involved in holding a newborn through the quiet hours of the night, and the care involved in making sure there's something warm to eat when the morning comes.",
-    "There's care in learning the particular way a child likes to be comforted, in changing the sheets, in sorting through the clothes they've outgrown, and in remembering that their favorite snack needs replenishing.",
-    "These are the everyday things that make up a family life. They are also the things I most enjoy being entrusted with.",
-  ],
-  photo: "philosophy-detail",
+  /**
+   * The approved portrait leads the homepage hero. About shows `atWork` only when a
+   * different approved photograph exists, so the same image never appears twice.
+   */
+  photos: { portrait: "ellie-portrait", atWork: "ellie-at-work" },
 };

@@ -56,7 +56,7 @@ const FIELD_LABELS: Record<string, string> = {
   firstName: "First name",
   email: "Email address",
   phone: "Phone number",
-  signatureOffering: "Which signature offering",
+  signatureOffering: "Which arrangement",
   ccChildren: "Number of children",
   hkBedrooms: "Bedrooms",
   hkBathrooms: "Bathrooms",
@@ -203,8 +203,8 @@ export function InquiryForm(props: InquiryFormProps) {
         aria-invalid={errors.services ? true : undefined}
       >
         <legend className="step__legend">
-          <span className="num">01</span>
-          <span className="t-sub">How can I help?</span>
+          <span className="num">Step 1 of 3</span>
+          <span className="step__title">How can I help?</span>
         </legend>
         <p className="hint">Choose as many as you like.</p>
         {errors.services && <ErrorText id="e-services">{errors.services}</ErrorText>}
@@ -218,10 +218,10 @@ export function InquiryForm(props: InquiryFormProps) {
         </div>
 
         {has("signature") && (
-          <Conditional title="Signature offerings">
+          <Conditional title="Arrangement">
             <div className="field" id="f-signatureOffering">
               <label htmlFor="i-signatureOffering" className="field__label">
-                Which offering?
+                Which arrangement?
               </label>
               <select
                 id="i-signatureOffering"
@@ -248,8 +248,8 @@ export function InquiryForm(props: InquiryFormProps) {
       {/* Step two */}
       <fieldset className="step">
         <legend className="step__legend">
-          <span className="num">02</span>
-          <span className="t-sub">A little about you.</span>
+          <span className="num">Step 2 of 3</span>
+          <span className="step__title">About you</span>
         </legend>
         <div className="fields fields--pair">
           {text("firstName", "First name", { required: true, autoComplete: "given-name" })}
@@ -280,8 +280,8 @@ export function InquiryForm(props: InquiryFormProps) {
       {/* Step three */}
       <fieldset className="step">
         <legend className="step__legend">
-          <span className="num">03</span>
-          <span className="t-sub">What are you envisioning?</span>
+          <span className="num">Step 3 of 3</span>
+          <span className="step__title">The help you have in mind</span>
         </legend>
         <Radios
           name="support"
@@ -398,7 +398,7 @@ export function InquiryForm(props: InquiryFormProps) {
         <button type="submit" className="btn btn--primary" disabled={status === "sending"} aria-disabled={status === "sending"}>
           {status === "sending" ? "Sending\u2026" : props.submitLabel}
         </button>
-        <p id="inquiry-note" className="t-small muted">
+        <p id="inquiry-note" className="small muted">
           {props.reservationNote}
         </p>
       </div>
@@ -569,7 +569,7 @@ function Radios({
 function Conditional({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="conditional">
-      <p className="t-index muted conditional__title">{title}</p>
+      <p className="t-label conditional__title">{title}</p>
       <div className="conditional__fields">{children}</div>
     </div>
   );

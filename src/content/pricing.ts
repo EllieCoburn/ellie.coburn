@@ -1,5 +1,5 @@
 /**
- * Investment. SERVER-ONLY: importing this file from a client component fails the build,
+ * Rates. SERVER-ONLY: importing this file from a client component fails the build,
  * so unpublished rates can never be bundled into browser JavaScript.
  *
  * Nothing numeric is published until Ellie confirms current rates. To publish a rate:
@@ -8,16 +8,13 @@
 import "server-only";
 import type { ServiceSlug } from "./types";
 
-export const investmentIntro = {
-  label: "Investment",
-  heading: "Finding the right arrangement.",
-  paragraphs: [
-    "Some families know exactly what they're looking for. Others would benefit from a combination of services that changes a little from week to week.",
-    "I'm happy to discuss what would feel most helpful to your household and provide a clear understanding of the anticipated investment before we make a commitment.",
-  ],
-  ctaLabel: "Discuss an arrangement",
+/** Shown in "Rates" on the homepage and on each service page. */
+export const ratesCopy = {
+  heading: "Rates",
+  text: "Rates vary depending on the type of support, frequency, and time required. I'm happy to provide an estimate after learning a little more about what you're looking for.",
+  ctaLabel: "Request an estimate",
   expensesNote:
-    "Groceries, household supplies, organizing products and travel expenses are separate from service fees and are always agreed in advance.",
+    "Groceries, household supplies, organizing products and travel expenses are separate from service fees and always agreed in advance.",
 };
 
 export type RateUnit = "hour" | "night" | "visit" | "project" | "week";
@@ -118,6 +115,11 @@ export function formatRate(rate: Rate) {
   if (!rate.published || rate.amount == null) return null;
   const amount = `$${rate.amount.toLocaleString("en-US")}`;
   return `${rate.from ? "From " : ""}${amount} ${unitLabel[rate.unit]}`;
+}
+
+/** True once at least one confirmed rate is published (shows "Rates" in the navigation). */
+export function hasPublishedRates() {
+  return pricing.some((p) => p.rates.some((r) => formatRate(r) !== null));
 }
 
 /** Public view of pricing for a service: the summary plus any published rates. */

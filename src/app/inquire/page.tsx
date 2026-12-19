@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { seo } from "@/content/seo";
-import { inquiryCopy } from "@/content/home";
+import { howItWorks, inquiryCopy } from "@/content/home";
 import { publishedServices } from "@/content/services";
 import { publishedOfferings } from "@/content/signature-offerings";
 import { publicContact } from "@/content/contact";
-import { Rich } from "@/components/Rich";
 import { InquiryForm } from "@/components/inquiry/InquiryForm";
 import { PrefilledInquiryForm } from "@/components/inquiry/PrefilledInquiryForm";
 
@@ -33,15 +32,22 @@ export default function InquirePage() {
   ].filter(Boolean) as { href: string; label: string }[];
 
   return (
-    <div className="wrap grid inquire pb-chapter">
+    <div className="wrap inquire">
       <header className="inquire__head">
-        <Rich as="h1" className="t-section" text={inquiryCopy.heading} />
+        <h1 className="t-page">{inquiryCopy.heading}</h1>
         <p className="t-lead inquire__supporting">{inquiryCopy.supporting}</p>
+        <ol className="inquire__steps">
+          {howItWorks.steps.map((s) => (
+            <li key={s.title}>
+              <strong>{s.title}.</strong> {s.text}
+            </li>
+          ))}
+        </ol>
         {direct.length > 0 && (
           <ul className="inquire__direct">
             {direct.map((d) => (
               <li key={d.href}>
-                <a href={d.href} className="link link-arrow">
+                <a href={d.href} className="link">
                   {d.label}
                 </a>
               </li>

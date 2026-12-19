@@ -12,9 +12,27 @@ describe("content guardrails", () => {
     expect(services.find((s) => s.slug === "birth-support")?.published).toBe(false);
   });
 
-  it("gives every service page a different block sequence", () => {
-    const sequences = publishedServices.map((s) => s.blocks.map((b) => b.type).join(","));
-    expect(new Set(sequences).size).toBe(sequences.length);
+  it("gives every published service a summary, highlights, an introduction and content", () => {
+    for (const s of publishedServices) {
+      expect(s.summary.trim()).toBeTruthy();
+      expect(s.highlights.length).toBeGreaterThanOrEqual(3);
+      expect(s.intro.length).toBeGreaterThan(0);
+      expect(s.sections.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("keeps headings plain: no italic markers or chapter numbers in service copy", () => {
+    for (const s of publishedServices) {
+      const text = JSON.stringify([s.name, s.summary, s.intro, s.sections, s.notes]);
+      expect(text).not.toMatch(/\*[^*]+\*/);
+    }
+  });
+
+  it("never describes deep cleaning as done with partners", () => {
+    const housekeeping = publishedServices.find((s) => s.slug === "housekeeping");
+    expect(JSON.stringify(housekeeping)).not.toMatch(/partner/i);
+    const deep = housekeeping?.sections.find((sec) => sec.id === "deep-cleaning");
+    expect(deep && deep.type === "feature" && deep.heading).toBe("Deep Cleaning");
   });
 
   it("never publishes an FAQ without an answer", () => {

@@ -6,7 +6,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 
 export interface NavService {
   name: string;
-  shortLine: string;
+  summary: string;
   href: string;
 }
 
@@ -16,8 +16,8 @@ export interface NavItem {
 }
 
 /**
- * Header with the Services submenu (desktop) and the full-height menu (mobile).
- * DESIGN.md §8. Receives only published content as props so no unpublished service can
+ * Header with the Services menu (desktop) and the full-height menu (mobile).
+ * DESIGN.md §9. Receives only published content as props so no unpublished service can
  * reach the browser bundle.
  */
 export function SiteHeader({
@@ -27,7 +27,7 @@ export function SiteHeader({
   smsHref,
 }: {
   lockup: React.ReactNode;
-  /** Items after "Services" (Signature Offerings, Investment, Kind Words…). */
+  /** Items after "Services" (How It Works, and Rates / Kind Words when available). */
   items: NavItem[];
   services: NavService[];
   smsHref: string | null;
@@ -45,6 +45,7 @@ export function SiteHeader({
   const submenuButtonRef = useRef<HTMLButtonElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
 
   const closeAll = useCallback(() => {
     setSubmenuOpen(false);
@@ -104,6 +105,10 @@ export function SiteHeader({
   useEffect(() => {
     if (!menuOpen) return;
     const toggle = toggleRef.current;
+    // The panel starts at the header's real bottom edge, which moves when the
+    // availability line above it is in view.
+    const bottom = headerRef.current?.getBoundingClientRect().bottom;
+    if (panelRef.current && bottom != null) panelRef.current.style.top = `${Math.max(0, bottom)}px`;
     const { overflow } = document.body.style;
     document.body.style.overflow = "hidden";
     const first = panelRef.current?.querySelector<HTMLElement>("a, button");
@@ -151,6 +156,7 @@ export function SiteHeader({
 
   return (
     <header
+      ref={headerRef}
       className={`header header--${scrollState}${menuOpen ? " header--menu-open" : ""}`}
       data-submenu={submenuOpen ? "open" : undefined}
     >
@@ -177,7 +183,9 @@ export function SiteHeader({
               >
                 Services
                 <span className="nav__caret" aria-hidden="true">
-                  {submenuOpen ? "\u2013" : "+"}
+                  <svg width="10" height="10" viewBox="0 0 10 10" focusable="false">
+                    <path d={submenuOpen ? "M1 6.5 5 2.5l4 4" : "M1 3.5l4 4 4-4"} fill="none" stroke="currentColor" strokeWidth="1.4" />
+                  </svg>
                 </span>
               </button>
             </li>
@@ -196,10 +204,10 @@ export function SiteHeader({
             <li>
               <Link
                 href="/inquire"
-                className="nav__inquire"
+                className="btn btn--small btn--secondary nav__contact"
                 aria-current={pathname === "/inquire" ? "page" : undefined}
               >
-                Inquire
+                Contact
               </Link>
             </li>
           </ul>
@@ -231,14 +239,19 @@ export function SiteHeader({
               <li key={s.href}>
                 <Link href={s.href} className="submenu__link" onClick={closeAll} aria-current={pathname === s.href ? "page" : undefined}>
                   <span className="submenu__name">{s.name}</span>
-                  <span className="submenu__line">{s.shortLine}</span>
+                  <span className="submenu__line">{s.summary}</span>
                 </Link>
               </li>
             ))}
           </ul>
-          <Link href="/#services" className="link link-arrow submenu__all" onClick={closeAll}>
-            All services
-          </Link>
+          <div className="submenu__more">
+            <Link href="/#arrangements" className="link" onClick={closeAll}>
+              Ways to work together
+            </Link>
+            <Link href="/#services" className="link" onClick={closeAll}>
+              All services
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -260,7 +273,7 @@ export function SiteHeader({
                 onClick={() => setMobileServicesOpen((o) => !o)}
               >
                 Services
-                <span aria-hidden="true">{mobileServicesOpen ? "\u2013" : "+"}</span>
+                <span aria-hidden="true" className="mobile-panel__sign">{mobileServicesOpen ? "\u2212" : "+"}</span>
               </button>
               <ul id={mobileServicesId} className="mobile-panel__services" hidden={!mobileServicesOpen}>
                 {services.map((s) => (
@@ -270,6 +283,11 @@ export function SiteHeader({
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link href="/#arrangements" onClick={closeAll}>
+                    Ways to work together
+                  </Link>
+                </li>
               </ul>
             </li>
             {items.map((item) => (
@@ -282,7 +300,7 @@ export function SiteHeader({
           </ul>
           <div className="mobile-panel__actions">
             <Link href="/inquire" className="btn btn--primary" onClick={closeAll}>
-              Inquire about care
+              Get in touch
             </Link>
             {smsHref && (
               <a href={smsHref} className="link">

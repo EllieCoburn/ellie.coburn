@@ -1,0 +1,457 @@
+/* Homepage sections. DESIGN.md §6. */
+
+/* ── 1. Hero ───────────────────────────────────────────────── */
+
+.hero {
+  padding-block: var(--s-6) 0;
+}
+.hero__grid {
+  display: grid;
+  gap: var(--s-8) var(--gutter);
+}
+.hero__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+.hero__title {
+  max-width: 9.5em;
+}
+.hero__supporting {
+  max-width: 24em;
+  color: var(--ink);
+}
+.hero__actions {
+  margin-top: var(--s-4);
+}
+.hero__caption {
+  margin-top: var(--s-3);
+  font-size: var(--t-small);
+  color: var(--muted);
+}
+/* Photo crops are set here rather than inline because they change by breakpoint.
+   !important overrides the Photo component's inline aspect-ratio. */
+.hero__photo {
+  aspect-ratio: 4 / 5 !important;
+}
+
+/* Mobile (DESIGN.md §10): statement, line, full-width buttons, then the photograph. */
+@media (max-width: 767px) {
+  .hero__actions .btn {
+    flex: 1 1 100%;
+  }
+  .hero__media {
+    margin-inline: calc(-1 * var(--margin));
+  }
+  .hero__caption {
+    padding-inline: var(--margin);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero__grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  .hero__text {
+    grid-column: 1 / -1;
+  }
+  .hero__media {
+    grid-column: 1 / -1;
+  }
+  .hero__photo {
+    aspect-ratio: 3 / 2 !important;
+  }
+}
+
+/* Desktop: the photograph takes ~55% of the width, the text sits beside it. */
+@media (min-width: 1024px) {
+  .hero {
+    padding-top: var(--s-4);
+  }
+  .hero__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: center;
+  }
+  .hero__text {
+    grid-column: 1 / span 5;
+    gap: var(--s-6);
+    padding-block: var(--s-7);
+  }
+  .hero__media {
+    grid-column: 6 / -1;
+  }
+  .hero--photo .hero__media {
+    grid-column: 6 / -1;
+  }
+  .hero__photo {
+    aspect-ratio: auto !important;
+    height: clamp(520px, calc(100svh - 190px), 820px);
+  }
+  /* No photograph: the statement spans the width and the line sits beneath it. */
+  .hero:not(.hero--photo) .hero__text {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 1280px) {
+  .hero__text {
+    grid-column: 1 / span 5;
+  }
+}
+
+/* ── 2. Services collection ────────────────────────────────── */
+
+.collection__grid {
+  display: grid;
+  gap: var(--s-8) var(--gutter);
+}
+@media (min-width: 640px) {
+  .collection__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .collection__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: var(--s-9);
+  }
+}
+
+.svc {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--s-5);
+  border-top: 2px solid var(--ink);
+}
+.collection__grid--photos .svc {
+  padding-top: 0;
+  border-top: 0;
+}
+.svc__photo {
+  margin-bottom: var(--s-5);
+}
+.svc__name {
+  margin-bottom: var(--s-3);
+}
+.svc__link {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.16em;
+  text-decoration-thickness: 2px;
+  transition: text-decoration-color var(--dur-ui) var(--ease);
+}
+/* The whole entry is the link's hit area. */
+.svc__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.svc__link:focus-visible {
+  outline: none;
+}
+.svc:has(.svc__link:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 6px;
+}
+.svc__summary {
+  max-width: 30em;
+}
+.svc__highlights {
+  margin-top: var(--s-4);
+  font-size: var(--t-small);
+  color: var(--muted);
+}
+.svc__highlights li + li {
+  margin-top: 4px;
+}
+.svc__more {
+  display: inline-flex;
+  align-items: center;
+  margin-top: auto;
+  padding-top: var(--s-5);
+  font-size: var(--t-small);
+  font-weight: 600;
+}
+.svc:hover .svc__link {
+  text-decoration-color: currentColor;
+}
+.svc:hover .arrow {
+  transform: translateX(3px);
+}
+
+/* ── 3. About ──────────────────────────────────────────────── */
+
+.about__grid {
+  display: grid;
+  gap: var(--s-8) var(--gutter);
+}
+.about__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-7);
+}
+.facts {
+  border-top: 1px solid var(--line);
+}
+.facts__row {
+  display: grid;
+  grid-template-columns: minmax(7.5em, 0.8fr) 2fr;
+  gap: var(--s-4);
+  padding-block: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.facts dt {
+  font-size: var(--t-small);
+  color: var(--muted);
+}
+.about__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  max-width: 40em;
+}
+.about__lead {
+  margin-bottom: var(--s-2);
+}
+.about__more {
+  margin-top: var(--s-6);
+}
+.about__background {
+  display: grid;
+  gap: var(--s-6) var(--gutter);
+  padding-block: var(--s-5) var(--s-3);
+  font-size: var(--t-small);
+}
+.about__group h3 {
+  margin-bottom: var(--s-3);
+}
+@media (min-width: 640px) {
+  .about__background {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .about__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .about__side {
+    grid-column: 1 / span 5;
+  }
+  .about__body {
+    grid-column: 7 / -1;
+    padding-top: 0.6em;
+  }
+}
+
+/* ── 4. Ways to work together ──────────────────────────────── */
+
+.arrangements__grid {
+  display: grid;
+  gap: var(--s-7) var(--gutter);
+}
+@media (min-width: 640px) {
+  .arrangements__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .arrangements__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.arrangement {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--on-dark-line);
+}
+.arrangement__photo {
+  margin-bottom: var(--s-3);
+}
+.arrangement__summary {
+  color: var(--on-dark-muted);
+}
+.arrangement__cta {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: auto;
+  font-weight: 600;
+}
+.arrangements__more {
+  margin-top: var(--s-8);
+}
+.more-list {
+  padding-bottom: var(--s-3);
+}
+.more-list__row {
+  display: grid;
+  gap: 2px var(--gutter);
+  padding-block: 14px;
+  border-bottom: 1px solid var(--on-dark-line);
+}
+.more-list__name {
+  font-size: 1.0625rem;
+  font-weight: 560;
+}
+.more-list__summary {
+  color: var(--on-dark-muted);
+}
+.more-list__cta {
+  justify-self: start;
+  font-weight: 600;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .more-list__row {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 7fr) auto;
+    align-items: baseline;
+  }
+}
+
+/* ── Kind words (when approved testimonials exist) ─────────── */
+
+.kind-words__list {
+  display: grid;
+  gap: var(--s-8) var(--gutter);
+}
+@media (min-width: 900px) {
+  .kind-words__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.quote blockquote {
+  font-size: var(--t-lead);
+  line-height: 1.4;
+}
+.quote figcaption {
+  margin-top: var(--s-4);
+  font-size: var(--t-small);
+  color: var(--muted);
+}
+
+/* ── 5. Questions (home and service pages) ─────────────────── */
+
+.questions__grid {
+  display: grid;
+  gap: var(--s-6) var(--gutter);
+}
+.questions__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+.questions__more {
+  max-width: 24em;
+  font-size: var(--t-small);
+  color: var(--muted);
+}
+@media (min-width: 1024px) {
+  .questions__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .questions__head {
+    grid-column: 1 / span 4;
+  }
+  .questions__list {
+    grid-column: 6 / -1;
+  }
+}
+
+.faq__items {
+  border-top: 1px solid var(--line);
+}
+.faq__item {
+  border-bottom: 1px solid var(--line);
+}
+.faq__question {
+  font-size: var(--t-lead-sm);
+  font-weight: 500;
+  line-height: 1.35;
+}
+.faq__a {
+  padding-bottom: var(--s-5);
+  max-width: 44em;
+  color: var(--ink);
+}
+.faq__group + .faq__group {
+  margin-top: var(--s-7);
+}
+.faq__group-title {
+  margin-bottom: var(--s-3);
+}
+
+/* ── 6. How it works, rates and inquiry ────────────────────── */
+
+.how__top {
+  display: grid;
+  gap: var(--head-gap) var(--gutter);
+}
+.steps {
+  display: grid;
+  gap: var(--s-7) var(--gutter);
+  counter-reset: step;
+}
+.step-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--ink);
+}
+.step-item__num {
+  font-size: var(--t-small);
+  font-weight: 600;
+  color: #575953;
+  font-variant-numeric: tabular-nums;
+}
+.step-item p {
+  max-width: 24em;
+}
+.how__rates {
+  display: grid;
+  gap: var(--s-5) var(--gutter);
+  margin-top: var(--s-9);
+  padding-top: var(--s-7);
+  border-top: 1px solid #c9c8c2;
+}
+.how__rates-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  max-width: 36em;
+}
+.how__cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-3);
+}
+@media (min-width: 768px) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .how__top,
+  .how__rates {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .how__title,
+  .how__rates-title {
+    grid-column: 1 / span 4;
+  }
+  .steps {
+    grid-column: 5 / -1;
+  }
+  .how__rates-body {
+    grid-column: 5 / span 5;
+  }
+  .how__cta {
+    grid-column: 10 / -1;
+  }
+}

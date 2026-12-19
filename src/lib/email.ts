@@ -59,7 +59,7 @@ export function buildSections(input: InquiryInput, offeringName?: string): Secti
       title: "Requested services",
       rows: [
         ["Services", input.services.map((s) => CHOICE_LABELS[s]).join(", ")],
-        ["Signature offering", offeringName],
+        ["Arrangement", offeringName],
       ],
     },
     {
@@ -115,7 +115,7 @@ export function buildSections(input: InquiryInput, offeringName?: string): Secti
       ["Concierge: project", t("coProject")],
       ["Concierge: recurring or occasional", input.coRecurrence ? RECUR[input.coRecurrence] : undefined],
     );
-  if (has("signature")) details.push(["Signature offering: priorities", t("sigPriorities")]);
+  if (has("signature")) details.push(["Arrangement: priorities", t("sigPriorities")]);
   sections.push({ title: "Service-specific details", rows: details });
 
   sections.push({

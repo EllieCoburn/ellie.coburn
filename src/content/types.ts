@@ -2,7 +2,7 @@
  * Shared content types. Editing content? You probably want one of the other files in
  * this folder; see CONTENT_GUIDE.md.
  *
- * Text fields may use *asterisks* to mark an italic phrase, e.g. "Care for *you*, too."
+ * Headings are plain text. Don't use *asterisks* for italic emphasis (DESIGN.md §4).
  */
 
 export type ServiceSlug =
@@ -14,47 +14,46 @@ export type ServiceSlug =
   | "family-concierge"
   | "birth-support";
 
-/** Chapter accent colors (DESIGN.md §3.2). */
-export type Accent = "clay" | "olive" | "stone" | "tobacco" | "deep-olive" | "espresso";
-
 export interface ServiceCategory {
-  /** Optional number shown before the title, e.g. "01". */
-  number?: string;
   title: string;
   description?: string;
   items?: string[];
 }
 
-/** One block of a service page. The order of blocks differs per service (DESIGN.md §15). */
-export type ServiceBlock =
-  | { type: "body" }
-  | { type: "statement"; text: string }
-  | { type: "ledger"; heading?: string; note?: string; categories: ServiceCategory[]; columns?: 2 | 3 }
-  | { type: "chapters"; heading?: string; note?: string; categories: ServiceCategory[] }
-  | { type: "band"; tone: "espresso" | "deep-olive" | "linen"; heading: string; paragraphs: string[]; photo?: string }
-  | { type: "moments"; heading: string; intro?: string; moments: { title: string; text: string }[] }
-  | { type: "flow"; heading: string; items: string[] }
-  | { type: "notes"; heading?: string; notes: { title: string; text: string }[] }
-  | { type: "plate"; photo: string; caption?: string; side: "left" | "right"; text?: string };
+/**
+ * One section of a service page. Sections render in the order given; choose the type
+ * that fits the content (DESIGN.md §7).
+ *
+ * - groups:   several categories, each with a short list (the main "what's included")
+ * - feature:  one highlighted area of work on a tinted band, e.g. Deep Cleaning
+ * - approach: short titled examples of how the work is done
+ * - list:     one plain list, set in columns
+ */
+export type ServiceSection =
+  | { type: "groups"; id: string; heading: string; intro?: string; categories: ServiceCategory[] }
+  | { type: "feature"; id: string; heading: string; text: string[]; items?: string[]; note?: string; photo?: string }
+  | { type: "approach"; id: string; heading: string; intro?: string; items: { title: string; text: string }[] }
+  | { type: "list"; id: string; heading: string; intro?: string; items: string[] };
 
 export interface Service {
   slug: ServiceSlug;
+  /** Sort key only. Never displayed (DESIGN.md §10). */
   number: string;
   name: string;
   /** false = not shown anywhere: navigation, routes, sitemap, metadata, structured data. */
   published: boolean;
-  /** One line for the service index and menus. */
-  shortLine: string;
-  /** A longer descriptive line used on the typographic index plate. */
-  plateLine: string;
-  accent: Accent;
+  /** One sentence: the services collection, menus and related links. */
+  summary: string;
+  /** Three or four concrete examples shown under the summary in the services collection. */
+  highlights: string[];
   seo: { title: string; description: string };
-  headline: string;
-  intro: string;
-  body: string[];
-  blocks: ServiceBlock[];
+  /** The opening paragraphs of the service page. Plain, specific, first person. */
+  intro: string[];
+  sections: ServiceSection[];
+  /** Scope notes ("Good to know"). */
+  notes?: { title: string; text: string }[];
   /** Photography slot ids from photography.ts. */
-  photos: { opening?: string; index?: string; menu?: string };
+  photos: { card?: string; opening?: string };
   faqGroup?: string;
   ctaLabel: string;
   related: ServiceSlug[];
@@ -62,6 +61,7 @@ export interface Service {
 
 export interface SignatureOffering {
   id: string;
+  /** Sort key only. Never displayed. */
   number: string;
   name: string;
   summary: string;

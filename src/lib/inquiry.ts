@@ -51,7 +51,7 @@ export const CHOICE_LABELS: Record<ServiceChoice, string> = {
   organization: "Organization",
   nourishment: "Nourishment",
   "family-concierge": "Family Concierge",
-  signature: "A Signature Offering",
+  signature: "One of my arrangements",
   combination: "A combination of services",
   unsure: "I'm not quite sure yet",
 };
@@ -199,7 +199,7 @@ export function validateInquiry(input: InquiryInput, options: ValidationOptions)
   }
 
   if (input.signatureOffering && !options.allowedOfferings.includes(input.signatureOffering)) {
-    errors.signatureOffering = "Please choose one of the signature offerings.";
+    errors.signatureOffering = "Please choose one of the arrangements.";
   }
 
   for (const key of ["ccChildren", "hkBedrooms", "hkBathrooms", "nuHousehold"] as const) {

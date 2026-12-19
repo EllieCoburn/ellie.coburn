@@ -1,33 +1,26 @@
-import { Spread } from "@/components/home/Spread";
-import { Opening } from "@/components/home/Opening";
-import { About } from "@/components/home/About";
-import { Services } from "@/components/home/Services";
-import { Philosophy } from "@/components/home/Philosophy";
-import { Signature } from "@/components/home/Signature";
-import { Investment } from "@/components/home/Investment";
-import { Invitation, KindWords, Questions, ServiceArea } from "@/components/home/Closing";
+import { Hero } from "@/components/home/Hero";
+import { ServiceCollection } from "@/components/home/ServiceCollection";
+import { AboutEllie } from "@/components/home/AboutEllie";
+import { Arrangements } from "@/components/home/Arrangements";
+import { KindWords, Questions } from "@/components/home/Questions";
+import { HowItWorks } from "@/components/home/HowItWorks";
 import { jsonLd, servicesListSchema } from "@/lib/structured-data";
 
 /*
- * Homepage composition (DESIGN.md §6.2, §5.2):
- *   A Spread → D Opening statement (chapter) → H About (breath) → E Service index
- *   (chapter) → G Philosophy band → E Signature (chapter) → E Investment on linen →
- *   [Kind Words] → FAQ (chapter) → D Service area (breath) → I Invitation (silence).
+ * Homepage (DESIGN.md §6): hero → services → about → ways to work together →
+ * [kind words] → questions → how it works, rates and inquiry → footer.
+ * Each section has one job; service detail lives on the service pages.
  */
 export default function Home() {
   return (
     <>
-      <Spread />
-      <Opening />
-      <About />
-      <Services />
-      <Philosophy />
-      <Signature />
-      <Investment />
+      <Hero />
+      <ServiceCollection />
+      <AboutEllie />
+      <Arrangements />
       <KindWords />
       <Questions />
-      <ServiceArea />
-      <Invitation />
+      <HowItWorks />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(servicesListSchema())} />
     </>
   );
