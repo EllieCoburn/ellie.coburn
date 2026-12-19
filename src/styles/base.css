@@ -1,0 +1,429 @@
+/* Base, typography, layout primitives, buttons, links. DESIGN.md §4–§11. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  interpolate-size: allow-keywords;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--walnut);
+  font-family: var(--sans);
+  font-size: var(--t-body);
+  line-height: 1.6;
+  font-feature-settings: "kern", "liga";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--stone);
+  color: var(--walnut);
+}
+
+:focus-visible {
+  outline: 2px solid var(--walnut);
+  outline-offset: 3px;
+}
+
+.on-dark :focus-visible {
+  outline-color: var(--ivory);
+}
+
+/* ── Typography ─────────────────────────────────────────────── */
+
+.serif,
+.t-hero,
+.t-section,
+.t-service,
+.t-sub,
+.t-lead {
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+}
+
+.t-hero {
+  font-size: var(--t-hero);
+  font-weight: 300;
+  line-height: 0.98;
+  letter-spacing: -0.032em;
+  font-variation-settings: "opsz" 72;
+  text-wrap: balance;
+}
+
+.t-section {
+  font-size: var(--t-section);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.026em;
+  font-variation-settings: "opsz" 72;
+  text-wrap: balance;
+}
+
+.t-service {
+  font-size: var(--t-service);
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.022em;
+  font-variation-settings: "opsz" 72;
+  text-wrap: balance;
+}
+
+.t-sub {
+  font-size: var(--t-sub);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.014em;
+  text-wrap: balance;
+}
+
+.t-lead {
+  font-size: var(--t-lead);
+  font-weight: 400;
+  line-height: 1.38;
+  letter-spacing: -0.006em;
+  text-wrap: pretty;
+}
+
+.t-body {
+  font-size: var(--t-body);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.t-small {
+  font-size: var(--t-small);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.t-index {
+  font-family: var(--sans);
+  font-size: var(--t-index);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.t-hero em,
+.t-section em,
+.t-service em,
+.t-sub em,
+.t-lead em {
+  font-style: italic;
+  font-weight: 300;
+}
+
+.muted {
+  color: var(--olive-ink);
+}
+
+.prose > * + * {
+  margin-top: 1em;
+}
+
+.measure {
+  max-width: 36rem;
+}
+
+.measure-lead {
+  max-width: 32rem;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Layout ─────────────────────────────────────────────────── */
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--max) + 2 * var(--margin));
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+
+.section {
+  position: relative;
+}
+
+/* Section intervals: applied as top padding on the section that follows. */
+.pt-breath {
+  padding-top: var(--gap-breath);
+}
+.pt-chapter {
+  padding-top: var(--gap-chapter);
+}
+.pt-silence {
+  padding-top: var(--gap-silence);
+}
+.pb-breath {
+  padding-bottom: var(--gap-breath);
+}
+.pb-chapter {
+  padding-bottom: var(--gap-chapter);
+}
+
+.band {
+  padding-block: var(--gap-chapter);
+}
+.band--espresso {
+  background: var(--espresso);
+  color: var(--ivory);
+}
+.band--deep-olive {
+  background: var(--deep-olive);
+  color: var(--ivory);
+}
+.band--linen {
+  background: var(--linen);
+}
+.band--espresso .muted,
+.band--deep-olive .muted {
+  color: var(--stone-on-dark);
+}
+
+/* ── Links and buttons ──────────────────────────────────────── */
+
+.link {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--stone);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+  transition:
+    text-decoration-color var(--dur-ui) var(--ease),
+    text-decoration-thickness var(--dur-ui) var(--ease);
+}
+.link:hover,
+.link:focus-visible {
+  text-decoration-color: var(--tobacco-ink);
+  text-decoration-thickness: 1.5px;
+}
+.on-dark .link {
+  text-decoration-color: rgba(245, 242, 235, 0.4);
+}
+.on-dark .link:hover,
+.on-dark .link:focus-visible {
+  text-decoration-color: var(--ivory);
+}
+
+.link-arrow::after {
+  content: " \2192";
+  display: inline-block;
+  transition: transform var(--dur-ui) var(--ease);
+}
+.link-arrow:hover::after {
+  transform: translateX(3px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 52px;
+  padding: 0 28px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-ui) var(--ease),
+    color var(--dur-ui) var(--ease),
+    transform var(--dur-press) var(--ease);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn--primary {
+  background: var(--deep-olive);
+  color: var(--ivory);
+}
+@media (hover: hover) {
+  .btn--primary:hover {
+    background: var(--deep-olive-hover);
+  }
+  .btn--on-dark:hover {
+    background: var(--porcelain);
+  }
+}
+.btn--on-dark {
+  background: var(--ivory);
+  color: var(--walnut);
+}
+.btn[disabled],
+.btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-5) var(--s-6);
+}
+
+@media (max-width: 479px) {
+  .actions--stack {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .actions--stack .btn {
+    width: 100%;
+  }
+  .actions--stack .link {
+    align-self: flex-start;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* ── Skip link ──────────────────────────────────────────────── */
+
+.skip {
+  position: absolute;
+  left: var(--margin);
+  top: 8px;
+  z-index: 100;
+  padding: 12px 20px;
+  background: var(--walnut);
+  color: var(--ivory);
+  border-radius: 999px;
+  font-weight: 500;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip:focus {
+  transform: none;
+}
+
+/* ── Photographs ────────────────────────────────────────────── */
+
+.photo {
+  position: relative;
+  overflow: hidden;
+  background: var(--linen);
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .photo img {
+    animation: photo-in var(--dur-image) var(--ease) both;
+  }
+}
+@keyframes photo-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ── Hairline index rows (pattern E) ────────────────────────── */
+
+.rows > li,
+.rows > div,
+.rows > details {
+  border-top: var(--hairline);
+}
+.rows > li:last-child,
+.rows > div:last-child,
+.rows > details:last-child {
+  border-bottom: var(--hairline);
+}
+.on-dark .rows > li,
+.on-dark .rows > div,
+.on-dark .rows > details {
+  border-color: rgba(245, 242, 235, 0.16);
+}
+
+.num {
+  font-family: var(--sans);
+  font-size: var(--t-index);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--tobacco-ink);
+}
+.on-dark .num {
+  color: var(--stone-on-dark);
+}

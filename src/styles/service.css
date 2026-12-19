@@ -1,0 +1,426 @@
+/* Service chapter pages. DESIGN.md §6.2 B–H, §12. */
+
+/* ── B. Chapter opening ─────────────────────────────────────── */
+
+.chapter-open {
+  padding-top: var(--s-7);
+  padding-bottom: var(--s-8);
+  row-gap: var(--s-4);
+  align-items: end;
+}
+.chapter-open__numeral {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: var(--t-numeral);
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  font-variant-numeric: lining-nums;
+  font-variation-settings: "opsz" 72;
+}
+.chapter-open__title {
+  display: grid;
+  gap: var(--s-5);
+  font-weight: inherit;
+}
+.chapter-open__headline {
+  display: block;
+  max-width: 11em;
+}
+@media (max-width: 767px) {
+  /* Numerals shrink to ~96px and sit above the headline (DESIGN.md §12). */
+  .chapter-open__numeral {
+    font-size: 6rem;
+  }
+}
+@media (min-width: 1024px) {
+  .chapter-open {
+    padding-top: var(--s-9);
+    padding-bottom: var(--s-9);
+  }
+  .chapter-open__numeral {
+    grid-column: 1 / span 3;
+  }
+  .chapter-open__title {
+    grid-column: 4 / span 9;
+  }
+}
+
+.chapter-photo .photo {
+  aspect-ratio: 4 / 5 !important;
+}
+@media (min-width: 768px) {
+  .chapter-photo .photo {
+    aspect-ratio: 16 / 9 !important;
+    max-height: 86svh;
+  }
+}
+
+.chapter-intro {
+  padding-block: var(--gap-breath);
+}
+.chapter-intro__text {
+  max-width: 34rem;
+  font-size: clamp(1.375rem, 1.15rem + 0.9vw, 2rem);
+  line-height: 1.32;
+}
+/* Housekeeping's accent is the stone rule (DESIGN.md §3.2). */
+.chapter-intro--stone {
+  border-top: 6px solid var(--stone);
+}
+@media (min-width: 1024px) {
+  .chapter-intro__text {
+    grid-column: 4 / span 7;
+  }
+}
+
+/* ── Body ───────────────────────────────────────────────────── */
+
+.sbody__text {
+  max-width: 36rem;
+}
+.sbody__coda {
+  padding-top: var(--s-3);
+}
+@media (min-width: 768px) {
+  .sbody__text {
+    grid-column: 2 / span 6;
+  }
+}
+@media (min-width: 1024px) {
+  .sbody__text {
+    grid-column: 4 / span 6;
+  }
+}
+
+/* ── D. Statement ───────────────────────────────────────────── */
+
+.statement__text {
+  max-width: 22em;
+}
+.statement .t-section.statement__text {
+  max-width: 14em;
+}
+@media (min-width: 768px) {
+  .statement__text {
+    grid-column: 2 / -1;
+  }
+}
+@media (min-width: 1024px) {
+  .statement__text {
+    grid-column: 3 / span 8;
+  }
+  .statement--right .statement__text {
+    grid-column: 5 / span 8;
+  }
+}
+
+/* ── F. Ledger and section headings ─────────────────────────── */
+
+.sblock__heading {
+  max-width: 14em;
+}
+.sblock__note {
+  margin-top: var(--s-5);
+}
+.sblock__ledger {
+  margin-top: var(--s-8);
+}
+
+/* ── E. Numbered categories ─────────────────────────────────── */
+
+.chapters__head {
+  row-gap: var(--s-5);
+  margin-bottom: var(--s-7);
+}
+.chapters__note {
+  max-width: 30rem;
+}
+@media (min-width: 1024px) {
+  .chapters__heading {
+    grid-column: 1 / span 6;
+  }
+  .chapters__note {
+    grid-column: 8 / span 5;
+    align-self: end;
+  }
+}
+.chapter-row {
+  row-gap: var(--s-3);
+  padding-block: var(--s-6);
+  align-items: baseline;
+}
+.chapter-row__detail {
+  max-width: 36rem;
+}
+.chapter-row__items {
+  margin-top: var(--s-3);
+  color: var(--olive-ink);
+  columns: 2 14rem;
+  column-gap: var(--gutter);
+}
+.chapter-row__items li {
+  padding-block: 3px;
+  break-inside: avoid;
+}
+@media (min-width: 1024px) {
+  .chapter-row__num {
+    grid-column: 1 / span 1;
+  }
+  .chapter-row__title {
+    grid-column: 2 / span 4;
+  }
+  .chapter-row__detail {
+    grid-column: 7 / span 6;
+  }
+}
+
+/* ── G. Bands on service pages ──────────────────────────────── */
+
+.sband {
+  margin-top: var(--gap-breath);
+}
+.sband .wrap {
+  row-gap: var(--s-6);
+}
+.sband__text {
+  max-width: 34rem;
+}
+.sband__prose {
+  margin-top: var(--s-5);
+}
+.sband.on-dark .sband__prose {
+  color: var(--stone-on-dark);
+}
+@media (min-width: 1024px) {
+  .sband__title {
+    grid-column: 1 / span 5;
+  }
+  .sband__text {
+    grid-column: 7 / span 5;
+  }
+  .sband__media {
+    grid-column: 1 / span 4;
+  }
+}
+/* The next block after a band keeps its own interval. */
+.sband + .sblock {
+  margin-top: 0;
+}
+
+/* ── Moments ─────────────────────────────────────────────────── */
+
+.moments__head {
+  row-gap: var(--s-5);
+  margin-bottom: var(--s-7);
+}
+.moments__intro {
+  max-width: 32rem;
+}
+.moment {
+  row-gap: var(--s-2);
+  padding-block: var(--s-5);
+}
+.moment__title {
+  font-style: italic;
+  font-weight: 300;
+}
+.moment__text {
+  margin: 0;
+  max-width: 36rem;
+}
+@media (min-width: 1024px) {
+  .moments__heading {
+    grid-column: 1 / span 6;
+  }
+  .moments__intro {
+    grid-column: 7 / span 5;
+    align-self: end;
+  }
+  .moment__title {
+    grid-column: 1 / span 4;
+  }
+  .moment__text {
+    grid-column: 6 / span 6;
+  }
+}
+
+/* ── Flow: a list set as running serif text ─────────────────── */
+
+.flow__list {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.4em;
+  row-gap: 0.1em;
+  max-width: 34em;
+  margin-top: var(--s-5);
+}
+.flow__list li:not(:last-child)::after {
+  content: "\00b7";
+  margin-left: 0.4em;
+  color: var(--olive);
+}
+@media (min-width: 1024px) {
+  .flow__heading {
+    grid-column: 1 / span 2;
+    padding-top: 0.9em;
+  }
+  .flow__list {
+    grid-column: 3 / span 9;
+    margin-top: 0;
+  }
+}
+
+/* ── H. Notes ───────────────────────────────────────────────── */
+
+.notes {
+  row-gap: var(--s-6);
+}
+.notes__list {
+  display: grid;
+  gap: var(--s-5);
+}
+.note {
+  padding-left: var(--s-4);
+  border-left: var(--hairline);
+}
+.note__title {
+  font-weight: 500;
+  font-size: var(--t-small);
+}
+.note__text {
+  margin: var(--s-2) 0 0;
+  max-width: 30rem;
+}
+@media (min-width: 1024px) {
+  .notes__heading {
+    grid-column: 1 / span 3;
+  }
+  .notes__list {
+    grid-column: 4 / span 9;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+  .notes__list:only-child {
+    grid-column: 4 / span 6;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── C. Plate ───────────────────────────────────────────────── */
+
+.splate {
+  row-gap: var(--s-4);
+  align-items: end;
+}
+@media (min-width: 1024px) {
+  .splate--left .splate__media {
+    grid-column: 1 / span 7;
+  }
+  .splate--left .splate__caption {
+    grid-column: 9 / span 3;
+  }
+  .splate--right .splate__media {
+    grid-column: 6 / span 7;
+    grid-row: 1;
+  }
+  .splate--right .splate__caption {
+    grid-column: 2 / span 3;
+    grid-row: 1;
+  }
+}
+
+/* ── Investment row, FAQ, navigation ────────────────────────── */
+
+.chapter-price {
+  row-gap: var(--s-4);
+}
+/* One continuous hairline across the row, gutter included. */
+.chapter-price::before {
+  content: "";
+  grid-column: 1 / -1;
+  border-top: var(--hairline);
+  margin-bottom: var(--s-2);
+}
+.chapter-price__note {
+  margin-top: var(--s-4);
+}
+.chapter-price__rate {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-5);
+  padding-block: var(--s-3);
+}
+@media (min-width: 1024px) {
+  .chapter-price__label {
+    grid-column: 1 / span 3;
+    padding-top: 0.8em;
+  }
+  .chapter-price__body {
+    grid-column: 4 / span 7;
+  }
+}
+
+.chapter-faq {
+  row-gap: var(--s-5);
+}
+@media (min-width: 1024px) {
+  .chapter-faq__title {
+    grid-column: 1 / span 3;
+  }
+  .chapter-faq__list {
+    grid-column: 4 / span 8;
+  }
+}
+
+.chapter-nav {
+  row-gap: var(--s-8);
+  align-items: end;
+}
+.chapter-nav__list {
+  margin-top: var(--s-4);
+}
+.chapter-nav__link {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  align-items: baseline;
+  min-height: 52px;
+  padding-block: 12px;
+  text-decoration: none;
+}
+.chapter-nav__name {
+  font-family: var(--serif);
+  font-size: var(--t-lead);
+  font-weight: 300;
+}
+.chapter-nav__link:hover .chapter-nav__name {
+  font-style: italic;
+}
+.chapter-nav__all {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: var(--s-4);
+}
+.chapter-next {
+  display: grid;
+  gap: var(--s-3);
+  text-decoration: none;
+}
+.chapter-next__num {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(4rem, 3rem + 4vw, 7.5rem);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+}
+.chapter-next:hover .chapter-next__name {
+  font-style: italic;
+}
+@media (min-width: 1024px) {
+  .chapter-nav__related {
+    grid-column: 1 / span 5;
+  }
+  .chapter-next {
+    grid-column: 8 / span 5;
+  }
+}
