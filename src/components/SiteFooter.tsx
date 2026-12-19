@@ -51,7 +51,7 @@ export function SiteFooter() {
             </li>
             {hasPublishedRates() && (
               <li>
-                <Link href="/#rates" className="footer__link">Rates</Link>
+                <Link href="/investment" className="footer__link">Investment</Link>
               </li>
             )}
             {hasKindWords && (

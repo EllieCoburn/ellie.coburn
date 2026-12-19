@@ -440,15 +440,31 @@ details[open] > summary .toggle::after {
 /* ── Rates (shared by home and service pages) ──────────────── */
 
 .rate-list {
+  align-self: stretch;
   margin-block: var(--s-4);
   border-top: 1px solid var(--line);
 }
 .rate-list li {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
   gap: var(--s-4);
-  padding-block: 10px;
+  padding-block: 12px;
   border-bottom: 1px solid var(--line);
+}
+.rate-list__detail {
+  display: block;
+  font-size: var(--t-small);
+  color: var(--muted);
+}
+.rate-list__value {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.link--arrow {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 /* ── Accessibility (DESIGN.md §11) ─────────────────────────── */

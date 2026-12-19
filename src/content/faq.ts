@@ -65,8 +65,10 @@ export const faqGroups: FaqGroup[] = [
       {
         id: "minimum",
         question: "Is there a minimum booking duration?",
-        answer: null,
-        published: false,
+        // Confirmed by Ellie on 2026-12-19. Keep in step with pricing.ts.
+        answer:
+          "Yes. Daytime support is booked in blocks of at least 90 minutes, and overnight support in blocks of at least 4 hours.",
+        published: true,
       },
       {
         id: "payment",

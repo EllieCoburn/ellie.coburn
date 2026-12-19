@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { anchorId, getService, publishedServices, serviceHref } from "@/content/services";
-import { publicPricing, ratesCopy } from "@/content/pricing";
+import { blocksForService, ratesCopy } from "@/content/pricing";
+import { RateSummary } from "@/components/RateSummary";
 import { faqGroup } from "@/content/faq";
 import { seo } from "@/content/seo";
 import { Photo, getPhoto } from "@/components/Photo";
@@ -47,7 +48,6 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const related = service.related
     .map((r) => publishedServices.find((s) => s.slug === r))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
-  const pricing = publicPricing(service.slug);
   const faq = service.faqGroup ? faqGroup(service.faqGroup) : undefined;
   const opening = getPhoto(service.photos.opening) ? service.photos.opening : null;
   const notice = getActiveAnnouncement({ service: service.slug });
@@ -149,17 +149,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <div className="wrap sinquire__grid">
           <div className="sinquire__rates">
             <h2 className="t-subsection">{ratesCopy.heading}</h2>
-            <p>{ratesCopy.text}</p>
-            {pricing && pricing.rates.length > 0 && (
-              <ul className="rate-list">
-                {pricing.rates.map((r) => (
-                  <li key={r.label}>
-                    <span>{r.label}</span>
-                    <span className="tabular">{r.value}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
+            <RateSummary blocks={blocksForService(service.slug)} />
             <p className="small muted">{ratesCopy.expensesNote}</p>
           </div>
           <div className="sinquire__action">

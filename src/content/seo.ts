@@ -8,6 +8,11 @@ export const seo = {
     description:
       "Personalized postpartum care, private childcare, housekeeping, home organization, meal preparation, and family concierge services in San Diego.",
   },
+  investment: {
+    title: "Rates for Family Care in San Diego | Ellie Coburn",
+    description:
+      "Hourly rates for daytime and overnight support blocks, minimum booking times, and discounts for prepaying 20, 40 or 65 hours of family care in San Diego.",
+  },
   inquire: {
     title: "Inquire | Ellie Coburn, San Diego Family Care",
     description:

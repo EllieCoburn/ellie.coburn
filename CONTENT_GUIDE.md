@@ -80,14 +80,31 @@ inclusions, times or prices.
 
 ## 7. Investment (`pricing.ts`, server-only)
 
-Each service shows its `summary` until a rate is published. To publish a rate: set
-`amount` (US dollars), keep the right `unit`, optionally `from: true` and a `detail`
-such as "3-hour minimum", then `published: true`. `pricingPolicies` and
-`signaturePrices` work the same way. This file can't be imported by browser code, so
-unpublished numbers never ship to visitors.
+Ellie books her time in **support blocks**, charged by the hour (confirmed 2026-12-19):
 
-**Historical rates are deliberately not stored in the repository.** Confirm current rates
-with Ellie and enter them here.
+| Block | Rate | Minimum |
+|---|---|---|
+| Daytime support | $55 per hour | 90 minutes |
+| Overnight support | $62 per hour | 4 hours |
+
+**Prepaid support blocks:** 5% off for 20 hours, 10% off for 40 hours, 15% off for 65
+hours, applied to either rate.
+
+- `supportBlocks`: name, `rate`, `minimumMinutes`, description, `published`.
+- `prepaid.tiers`: hours and `discountPercent`. Every total, hourly rate and saving on
+  `/investment` is computed from these, so change a number in one place only.
+- `serviceBlocks`: which blocks each service page lists (overnight appears on
+  Postpartum and Infancy & Childhood).
+- `investmentCopy`, `ratesCopy`: the page's words.
+- `pricingPolicies`: questions still open (prepaid expiry, mixing daytime and overnight
+  hours in one prepaid set, when overnight hours begin, deep cleaning team pricing).
+  Each stays hidden until filled in and published.
+
+If every block is unpublished, `/investment` returns 404, and the header link, footer
+link and sitemap entry disappear; pages fall back to the "rates vary" paragraph. Keep
+the minimum-booking FAQ answer in `faq.ts` in step with the minimums here.
+
+**Historical rates are deliberately not stored in the repository.**
 
 ## 8. Kind Words (`testimonials.ts`)
 
@@ -105,7 +122,6 @@ Unconfirmed policy questions are stored with `answer: null`:
 |---|---|---|
 | `advance` | How far in advance should I reach out? | Typical lead time |
 | `meet-first` | Can we meet before committing to care? | Whether a meeting/consultation is offered, and how |
-| `minimum` | Is there a minimum booking duration? | Minimums per service |
 | `payment` | How does payment work? | Payment methods, timing, any deposit |
 | `products` | Do I need to supply cleaning products? | Product policy |
 

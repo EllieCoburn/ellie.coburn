@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { publishedServices, services } from "@/content/services";
 import { faqGroups, publishedFaqGroups } from "@/content/faq";
-import { pricing, publicPricing } from "@/content/pricing";
+import { prepaidTable, publicBlocks, supportBlocks, blocksForService, formatMinimum } from "@/content/pricing";
 import { photos, getPhoto } from "@/content/photography";
 import { testimonials, hasKindWords } from "@/content/testimonials";
 import { contact, publicContact } from "@/content/contact";
@@ -41,11 +41,32 @@ describe("content guardrails", () => {
     for (const i of unanswered) expect(i.published).toBe(false);
   });
 
-  it("publishes no unconfirmed rate", () => {
-    for (const p of pricing) {
-      for (const r of p.rates) if (r.amount == null) expect(r.published).toBe(false);
-      expect(publicPricing(p.service)?.rates.every((r) => r.value)).toBe(true);
-    }
+  it("publishes only confirmed support blocks, with their minimums", () => {
+    for (const b of supportBlocks) if (!b.published) expect(publicBlocks().some((p) => p.id === b.id)).toBe(false);
+    expect(publicBlocks().map((b) => [b.rate, b.minimum])).toEqual([
+      ["$55 per hour", "90-minute minimum"],
+      ["$62 per hour", "4-hour minimum"],
+    ]);
+    expect(formatMinimum(240)).toBe("4-hour minimum");
+  });
+
+  it("computes prepaid support blocks from the rates and discounts", () => {
+    const rows = prepaidTable();
+    expect(rows.map((r) => [r.hours, r.discount])).toEqual([
+      [20, "5% off"],
+      [40, "10% off"],
+      [65, "15% off"],
+    ]);
+    expect(rows.map((r) => r.cells.map((c) => [c.total, c.hourly]))).toEqual([
+      [["$1,045", "$52.25 per hour"], ["$1,178", "$58.90 per hour"]],
+      [["$1,980", "$49.50 per hour"], ["$2,232", "$55.80 per hour"]],
+      [["$3,038.75", "$46.75 per hour"], ["$3,425.50", "$52.70 per hour"]],
+    ]);
+  });
+
+  it("shows overnight rates only on services that offer overnight care", () => {
+    expect(blocksForService("postpartum").map((b) => b.id)).toEqual(["daytime", "overnight"]);
+    expect(blocksForService("housekeeping").map((b) => b.id)).toEqual(["daytime"]);
   });
 
   it("shows no photograph without approval and alt text", () => {

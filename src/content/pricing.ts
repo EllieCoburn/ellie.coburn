@@ -1,133 +1,211 @@
 /**
- * Rates. SERVER-ONLY: importing this file from a client component fails the build,
- * so unpublished rates can never be bundled into browser JavaScript.
+ * Rates: support blocks and prepaid hours. SERVER-ONLY: importing this file from a
+ * client component fails the build, so nothing unpublished can reach the browser.
  *
- * Nothing numeric is published until Ellie confirms current rates. To publish a rate:
- * fill in `amount`, set `published: true`. See CONTENT_GUIDE.md §7.
+ * Confirmed by Ellie on 2026-12-19: daytime support $55/hour (90-minute minimum),
+ * overnight support $62/hour (4-hour minimum), and prepaid hours at 5% off for 20 hours,
+ * 10% off for 40 hours and 15% off for 65 hours. She calls these "support blocks".
+ *
+ * Every figure on the Investment page is computed from these values: change a rate or
+ * a discount here and the page, the service pages and the homepage all follow.
+ * Set `published: false` to withdraw a rate; it then disappears everywhere.
+ * See CONTENT_GUIDE.md §7.
  */
 import "server-only";
 import type { ServiceSlug } from "./types";
 
-/** Shown in "Rates" on the homepage and on each service page. */
+export type BlockId = "daytime" | "overnight";
+
+export interface SupportBlock {
+  id: BlockId;
+  name: string;
+  /** US dollars per hour. */
+  rate: number;
+  /** Shortest booking, in minutes. */
+  minimumMinutes: number;
+  /** What the block covers, in one plain sentence. */
+  description: string;
+  published: boolean;
+}
+
+export const supportBlocks: SupportBlock[] = [
+  {
+    id: "daytime",
+    name: "Daytime support",
+    rate: 55,
+    minimumMinutes: 90,
+    description:
+      "Postpartum care, childcare, housekeeping, organization, meal preparation and family concierge during the day.",
+    published: true,
+  },
+  {
+    id: "overnight",
+    name: "Overnight support",
+    rate: 62,
+    minimumMinutes: 240,
+    description: "Overnight newborn and postpartum care, and overnight childcare.",
+    published: true,
+  },
+];
+
+export interface PrepaidTier {
+  hours: number;
+  discountPercent: number;
+}
+
+/** Prepaid support blocks. Discounts apply to the hourly rate of either block. */
+export const prepaid = {
+  published: true,
+  tiers: [
+    { hours: 20, discountPercent: 5 },
+    { hours: 40, discountPercent: 10 },
+    { hours: 65, discountPercent: 15 },
+  ] satisfies PrepaidTier[],
+};
+
+/** Which blocks apply to each service (shown on that service's page). */
+export const serviceBlocks: Record<ServiceSlug, BlockId[]> = {
+  postpartum: ["daytime", "overnight"],
+  "infancy-childhood": ["daytime", "overnight"],
+  housekeeping: ["daytime"],
+  organization: ["daytime"],
+  nourishment: ["daytime"],
+  "family-concierge": ["daytime"],
+  "birth-support": [],
+};
+
 export const ratesCopy = {
   heading: "Rates",
+  /** Fallback when no rate is published. */
   text: "Rates vary depending on the type of support, frequency, and time required. I'm happy to provide an estimate after learning a little more about what you're looking for.",
   ctaLabel: "Request an estimate",
+  detailsLabel: "See full pricing",
   expensesNote:
     "Groceries, household supplies, organizing products and travel expenses are separate from service fees and always agreed in advance.",
 };
 
-export type RateUnit = "hour" | "night" | "visit" | "project" | "week";
+/** Copy for the /investment page. */
+export const investmentCopy = {
+  heading: "Investment",
+  lead: "I book my time in support blocks, charged by the hour. Book a block whenever you need one, or prepay for a set of hours at a lower rate.",
+  blocksHeading: "Support blocks",
+  prepaidHeading: "Prepaid support blocks",
+  prepaidText: "Prepaying for 20, 40 or 65 hours lowers the hourly rate.",
+  estimateHeading: "Not sure how many hours you need?",
+  estimateText:
+    "Tell me about your household and the help you have in mind. I'll suggest a schedule and you'll know the cost before anything is booked.",
+};
 
-export interface Rate {
-  label: string;
-  /** In US dollars. null until confirmed. */
-  amount: number | null;
-  unit: RateUnit;
-  /** "from" shows "From $X". */
-  from?: boolean;
-  /** e.g. "3-hour minimum". Only shown when the rate is published. */
-  detail?: string;
-  published: boolean;
-}
-
-export interface ServicePricing {
-  service: ServiceSlug;
-  /** Shown whenever no published rates exist. */
-  summary: string;
-  rates: Rate[];
-}
-
-export const pricing: ServicePricing[] = [
-  {
-    service: "postpartum",
-    summary: "Individualized arrangements",
-    rates: [
-      { label: "Daytime postpartum care", amount: null, unit: "hour", published: false },
-      { label: "Overnight postpartum care", amount: null, unit: "hour", published: false },
-    ],
-  },
-  {
-    service: "infancy-childhood",
-    summary: "Rates available upon inquiry",
-    rates: [
-      { label: "Childcare", amount: null, unit: "hour", published: false },
-      { label: "Evening and weekend care", amount: null, unit: "hour", published: false },
-      { label: "Overnight childcare", amount: null, unit: "night", published: false },
-    ],
-  },
-  {
-    service: "housekeeping",
-    summary: "Based on the scope of care",
-    rates: [
-      { label: "Routine housekeeping", amount: null, unit: "hour", published: false },
-      { label: "Deep cleaning", amount: null, unit: "project", from: true, published: false },
-    ],
-  },
-  {
-    service: "organization",
-    summary: "Hourly and project-based arrangements",
-    rates: [
-      { label: "Organization", amount: null, unit: "hour", published: false },
-      { label: "Organization projects", amount: null, unit: "project", from: true, published: false },
-    ],
-  },
-  {
-    service: "nourishment",
-    summary: "Personalized arrangements",
-    rates: [{ label: "Meal preparation", amount: null, unit: "visit", from: true, published: false }],
-  },
-  {
-    service: "family-concierge",
-    summary: "Occasional and recurring arrangements",
-    rates: [{ label: "Family concierge", amount: null, unit: "hour", published: false }],
-  },
-];
-
-/** Additional pricing policies. Each stays hidden until filled in and published. */
+/**
+ * Policies Ellie hasn't confirmed yet. Each stays hidden until filled in and published.
+ * Open questions (2026-12-19): whether prepaid hours expire, whether a prepaid set can
+ * mix daytime and overnight hours, when overnight hours begin, and how deep cleaning
+ * with the professional team is priced.
+ */
 export const pricingPolicies = {
-  minimumDuration: { text: "", published: false },
+  prepaidExpiry: { text: "", published: false },
+  prepaidMixing: { text: "", published: false },
+  overnightHours: { text: "", published: false },
+  deepCleaning: { text: "", published: false },
   weekend: { text: "", published: false },
   holiday: { text: "", published: false },
-  recurring: { text: "", published: false },
-  multiService: { text: "", published: false },
   travel: { text: "", published: false },
 };
 
-/** Signature offering prices, keyed by offering id. Unpublished until confirmed. */
-export const signaturePrices: Record<string, Rate> = {};
-
 /*
  * Historical rates are deliberately NOT stored in this repository (source code may be
- * visible to others). Ellie has a previous three-tier overnight postpartum structure on
- * file privately; confirm current rates with her and enter them above.
+ * visible to others).
  */
 
-const unitLabel: Record<RateUnit, string> = {
-  hour: "per hour",
-  night: "per night",
-  visit: "per visit",
-  project: "per project",
-  week: "per week",
-};
+// ---------------------------------------------------------------------------
+// Derived values. Nothing below holds a figure of its own.
 
-export function formatRate(rate: Rate) {
-  if (!rate.published || rate.amount == null) return null;
-  const amount = `$${rate.amount.toLocaleString("en-US")}`;
-  return `${rate.from ? "From " : ""}${amount} ${unitLabel[rate.unit]}`;
+const usd = (n: number) =>
+  `$${n.toLocaleString("en-US", {
+    minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
+    maximumFractionDigits: 2,
+  })}`;
+
+/** Rounds to cents without floating-point drift (e.g. 3038.75). */
+const cents = (n: number) => Math.round(n * 100) / 100;
+
+export function formatMinimum(minutes: number) {
+  return minutes % 60 === 0 ? `${minutes / 60}-hour minimum` : `${minutes}-minute minimum`;
 }
 
-/** True once at least one confirmed rate is published (shows "Rates" in the navigation). */
+export function publishedBlocks() {
+  return supportBlocks.filter((b) => b.published && b.rate > 0);
+}
+
 export function hasPublishedRates() {
-  return pricing.some((p) => p.rates.some((r) => formatRate(r) !== null));
+  return publishedBlocks().length > 0;
 }
 
-/** Public view of pricing for a service: the summary plus any published rates. */
-export function publicPricing(service: ServiceSlug) {
-  const entry = pricing.find((p) => p.service === service);
-  if (!entry) return null;
-  const rates = entry.rates
-    .map((r) => ({ label: r.label, value: formatRate(r), detail: r.published ? r.detail : undefined }))
-    .filter((r): r is { label: string; value: string; detail: string | undefined } => r.value !== null);
-  return { summary: entry.summary, rates };
+export interface PublicBlock {
+  id: BlockId;
+  name: string;
+  /** "$55 per hour" */
+  rate: string;
+  /** "$55", for display where the unit is set separately. */
+  amount: string;
+  minimum: string;
+  description: string;
+}
+
+function toPublic(b: SupportBlock): PublicBlock {
+  return {
+    id: b.id,
+    name: b.name,
+    rate: `${usd(b.rate)} per hour`,
+    amount: usd(b.rate),
+    minimum: formatMinimum(b.minimumMinutes),
+    description: b.description,
+  };
+}
+
+export function publicBlocks(): PublicBlock[] {
+  return publishedBlocks().map(toPublic);
+}
+
+/** The published blocks that apply to one service. */
+export function blocksForService(service: ServiceSlug): PublicBlock[] {
+  const ids = serviceBlocks[service] ?? [];
+  return publishedBlocks()
+    .filter((b) => ids.includes(b.id))
+    .map(toPublic);
+}
+
+export interface PrepaidRow {
+  hours: number;
+  discount: string;
+  cells: { block: string; total: string; hourly: string; saving: string }[];
+}
+
+/** The prepaid table: one row per tier, one cell per published block. */
+export function prepaidTable(): PrepaidRow[] {
+  if (!prepaid.published) return [];
+  const blocks = publishedBlocks();
+  if (blocks.length === 0) return [];
+  return prepaid.tiers.map((t) => ({
+    hours: t.hours,
+    discount: `${t.discountPercent}% off`,
+    cells: blocks.map((b) => {
+      const full = b.rate * t.hours;
+      const hourly = cents(b.rate * (1 - t.discountPercent / 100));
+      const total = cents(hourly * t.hours);
+      return {
+        block: b.name,
+        total: usd(total),
+        hourly: `${usd(hourly)} per hour`,
+        saving: usd(cents(full - total)),
+      };
+    }),
+  }));
+}
+
+/** "5–15%" for short summaries. */
+export function prepaidRange() {
+  if (!prepaid.published || prepaid.tiers.length === 0) return null;
+  const pcts = prepaid.tiers.map((t) => t.discountPercent);
+  return `${Math.min(...pcts)}–${Math.max(...pcts)}%`;
 }

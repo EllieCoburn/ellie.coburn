@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
 import { publishedServices, serviceHref } from "@/content/services";
+import { hasPublishedRates } from "@/content/pricing";
 
 /** Published pages only. Unpublished services and /thank-you are never listed. */
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -13,6 +14,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
+    ...(hasPublishedRates()
+      ? [{ url: `${site.url}/investment`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 }]
+      : []),
     { url: `${site.url}/inquire`, lastModified: now, changeFrequency: "yearly", priority: 0.7 },
     { url: `${site.url}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
     { url: `${site.url}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
