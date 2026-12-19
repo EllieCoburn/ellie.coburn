@@ -65,9 +65,9 @@ export function buildSections(input: InquiryInput, offeringName?: string): Secti
     {
       title: "Scheduling",
       rows: [
-        ["Kind of support", input.support ? SUPPORT_LABELS[input.support] : undefined],
+        ["Anticipated frequency", input.support ? SUPPORT_LABELS[input.support] : undefined],
         ["Preferred start", t("startDate")],
-        ["Preferred days", t("days")],
+        ["Preferred schedule", t("days")],
         ["Time of day", t("timeOfDay")],
         ["Estimated hours", t("hours")],
         ["Flexibility", t("flexibility")],
@@ -121,7 +121,7 @@ export function buildSections(input: InquiryInput, offeringName?: string): Secti
   sections.push({
     title: "Additional information",
     rows: [
-      ["What would feel most helpful", t("message")],
+      ["Additional information", t("message")],
       ["How they heard about Ellie", t("heardAbout")],
     ],
   });
@@ -141,43 +141,46 @@ export function notificationEmail(input: InquiryInput, offeringName?: string) {
     .map((s) => `${s.title.toUpperCase()}\n${s.rows.map(([l, v]) => `${l}: ${v}`).join("\n")}`)
     .join("\n\n");
 
-  const html = `<!doctype html><html><body style="margin:0;background:#F5F2EB;font-family:Georgia,serif;color:#302B27">
+  const html = `<!doctype html><html><body style="margin:0;background:#FCFCFA;font-family:Arial,Helvetica,sans-serif;color:#292A28">
 <div style="max-width:600px;margin:0 auto;padding:40px 28px">
-<p style="font:400 13px/1.4 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#62665A;margin:0 0 8px">New inquiry</p>
+<p style="font:400 13px/1.4 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5F615B;margin:0 0 8px">New inquiry</p>
 <h1 style="font-weight:400;font-size:30px;line-height:1.15;margin:0 0 28px">${escapeHtml(first)}</h1>
 ${sections
   .map(
-    (s) => `<h2 style="font:600 13px/1.4 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#62665A;margin:28px 0 8px;border-top:1px solid #D8D1C4;padding-top:16px">${escapeHtml(s.title)}</h2>
+    (s) => `<h2 style="font:600 13px/1.4 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5F615B;margin:28px 0 8px;border-top:1px solid #DAD9D3;padding-top:16px">${escapeHtml(s.title)}</h2>
 <table role="presentation" style="width:100%;border-collapse:collapse;font:400 15px/1.5 Arial,sans-serif">${s.rows
       .map(
-        ([l, v]) => `<tr><td style="vertical-align:top;padding:4px 16px 4px 0;color:#62665A;width:38%">${escapeHtml(l)}</td><td style="vertical-align:top;padding:4px 0;white-space:pre-wrap">${escapeHtml(v!)}</td></tr>`,
+        ([l, v]) => `<tr><td style="vertical-align:top;padding:4px 16px 4px 0;color:#5F615B;width:38%">${escapeHtml(l)}</td><td style="vertical-align:top;padding:4px 0;white-space:pre-wrap">${escapeHtml(v!)}</td></tr>`,
       )
       .join("")}</table>`,
   )
   .join("\n")}
-<p style="font:400 13px/1.5 Arial,sans-serif;color:#62665A;margin-top:32px">Reply to this email to respond directly to ${escapeHtml(first)}.</p>
+<p style="font:400 13px/1.5 Arial,sans-serif;color:#5F615B;margin-top:32px">Reply to this email to respond directly to ${escapeHtml(first)}.</p>
 </div></body></html>`;
 
   return { subject, text, html };
 }
 
-/** The optional acknowledgment. Never repeats what the family submitted. */
+/**
+ * The optional acknowledgment (EDITORIAL_GUIDELINES.md §9). Never repeats what the
+ * family submitted.
+ */
 export function acknowledgmentEmail(firstName: string) {
   const name = headerSafe(firstName || "there");
-  const subject = `Thank you for reaching out, ${name}.`;
+  const subject = "Thank you for your inquiry";
   const paragraphs = [
     `Hi ${name},`,
-    "Thank you so much for reaching out and sharing a little about your family with me.",
-    "I've received your inquiry and look forward to learning more about the support you're looking for.",
+    "Thank you for reaching out and sharing a little about the services you're looking for.",
+    "I've received your inquiry and look forward to learning more about your household and discussing how I may be able to support your family.",
     "I'll be in touch soon.",
   ];
-  const signoff = ["Warmly,", site.signature, site.descriptor];
+  const signoff = ["Warmly,", site.signature, site.descriptor, site.location];
   const text = [...paragraphs, signoff.join("\n")].join("\n\n");
-  const html = `<!doctype html><html><body style="margin:0;background:#F5F2EB;color:#302B27">
-<div style="max-width:560px;margin:0 auto;padding:44px 28px;font:400 17px/1.6 Georgia,serif">
+  const html = `<!doctype html><html><body style="margin:0;background:#FCFCFA;color:#292A28">
+<div style="max-width:560px;margin:0 auto;padding:44px 28px;font:400 16px/1.6 Arial,Helvetica,sans-serif">
 ${paragraphs.map((p) => `<p style="margin:0 0 18px">${escapeHtml(p)}</p>`).join("\n")}
-<p style="margin:28px 0 0">Warmly,<br>${escapeHtml(site.signature)}<br><em style="color:#62665A">${escapeHtml(site.descriptor)}</em></p>
-<p style="margin:32px 0 0;font:400 13px/1.5 Arial,sans-serif;color:#62665A">Sending an inquiry doesn't reserve a date or commit you to anything.</p>
+<p style="margin:28px 0 0">Warmly,<br>${escapeHtml(site.signature)}<br><span style="color:#5F615B">${escapeHtml(site.descriptor)}<br>${escapeHtml(site.location)}</span></p>
+<p style="margin:32px 0 0;font-size:13px;line-height:1.5;color:#5F615B">Sending an inquiry doesn't reserve a date or create any obligation.</p>
 </div></body></html>`;
   return { subject, text, html };
 }

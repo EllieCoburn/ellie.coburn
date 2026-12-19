@@ -1,64 +1,70 @@
 /**
- * Ellie's biography and background. See CONTENT_GUIDE.md §5.
+ * Ellie's biography and background. See CONTENT_GUIDE.md §5 and
+ * EDITORIAL_GUIDELINES.md §2 (approved identity and credentials).
  *
- * Rules: no current certification claims (CPR, BLS, first aid) until verified; no
- * details about foster placements, adopted children, former clients or family members;
- * never name or link the early childhood community Ellie directs.
+ * Rules: publish only credentials Ellie has stated; no current certification claims
+ * (CPR, BLS, first aid) until verified; no details about foster placements, her
+ * children, former clients or family members; never name or link the early childhood
+ * program she owns.
  */
 export const about = {
-  headline: "Hi, I'm Ellie.",
-  /** Ellie's own draft (redesign brief, 2026-12), lightly edited. The first paragraph is set larger. */
+  /** Set in the wordmark style. */
+  heading: "Ellie Coburn, M.Ed.",
+  /** Ellie's approved biography (2026-12-19). Preserve the wording. */
   bio: [
-    "I'm a mother, postpartum doula, and early childhood educator based in San Diego.",
-    "I've spent nearly a decade caring for children and supporting families: as a foster parent, as a private caregiver, and as the owner of an early childhood program. I hold a master's degree in early childhood education, and I have a particular affinity for newborns and infants.",
-    "I also enjoy the work of keeping a home. Organizing, cooking, cleaning, and taking care of the practical side of family life are all things I find satisfying.",
-    "My services bring these together, so you can ask for the kind of help you actually need.",
+    "I am a San Diego-based postpartum doula, early childhood educator, and family care professional with nearly a decade of experience supporting children and families across a variety of personal and professional settings.",
+    "My background is informed by a master's degree in Early Childhood Education, a bachelor's degree in Biocultural Anthropology, and extensive hands-on experience in newborn care, foster parenting, private childcare, and the ownership and administration of an early childhood program.",
+    "Throughout my career, I have developed a particular interest in whole-family care and the relationship between child development, parental wellbeing, and the functioning of the household.",
+    "My practice brings together specialized postpartum and infant care with professional housekeeping, home organization, meal preparation, and household management. This breadth of experience allows me to provide continuity of support as the needs of a family evolve.",
+    "I approach my work with a high degree of discretion, attention to detail, and respect for the individual preferences, routines, and values of every household I serve.",
   ],
-  /** Short facts beside the biography. Each one is stated elsewhere in Ellie's own copy. */
-  facts: [
-    { label: "Education", value: "Master's degree in early childhood education" },
-    { label: "Postpartum", value: "Postpartum doula (nonclinical)" },
-    { label: "Foster care", value: "Licensed resource parent since 2017" },
-    { label: "Based in", value: "San Diego, California" },
-  ],
-  ctaLabel: "Experience and qualifications",
+  ctaLabel: "Education & Professional Experience",
   background: {
     groups: [
       {
-        title: "Experience",
+        title: "Education",
         items: [
-          "Licensed resource parent since 2017, supporting more than 16 foster placements",
-          "Mother through adoption",
-          "Owner and director of an early childhood community in San Diego",
-          "Extensive newborn and infant care",
-          "Overnight postpartum support",
-          "Families with multiple children",
-          "Trauma-informed caregiving",
-        ],
-      },
-      {
-        title: "Education and training",
-        items: [
-          "Master's degree in Early Childhood Education",
-          "B.S. in Biocultural Anthropology, minor in History",
+          "Master of Education in Early Childhood Education",
+          "Bachelor of Science in Biocultural Anthropology, cum laude",
+          "Minor in History",
           "Certificate in Medical Humanities",
-          "Coursework in psychology and anthropology",
-          "Birth and postpartum doula training",
+          "Additional study in psychology and anthropology",
         ],
       },
       {
-        title: "Approach",
+        title: "Professional Experience",
         items: [
-          "Developmentally appropriate practice",
-          "Familiarity with RIE, Reggio Emilia and Waldorf approaches",
-          "A background in Positive Discipline parent education",
+          "Ownership and administration of an early childhood program",
+          "Postpartum doula and overnight newborn care",
+          "Private infant and childhood care",
+          "Licensed resource parent since 2017",
+          "Care across more than 16 foster placements",
+        ],
+      },
+      {
+        title: "Areas of Practice",
+        items: [
+          "Newborn and infant development",
+          "Postpartum family support",
+          "Developmentally responsive caregiving",
+          "Trauma-informed care",
+          "Household organization and management",
+          "Individualized family support",
+        ],
+      },
+      {
+        // Training Ellie has stated. Not certifications: don't describe these as
+        // certified or current credentials until she confirms them.
+        title: "Training & Approaches",
+        items: [
+          "Postpartum doula training",
+          "Birth doula training",
+          "Positive Discipline parent education",
+          "RIE, Reggio Emilia, and Waldorf-informed approaches",
         ],
       },
     ],
   },
-  /**
-   * The approved portrait leads the homepage hero. About shows `atWork` only when a
-   * different approved photograph exists, so the same image never appears twice.
-   */
-  photos: { portrait: "ellie-portrait", atWork: "ellie-at-work" },
+  /** The approved portrait. Shown here; the hero uses only the separate "hero" slot. */
+  photos: { portrait: "ellie-portrait" },
 };

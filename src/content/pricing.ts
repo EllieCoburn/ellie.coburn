@@ -75,25 +75,25 @@ export const serviceBlocks: Record<ServiceSlug, BlockId[]> = {
 };
 
 export const ratesCopy = {
-  heading: "Rates",
+  heading: "Service Rates",
   /** Fallback when no rate is published. */
-  text: "Rates vary depending on the type of support, frequency, and time required. I'm happy to provide an estimate after learning a little more about what you're looking for.",
-  ctaLabel: "Request an estimate",
-  detailsLabel: "See full pricing",
+  text: "Rates are determined by the type of service, anticipated duration, frequency, and scope of work. I provide an estimate following an initial discussion of your needs.",
+  ctaLabel: "Request an Estimate",
+  detailsLabel: "View Service Rates",
   expensesNote:
     "Groceries, household supplies, organizing products and travel expenses are separate from service fees and always agreed in advance.",
 };
 
 /** Copy for the /investment page. */
 export const investmentCopy = {
-  heading: "Investment",
-  lead: "I book my time in support blocks, charged by the hour. Book a block whenever you need one, or prepay for a set of hours at a lower rate.",
-  blocksHeading: "Support blocks",
-  prepaidHeading: "Prepaid support blocks",
-  prepaidText: "Prepaying for 20, 40 or 65 hours lowers the hourly rate.",
-  estimateHeading: "Not sure how many hours you need?",
+  heading: "Service Rates",
+  lead: "My services are booked in support blocks and billed hourly. Blocks can be booked individually as needed, or prepaid at a reduced hourly rate.",
+  blocksHeading: "Support Blocks",
+  prepaidHeading: "Prepaid Support Blocks",
+  prepaidText: "Prepaying for 20, 40, or 65 hours reduces the hourly rate.",
+  estimateHeading: "Estimates",
   estimateText:
-    "Tell me about your household and the help you have in mind. I'll suggest a schedule and you'll know the cost before anything is booked.",
+    "After an initial conversation about your household and the services you're considering, I'll recommend a schedule and provide an estimate before anything is booked.",
 };
 
 /**

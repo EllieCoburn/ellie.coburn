@@ -1,6 +1,10 @@
 /**
- * Signature Offerings: named ways of combining support. Inquiry-based: no fixed
+ * Signature Offerings: named combinations of services. Inquiry-based: no fixed
  * inclusions, times or prices until configured. See CONTENT_GUIDE.md §6.
+ *
+ * Descriptions are Ellie's approved wording (2026-12-19 copy revision). Each is
+ * concrete; customization is explained once, in the section introduction (home.ts),
+ * never repeated under each offering.
  *
  * `featured: true` shows the offering in the homepage "Ways to work together" row (keep
  * it to four); the rest appear under "More arrangements". The summary is the whole
@@ -14,7 +18,7 @@ export const signatureOfferings: SignatureOffering[] = [
     id: "sunday-reset",
     number: "01",
     name: "The Sunday Reset",
-    summary: "Laundry, fresh linens, meal preparation, and a household reset before the week begins.",
+    summary: "A combination of housekeeping, family laundry, linen changes, and meal preparation in advance of the upcoming week.",
     inclusions: [
       "Family laundry",
       "Fresh linens",
@@ -35,7 +39,7 @@ export const signatureOfferings: SignatureOffering[] = [
     id: "homecoming",
     number: "02",
     name: "The Homecoming",
-    summary: "Nursery preparation, deep cleaning, laundry, and meal preparation before your baby arrives.",
+    summary: "Pre-arrival household preparation for families welcoming a new baby, including nursery organization, infant laundry, fresh linens, deep cleaning, and meal preparation.",
     inclusions: [
       "Deep cleaning",
       "Nursery organization",
@@ -56,7 +60,7 @@ export const signatureOfferings: SignatureOffering[] = [
     id: "fourth-trimester",
     number: "03",
     name: "The Fourth Trimester",
-    summary: "Daytime and overnight postpartum care, meals, laundry and sibling care through the first weeks and months.",
+    summary: "Individualized postpartum support combining newborn care, opportunities for parental rest, meal preparation, and household assistance.",
     inclusions: [
       "Newborn care",
       "Daytime postpartum support",
@@ -74,7 +78,7 @@ export const signatureOfferings: SignatureOffering[] = [
     id: "night-of-rest",
     number: "04",
     name: "A Night of Rest",
-    summary: "Overnight newborn care arranged around your family's feeding preferences and routine.",
+    summary: "Overnight newborn care coordinated around your family's established feeding preferences and overnight care arrangements.",
     inclusions: [],
     services: ["postpartum"],
     featured: true,
@@ -85,7 +89,7 @@ export const signatureOfferings: SignatureOffering[] = [
     id: "fresh-start",
     number: "05",
     name: "The Fresh Start",
-    summary: "A deep clean by a team of professional cleaners while I organize and set up household systems.",
+    summary: "A comprehensive household service combining deep cleaning, decluttering assistance, and practical home organization.",
     inclusions: [],
     services: ["housekeeping", "organization"],
     featured: false,
@@ -95,7 +99,7 @@ export const signatureOfferings: SignatureOffering[] = [
     id: "well-stocked-home",
     number: "06",
     name: "The Well-Stocked Home",
-    summary: "Grocery shopping, pantry organization, restocking and meal preparation.",
+    summary: "Grocery shopping, pantry and refrigerator organization, household replenishment, and personalized meal preparation.",
     inclusions: [],
     services: ["nourishment", "organization", "family-concierge"],
     featured: false,
@@ -105,7 +109,7 @@ export const signatureOfferings: SignatureOffering[] = [
     id: "nursery-edit",
     number: "07",
     name: "The Nursery Edit",
-    summary: "Setting up the nursery: clothing sorted by size, feeding and diapering stations, supplies within reach.",
+    summary: "Preparation and organization of your baby's wardrobe, feeding supplies, diapering stations, and nursery.",
     inclusions: [],
     services: ["organization", "postpartum"],
     featured: false,
@@ -115,7 +119,7 @@ export const signatureOfferings: SignatureOffering[] = [
     id: "return-home",
     number: "08",
     name: "The Return Home",
-    summary: "Unpacking, laundry, grocery shopping, and meal preparation following a trip.",
+    summary: "Post-travel household assistance, including unpacking, laundry, grocery replenishment, and meal preparation.",
     inclusions: [
       "Unpacking",
       "Laundry",
@@ -132,7 +136,7 @@ export const signatureOfferings: SignatureOffering[] = [
     id: "weekly-edit",
     number: "09",
     name: "The Weekly Edit",
-    summary: "Recurring help with laundry, housekeeping, organization and household errands.",
+    summary: "Recurring housekeeping, laundry, and organization services tailored to the ongoing needs of your household.",
     inclusions: [],
     services: ["housekeeping", "organization", "family-concierge"],
     featured: false,
@@ -142,7 +146,7 @@ export const signatureOfferings: SignatureOffering[] = [
     id: "family-assistant",
     number: "10",
     name: "The Family Assistant",
-    summary: "A recurring arrangement across childcare, housekeeping, meals and household administration.",
+    summary: "An ongoing arrangement combining household management, private childcare, organization, and practical family assistance.",
     inclusions: [],
     services: ["family-concierge", "infancy-childhood", "housekeeping", "nourishment"],
     featured: false,

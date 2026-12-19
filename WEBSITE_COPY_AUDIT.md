@@ -1,0 +1,199 @@
+# WEBSITE_COPY_AUDIT.md: professional copy revision, 2026-12-19
+
+A record of the editorial revision made from Ellie's copywriting and positioning brief.
+The standard it applies is [EDITORIAL_GUIDELINES.md](EDITORIAL_GUIDELINES.md).
+
+## 1. Where public copy lives
+
+All public copy lives in `src/content/*`, apart from a short list of labels in
+components (listed in §2). There is no CMS and no other copy source.
+
+| File | Copy it holds |
+|---|---|
+| `site.ts` | Name, descriptor, signature, professional identity (structured data), service-area line |
+| `home.ts` | Hero, homepage section introductions, How It Works, inquiry page, confirmation page |
+| `about.ts` | About heading, biography, Education & Professional Experience |
+| `services.ts` | All six service pages: titles, summaries, highlights, introductions, sections, scope notes, CTAs, SEO |
+| `signature-offerings.ts` | Ten arrangements |
+| `faq.ts` | All questions and answers (homepage and service pages) |
+| `pricing.ts` | Rates copy, Service Rates page copy |
+| `availability.ts` | Availability line |
+| `legal.ts` | Privacy and Terms |
+| `seo.ts` | Titles and descriptions for non-service pages |
+| `photography.ts` | Alt text and slot briefs |
+| `testimonials.ts` | Kind Words (empty) |
+| `src/lib/email.ts` | Notification and acknowledgment emails |
+| `src/lib/inquiry.ts` | Validation messages |
+
+## 2. Pages and components reviewed
+
+**Routes:** `/`, the six `/services/*` pages, `/investment`, `/inquire`, `/thank-you`,
+`/privacy`, `/terms`, 404.
+
+**Components:**
+- Hero, ServiceCollection, AboutEllie, Arrangements, Questions/KindWords, HowItWorks.
+- RateSummary, service page sections, scope notes and related services.
+- SiteHeader: desktop nav, Services submenu, mobile menu.
+- SiteFooter, AvailabilityNotice, FaqList.
+- InquiryForm: all steps, conditional fields, error summary, status messages.
+- Thank-you page, not-found page, LegalPage.
+- Structured data, the sitemap, and both email templates.
+
+**Labels hardcoded in components (reviewed and revised):**
+- Service page: "Scope of Service", "Questions", "Availability and Inquiries",
+  "Related Services", "All Services", "View Details", "What's Included".
+- Header and mobile menu: "Ways to Work Together", "All Services", "Contact Ellie".
+- Footer column links.
+- Form step titles, field labels and status messages.
+
+## 3. About section (rebuilt)
+
+| Before | After |
+|---|---|
+| Heading "Hi, I'm Ellie." | "Ellie Coburn, M.Ed." in the wordmark style |
+| Credentials table (Education / Postpartum / Foster care / Based in), including "Postpartum doula (nonclinical)" | Removed. The nonclinical scope is stated in the postpartum scope notes, FAQ and Terms |
+| Four-paragraph casual biography ("I also enjoy the work of keeping a home… things I find satisfying", "so you can ask for the kind of help you actually need") | Ellie's approved five-paragraph biography, verbatim |
+| Disclosure "Experience and qualifications" (Experience / Education and training / Approach) | "Education & Professional Experience": Education, Professional Experience, Areas of Practice, Training & Approaches |
+| Portrait used in the homepage hero; About had no photograph | Portrait moved to About (left column, sticky on desktop); the hero now shows a short introduction instead, so the photograph appears once |
+| "Mother through adoption" in the background list | Removed: private family information |
+
+## 4. Significant before-and-after examples
+
+**Homepage**
+
+| Before | After |
+|---|---|
+| "Postpartum care, private childcare, and personalized household support throughout San Diego." | "Postpartum care, private childcare, and professional household services for families throughout San Diego." |
+| Buttons "Explore services" / "Get in touch" | "Explore Services" / "Contact Ellie" |
+| "Book one kind of help, or combine several into a single arrangement." | "Each service can be booked on its own or combined with others in a single arrangement." |
+| "Combinations families ask for often. Each one is adjusted to your household." | "Frequently requested combinations of services. Each is adapted to the size of your home, your schedule, and your priorities." |
+| "We talk it through" / "You get an estimate" | "Initial Conversation" / "Estimate" |
+
+**Postpartum**
+
+| Before | After |
+|---|---|
+| "Each visit is shaped around what you need that day. Some days that means caring for your baby while you sleep or shower…" | Ellie's introduction: "…My approach is informed by extensive experience in newborn care, early childhood development, and the practical needs of recovering parents and their households." |
+| "Around the house" | "Postpartum Household Assistance" |
+| "How overnight care works: Before our first night, we agree on how feeds will work…" | "Planning Overnight Care" with Ellie's wording |
+
+**Infancy & Childhood**
+
+| Before | After |
+|---|---|
+| "My background is in early childhood education, and I have a particular affinity for infants." | Ellie's introduction citing nearly a decade of caregiving and the M.Ed. |
+| "My training includes RIE, Reggio Emilia and Waldorf approaches." | "My practice is informed by RIE, Reggio Emilia, and Waldorf approaches." (Corrected: "training" overstated it) |
+| "Care I offer", "How I work with children" | "Childcare Services", "My Approach" plus "In Practice" |
+
+**Housekeeping**
+
+| Before | After |
+|---|---|
+| "I offer routine housekeeping, laundry and linen care…" | "I provide residential housekeeping services ranging from routine household maintenance and laundry to comprehensive deep cleaning…" |
+| "This is work I do myself." | "I provide these services personally." |
+| "Getting the house back in order after a busy week…" | Ellie's household reset description |
+| Deep cleaning: "can also assist with organization…" and the previous nine items | "can simultaneously assist with home organization…" and the brief's nine items |
+| "Add-on tasks" | "Additional Tasks" |
+
+**Organization**
+
+| Before | After |
+|---|---|
+| Title "Organization"; "I organize the spaces families use most…" | Title "Home Organization"; Ellie's two paragraphs |
+| Six categories in casual terms ("Outgrown children's clothing", "Restocking lists") | Six categories in the brief's terminology |
+
+**Nourishment**
+
+| Before | After |
+|---|---|
+| "I prepare meals in your kitchen, planned around how your household likes to eat…" | Subtitle "Meal Planning & In-Home Preparation" and Ellie's two paragraphs |
+| "Meals after a new baby" | "Postpartum Meals" |
+
+**Family Concierge**
+
+| Before | After |
+|---|---|
+| "Family concierge covers the errands, scheduling and preparation that keep a household running…" | Ellie's introduction on household management and family assistance |
+| "What I can take on" | "Family Concierge Services" |
+
+**Arrangements:** all ten descriptions replaced with Ellie's approved wording.
+
+**FAQ:** every answer rewritten to answer directly. "Of course." removed. "Do I need
+to have a baby…" became "Do I need to have a newborn to request services?" The deep-clean
+answer now begins "Yes. I work alongside a trusted team of professional cleaners…"
+
+**Inquiry**
+- Heading "Get in touch" became "Service Inquiries", with Ellie's supporting line.
+- Submit "Send my inquiry" became "Send Inquiry".
+- Confirmation became "Thank you for your inquiry." with Ellie's body text.
+- Labels: "How can I help?" → "Services of interest", "About you" → "Contact
+  information", "What would feel most helpful to you right now?" → "Additional
+  information", plus nine other conditional labels.
+
+**Email:** acknowledgment subject "Thank you for your inquiry", Ellie's body text,
+signature with "San Diego, California". Notification labels aligned with the form.
+
+**Rates:**
+- Heading "Investment" became "Service Rates", and the navigation label is now "Rates".
+- The page lead was rewritten professionally.
+- Fallback text uses Ellie's wording.
+- CTA "Request an Estimate".
+
+## 5. Removed or consolidated
+
+- About: the credentials table, "Mother through adoption", and the casual third and
+  fourth biography paragraphs.
+- Hero: reuse of the portrait.
+- Housekeeping: "This is work I do myself" (rephrased); "Getting the house back in
+  order".
+- Family Concierge: the "Weekly help" category, now covered by the introduction's
+  consistent-weekly-schedule sentence.
+- FAQ: "Of course.", "Many kinds of support work well as a familiar part of the week."
+- Form: "Choose as many as you like", "How often are you imagining?", "How many people
+  at the table?", "Preferences worth knowing", "That was quick."
+- 404: "This page isn't here."
+
+## 6. Terminology and conventions applied
+
+- Title Case for headings, navigation, footer links and buttons; sentence case for body
+  text, list items and form labels.
+- Oxford comma throughout.
+- Service CTAs: "Inquire About Postpartum Care", "Inquire About Childcare", "Inquire
+  About Housekeeping", "Inquire About Organization", "Inquire About Meal Preparation",
+  "Inquire About Family Concierge Services".
+- Structured data: `honorificSuffix: "M.Ed."`, job title "Postpartum doula, early
+  childhood educator, and family care professional", and service names using page
+  titles.
+- Metadata: every title and description reviewed; descriptions are 140–160 characters.
+
+## 7. Where the brief's suggested wording was not used, and why
+
+| Suggestion | What was done | Reason |
+|---|---|---|
+| FAQ: "I work alongside professional cleaning **partners**" | "a trusted team of professional cleaners" | Ellie's standing instruction never to say "partners" |
+| "Do not publish unconfirmed rates, service minimums…" | Rates and minimums stay published | Ellie confirmed them on 2026-12-19; §25 says to preserve verified information |
+| "The name may retain the established serif wordmark" | Wordmark style in the current sans | The site has no serif after the redesign and the brief forbids additional fonts; the typeface choice is still open |
+| "Individualized childcare" as a list item | Not listed | It describes all the care rather than a distinct service |
+| Organization: "Developmentally accessible storage systems" | "Storage children can reach" | Plainer; same meaning |
+
+## 8. For Ellie to confirm
+
+1. **Typeface.** Instrument Sans remains provisional; you've seen twelve alternatives.
+2. **Birth doula training.** This is listed under Training & Approaches. Is that
+   comfortable, given birth doula services aren't offered publicly?
+3. **"Additional study in psychology and anthropology"** was added to Education from
+   your background list. Keep it?
+4. **Pricing:**
+   - Do prepaid hours expire?
+   - Can one prepaid set mix daytime and overnight hours?
+   - When do overnight hours begin?
+   - How is deep cleaning with the team priced? The Housekeeping page currently shows
+     only the $55 daytime rate.
+5. **Overnight support** applies to Postpartum and Infancy & Childhood (overnight
+   childcare). Correct?
+6. **Unanswered FAQs (hidden):** how far in advance to inquire, meeting before booking,
+   payment, and who supplies cleaning products.
+7. **Routine housekeeping** is presented as your own work. Correct?
+8. **Contact details** (email, phone, Instagram) remain unpublished.
+9. **Hero photograph.** A landscape photograph of you at work would complete the
+   first screen (PHOTOGRAPHY_GUIDE.md, shot list item 1).

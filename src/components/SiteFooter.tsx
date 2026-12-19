@@ -44,19 +44,19 @@ export function SiteFooter() {
               <Link href="/#about" className="footer__link">About Ellie</Link>
             </li>
             <li>
-              <Link href="/#arrangements" className="footer__link">Ways to work together</Link>
+              <Link href="/#arrangements" className="footer__link">Ways to Work Together</Link>
             </li>
             <li>
-              <Link href="/#how-it-works" className="footer__link">How it works</Link>
+              <Link href="/#how-it-works" className="footer__link">How It Works</Link>
             </li>
             {hasPublishedRates() && (
               <li>
-                <Link href="/investment" className="footer__link">Investment</Link>
+                <Link href="/investment" className="footer__link">Service Rates</Link>
               </li>
             )}
             {hasKindWords && (
               <li>
-                <Link href="/#kind-words" className="footer__link">Kind words</Link>
+                <Link href="/#kind-words" className="footer__link">Kind Words</Link>
               </li>
             )}
             <li>
@@ -71,7 +71,7 @@ export function SiteFooter() {
           </h2>
           <ul>
             <li>
-              <Link href="/inquire" className="footer__link">Send an inquiry</Link>
+              <Link href="/inquire" className="footer__link">Service Inquiries</Link>
             </li>
             {c.emailHref && (
               <li>

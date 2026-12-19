@@ -18,6 +18,12 @@
 .service-intro__text .t-page {
   margin-bottom: var(--s-2);
 }
+.service-intro__subtitle {
+  margin-top: calc(-1 * var(--s-3));
+  font-size: var(--t-card);
+  font-weight: 500;
+  color: var(--muted);
+}
 .service-intro__text .actions {
   margin-top: var(--s-4);
 }

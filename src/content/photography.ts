@@ -22,7 +22,7 @@ export const photos: PhotoSlot[] = [
   // Home
   slot({
     id: "hero",
-    placement: "Homepage hero, right 55% of the first screen. Until supplied, the approved portrait of Ellie is used here",
+    placement: "Homepage hero, right 55% of the first screen. Until supplied, the hero shows a short text introduction instead (the portrait is reserved for About)",
     subject: "Ellie at work in a real family home, in natural light: at a kitchen counter, folding laundry, or with a child, face visible",
     orientation: "landscape", ratio: "5:4 (desktop crop) and 4:5 (mobile crop); supply 3:2 or larger", width: 3000, height: 2000,
     recommendedFile: "/images/hero/ellie-at-home.jpg",
@@ -30,7 +30,7 @@ export const photos: PhotoSlot[] = [
   }),
   slot({
     id: "ellie-portrait",
-    placement: "Homepage hero (until a 'hero' photograph is approved)",
+    placement: "Homepage About section, left column beside the biography",
     subject: "Ellie, relaxed, in natural light. Not a corporate headshot",
     orientation: "portrait", ratio: "2:3", width: 1333, height: 2000,
     recommendedFile: "/images/ellie/portrait.jpg",
@@ -43,7 +43,7 @@ export const photos: PhotoSlot[] = [
   }),
   slot({
     id: "ellie-at-work",
-    placement: "Homepage About section, beside the biography (only when different from the hero photograph)",
+    placement: "Not currently placed. Reserved for a future About or service page photograph of Ellie at work",
     subject: "Ellie's hands at work, or Ellie with a baby or child in a home setting",
     orientation: "portrait", ratio: "4:5", width: 1600, height: 2000,
     recommendedFile: "/images/ellie/at-work.jpg",
@@ -80,7 +80,7 @@ export const photos: PhotoSlot[] = [
   // Feature bands inside service pages
   slot({
     id: "postpartum-feature",
-    placement: "Postpartum page, 'Overnight care' band",
+    placement: "Postpartum page, 'Planning Overnight Care' band",
     subject: "A dim nursery at night: a lamp, a swaddle, a bottle on a tray. No faces required",
     orientation: "portrait", ratio: "4:5", width: 1600, height: 2000,
     recommendedFile: "/images/postpartum/night-nursery.jpg",
@@ -96,7 +96,7 @@ export const photos: PhotoSlot[] = [
   }),
   slot({
     id: "nourishment-feature",
-    placement: "Nourishment page, 'Meals after a new baby' band",
+    placement: "Nourishment page, 'Postpartum Meals' band",
     subject: "Labeled containers of prepared food in a refrigerator, or a breakfast plate on a tray",
     orientation: "portrait", ratio: "4:5", width: 1600, height: 2000,
     recommendedFile: "/images/nourishment/prepared-meals.jpg",
@@ -107,7 +107,7 @@ export const photos: PhotoSlot[] = [
   ...(["sunday-reset", "homecoming", "night", "return-home"] as const).map((id) =>
     slot({
       id: `signature-${id}`,
-      placement: `Homepage "Ways to work together" (${id})`,
+      placement: `Homepage "Ways to Work Together" (${id})`,
       subject:
         id === "sunday-reset" ? "Lunches packed for Monday and a reset kitchen"
         : id === "homecoming" ? "A prepared nursery: changing station, folded infant clothes"

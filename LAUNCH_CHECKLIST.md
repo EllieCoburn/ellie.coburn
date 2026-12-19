@@ -6,16 +6,21 @@ her go-ahead.
 
 ## 1. Confirm content (Ellie)
 
-- [ ] Current rates, if any are to be published (`src/content/pricing.ts`). The previous
-      overnight structure is not in the repository and stays private until confirmed.
-- [ ] Answers to the five unpublished questions: advance notice, meeting first, minimum
-      booking, payment, cleaning products (`src/content/faq.ts`).
+- [x] Current rates: support blocks and prepaid discounts confirmed 2026-12-19 and
+      published (`src/content/pricing.ts`, `/investment`).
+- [ ] Open pricing questions: prepaid expiry, mixing daytime and overnight hours,
+      when overnight hours begin, deep cleaning team pricing (`pricingPolicies`).
+- [ ] Answers to the four unpublished questions: advance notice, meeting first,
+      payment, cleaning products (`src/content/faq.ts`). Minimum booking is answered.
+- [ ] The typeface (Instrument Sans is provisional).
+- [ ] The open items in WEBSITE_COPY_AUDIT.md §8.
 - [ ] Professional email address, phone number for texts and calls, Instagram, and which
       of them to publish (`src/content/contact.ts`). Not a Yalla address or number.
 - [ ] Whether to publish the approximate 20-mile service radius (`src/content/site.ts`).
-- [ ] Biography facts as written in `src/content/about.ts`, including "licensed resource
-      parent since 2017" and "more than 16 foster placements". No certification claims
-      are published; add CPR/first aid only once current certificates are verified.
+- [x] Biography: Ellie's approved wording (2026-12-19) in `src/content/about.ts`.
+- [ ] Credentials as listed under "Education & Professional Experience", including birth
+      doula training (shown as training, not a service). No certification claims are
+      published; add CPR/first aid only once current certificates are verified.
 - [ ] Any testimonials, with each family's written permission (`src/content/testimonials.ts`).
 - [ ] Availability dates (currently 1 December 2026 to 28 February 2027).
 - [ ] The first year of the practice for the copyright line, if wanted.

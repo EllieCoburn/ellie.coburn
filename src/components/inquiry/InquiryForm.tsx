@@ -52,11 +52,11 @@ const RECURRENCE_LABELS: Record<(typeof RECURRENCE)[number], string> = {
 
 /** Plain-language field labels, used in the error summary. */
 const FIELD_LABELS: Record<string, string> = {
-  services: "How can I help?",
+  services: "Services of interest",
   firstName: "First name",
   email: "Email address",
   phone: "Phone number",
-  signatureOffering: "Which arrangement",
+  signatureOffering: "Arrangement",
   ccChildren: "Number of children",
   hkBedrooms: "Bedrooms",
   hkBathrooms: "Bathrooms",
@@ -204,9 +204,9 @@ export function InquiryForm(props: InquiryFormProps) {
       >
         <legend className="step__legend">
           <span className="num">Step 1 of 3</span>
-          <span className="step__title">How can I help?</span>
+          <span className="step__title">Services of interest</span>
         </legend>
-        <p className="hint">Choose as many as you like.</p>
+        <p className="hint">Select all that apply.</p>
         {errors.services && <ErrorText id="e-services">{errors.services}</ErrorText>}
         <div className="choices">
           {choices.map((c) => (
@@ -240,7 +240,7 @@ export function InquiryForm(props: InquiryFormProps) {
               </select>
               {errors.signatureOffering && <ErrorText id="e-signatureOffering">{errors.signatureOffering}</ErrorText>}
             </div>
-            {text("sigPriorities", "What matters most to you?", { long: true, hint: "The parts you'd like to focus on." })}
+            {text("sigPriorities", "Priorities", { long: true, hint: "The parts of the arrangement you\u2019d like to focus on." })}
           </Conditional>
         )}
       </fieldset>
@@ -249,7 +249,7 @@ export function InquiryForm(props: InquiryFormProps) {
       <fieldset className="step">
         <legend className="step__legend">
           <span className="num">Step 2 of 3</span>
-          <span className="step__title">About you</span>
+          <span className="step__title">Contact information</span>
         </legend>
         <div className="fields fields--pair">
           {text("firstName", "First name", { required: true, autoComplete: "given-name" })}
@@ -261,7 +261,7 @@ export function InquiryForm(props: InquiryFormProps) {
         </div>
         <Radios
           name="contactMethod"
-          legend="How would you like me to reach you?"
+          legend="Preferred contact method"
           options={[
             ["email", "Email"],
             ["text", "Text message"],
@@ -281,11 +281,11 @@ export function InquiryForm(props: InquiryFormProps) {
       <fieldset className="step">
         <legend className="step__legend">
           <span className="num">Step 3 of 3</span>
-          <span className="step__title">The help you have in mind</span>
+          <span className="step__title">Schedule and details</span>
         </legend>
         <Radios
           name="support"
-          legend="The kind of support"
+          legend="Anticipated frequency"
           options={SUPPORT_TYPES.map((s) => [s, SUPPORT_LABELS[s]] as [string, string])}
           value={values.support}
           onChange={(v) => set("support", v)}
@@ -293,13 +293,13 @@ export function InquiryForm(props: InquiryFormProps) {
         />
         <div className="fields fields--pair">
           {text("startDate", "Preferred start date", { hint: "A date, a month, or \u201cas soon as possible\u201d" })}
-          {text("days", "Preferred days")}
+          {text("days", "Preferred schedule", { hint: "Days of the week, or a general pattern" })}
         </div>
         <div className="fields fields--pair">
           {text("timeOfDay", "Preferred time of day")}
-          {text("hours", "Estimated hours")}
+          {text("hours", "Estimated hours per visit")}
         </div>
-        {text("flexibility", "How flexible is your schedule?", { hint: "Optional" })}
+        {text("flexibility", "Schedule flexibility", { hint: "Optional" })}
 
         {has("postpartum") && (
           <Conditional title="Postpartum">
@@ -311,16 +311,16 @@ export function InquiryForm(props: InquiryFormProps) {
               value={values.ppTiming}
               onChange={(v) => set("ppTiming", v)}
             />
-            {text("ppFrequency", "How often are you imagining?")}
+            {text("ppFrequency", "Anticipated frequency")}
           </Conditional>
         )}
         {has("infancy-childhood") && (
           <Conditional title="Infancy & Childhood">
             <div className="fields fields--pair">
               {text("ccChildren", "Number of children", { inputMode: "numeric", width: "short" })}
-              {text("ccAges", "Their ages")}
+              {text("ccAges", "Children\u2019s ages")}
             </div>
-            {text("ccArrangement", "The arrangement you have in mind", { long: true })}
+            {text("ccArrangement", "Childcare schedule and responsibilities", { long: true })}
           </Conditional>
         )}
         {has("housekeeping") && (
@@ -342,28 +342,28 @@ export function InquiryForm(props: InquiryFormProps) {
         )}
         {has("organization") && (
           <Conditional title="Organization">
-            {text("orSpaces", "Which spaces?", { long: true })}
-            {text("orGoals", "What would you like to be different?", { long: true })}
-            {text("orTransition", "Any upcoming move or transition?")}
+            {text("orSpaces", "Spaces to organize", { long: true })}
+            {text("orGoals", "What you would like to accomplish", { long: true })}
+            {text("orTransition", "Upcoming move or household transition", { hint: "Optional" })}
           </Conditional>
         )}
         {has("nourishment") && (
           <Conditional title="Nourishment">
             <div className="fields fields--pair">
-              {text("nuHousehold", "How many people at the table?", { inputMode: "numeric", width: "short" })}
-              {text("nuMeals", "How many meals?")}
+              {text("nuHousehold", "Household size", { inputMode: "numeric", width: "short" })}
+              {text("nuMeals", "Number of meals")}
             </div>
-            {text("nuFrequency", "How often?")}
-            {text("nuPreferences", "Preferences worth knowing", {
+            {text("nuFrequency", "Anticipated frequency")}
+            {text("nuPreferences", "Dietary preferences", {
               long: true,
-              hint: "Optional. Favorite dishes, foods you avoid, how your family likes to eat.",
+              hint: "Optional. Favorite meals, foods to avoid, and how your household prefers to eat.",
             })}
           </Conditional>
         )}
         {has("family-concierge") && (
           <Conditional title="Family Concierge">
-            {text("coType", "The kind of help you're looking for")}
-            {text("coProject", "Tell me about the project", { long: true })}
+            {text("coType", "Services needed")}
+            {text("coProject", "Project details", { long: true })}
             <Radios
               name="coRecurrence"
               legend="Recurring or occasional?"
@@ -377,7 +377,7 @@ export function InquiryForm(props: InquiryFormProps) {
 
       {/* Closing */}
       <div className="step step--closing">
-        {text("message", "What would feel most helpful to you right now?", { long: true })}
+        {text("message", "Additional information", { long: true, hint: "Please share any additional details about the services you\u2019re seeking." })}
         {text("heardAbout", "How did you hear about me?", { hint: "Optional" })}
       </div>
 
@@ -435,7 +435,7 @@ export function InquiryForm(props: InquiryFormProps) {
                   )}
                 </ul>
               ) : (
-                <p className="muted">Your answers are still here, so nothing is lost. Please try again a little later.</p>
+                <p className="muted">Your answers have been kept. Please try again shortly.</p>
               ))}
           </div>
         )}
@@ -448,15 +448,15 @@ const STATUS_TITLES: Record<Exclude<Status, "idle" | "sending">, string> = {
   unconfigured: "Online inquiries aren\u2019t connected yet.",
   failed: "Your inquiry didn\u2019t send.",
   offline: "Your inquiry didn\u2019t send.",
-  rate_limited: "That\u2019s a few inquiries in a short time.",
-  too_fast: "That was quick.",
+  rate_limited: "Too many inquiries in a short time.",
+  too_fast: "Your inquiry wasn\u2019t sent.",
 };
 const STATUS_BODY: Record<Exclude<Status, "idle" | "sending">, string> = {
-  unconfigured: "I\u2019m still setting up this form, so your inquiry wasn\u2019t sent.",
-  failed: "Something went wrong on my end, and your inquiry wasn\u2019t delivered.",
+  unconfigured: "Your inquiry wasn\u2019t sent, and your answers have been kept.",
+  failed: "A problem on my end prevented your inquiry from being delivered.",
   offline: "It looks like the connection dropped before your inquiry reached me.",
   rate_limited: "Please wait a few minutes before sending again. Your answers are still here.",
-  too_fast: "Please take a moment to look over your answers, then send again.",
+  too_fast: "Please review your answers, then send the form again.",
 };
 
 function ErrorText({ id, children }: { id: string; children: ReactNode }) {

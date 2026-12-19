@@ -5,46 +5,53 @@
 export const hero = {
   /** The principal editorial statement. Plain: no italic word. */
   statement: "In Service of Family Life",
-  supporting: "Postpartum care, private childcare, and personalized household support throughout San Diego.",
+  supporting: "Postpartum care, private childcare, and professional household services for families throughout San Diego.",
   /** Shown under the hero photograph of Ellie (never on top of it). */
-  caption: "Ellie Coburn, M.Ed. Postpartum doula and early childhood educator.",
-  primaryCta: { label: "Explore services", href: "#services" },
-  secondaryCta: { label: "Get in touch", href: "/inquire" },
+  caption: "Ellie Coburn, M.Ed. Postpartum doula, early childhood educator, and family care professional.",
+  /** Beside the statement when there is no hero photograph: who Ellie is, in brief. */
+  introduction: {
+    name: "Ellie Coburn, M.Ed.",
+    text: "Postpartum doula and early childhood educator with nearly a decade of experience caring for children and supporting families.",
+    linkLabel: "View Experience & Qualifications",
+    href: "#about",
+  },
+  primaryCta: { label: "Explore Services", href: "#services" },
+  secondaryCta: { label: "Contact Ellie", href: "/inquire" },
 };
 
 export const servicesIntro = {
   heading: "Services",
-  intro: "Book one kind of help, or combine several into a single arrangement.",
-  linkLabel: "View service",
+  intro: "Each service can be booked on its own or combined with others in a single arrangement.",
+  linkLabel: "View Details",
 };
 
 export const arrangementsIntro = {
-  heading: "Ways to work together",
-  intro: "Combinations families ask for often. Each one is adjusted to your household.",
+  heading: "Ways to Work Together",
+  intro: "Frequently requested combinations of services. Each is adapted to the size of your home, your schedule, and your priorities.",
   moreLabel: "More arrangements",
   ctaLabel: "Inquire",
 };
 
 /** "How it works": the three steps after an inquiry (consistent with the FAQ answer). */
 export const howItWorks = {
-  heading: "How it works",
+  heading: "How It Works",
   steps: [
-    { title: "Send an inquiry", text: "Tell me about your household and the kind of help you're looking for." },
-    { title: "We talk it through", text: "I'll reply personally to talk about your family, your schedule and your priorities." },
-    { title: "You get an estimate", text: "You'll know the expected cost before you commit to anything." },
+    { title: "Send an Inquiry", text: "Share a few details about your household and the services you're considering." },
+    { title: "Initial Conversation", text: "I'll contact you to discuss your family, your schedule, and your priorities." },
+    { title: "Estimate", text: "You'll receive an estimate before anything is booked." },
   ],
 };
 
 export const inquiryCopy = {
-  heading: "Get in touch",
+  heading: "Service Inquiries",
   supporting:
-    "Tell me a bit about your family and what you're looking for. I'll reply personally, and there's no commitment.",
-  homeCta: "Start an inquiry",
-  submit: "Send my inquiry",
-  reservationNote: "Sending an inquiry doesn't reserve a date. I'll reply personally to talk things through.",
+    "To inquire about availability, rates, or a particular service, please share a few details about what you're looking for. I'll follow up with you directly to discuss your needs.",
+  homeCta: "Inquire About Services",
+  submit: "Send Inquiry",
+  reservationNote: "Sending an inquiry doesn't reserve a date or create any obligation.",
   success: {
-    heading: "Thank you. Your inquiry has been sent.",
-    body: "I'll read what you've shared and be in touch soon to talk about your family and the help you have in mind.",
+    heading: "Thank you for your inquiry.",
+    body: "I've received your information and will be in touch to discuss availability and the details of your request.",
     note: "Your inquiry doesn't confirm a reservation.",
   },
 };

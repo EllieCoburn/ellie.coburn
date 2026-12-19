@@ -39,23 +39,43 @@ A slot shows nothing until it has a `src`, `permission: "approved"` and non-empt
 
 ## The slots
 
-| Slot id | Where it appears | Ratio · size | Subject brief | Fallback without it |
-|---|---|---|---|---|
-| `hero` | Homepage opening, right column, bleeding off the edge | 4:5 · 2000×2500 | A lived-in family kitchen in morning light; a caregiver and child preparing food, hands in frame | The contents list of the six chapters |
-| `opening-detail` | Beside the opening statement | 4:5 · 1200×1500 | Folded laundry on a bed, or a bottle drying by a sink | Statement on its own |
-| `ellie-portrait` | About, beside the biography | 4:5 crop · at least 1300px wide | Ellie at home, natural light, relaxed; not a corporate headshot. **In use:** Ellie's own headshot, supplied and approved 2026-12-19 | Two-column text with a pull sentence |
-| `ellie-detail` | About, margin | 4:5 · 1200×1500 | Ellie's hands at work | Pull sentence alone |
-| `philosophy-detail` | Philosophy band | 4:5 · 1200×1500 | Something warm being prepared in the early morning | Text only |
-| `{service}-index` ×6 | Homepage service index panel (desktop); inline under each row on phones | 4:5 · 1600×2000 (shown 3:2 on phones) | See `photography.ts` for each service's brief | No panel; the service rows run the full width |
-| `{service}-opening` ×6 | Service page opening, full bleed | 16:9 · 2560×1440 (cropped to 4:5 on phones; keep the subject central) | As above | Linen band with the introduction set large |
-| `postpartum-night` | Postpartum "Let me take the night" band | 4:5 · 1200×1500 | A dim nursery at night; no faces needed | Text only |
-| `housekeeping-plate` | Housekeeping page | 3:2 · 2400×1600 | Folded towels or linens in natural light | Caption becomes a statement |
-| `organization-plate` | Organization page | 2:3 · 1600×2400 | A used, unstaged pantry | Caption becomes a statement |
-| `nourishment-plate` | Nourishment page | 3:2 · 2400×1600 | Soup on the stove, glass containers of food | Caption becomes a statement |
-| `signature-*` ×4 | Featured signature offerings | 4:5 · 1200×1500 | Sunday reset, homecoming nursery, night, return home | Text only |
+Slots are defined in `src/content/photography.ts`. Only Ellie's portrait is approved
+today.
+
+| Slot id | Where it appears | Ratio · supply at least | Without it |
+|---|---|---|---|
+| `hero` | Homepage hero, ~55% of the first screen | landscape, 3:2 · 3000×2000 (cropped 5:4 desktop, 4:5 phone) | Statement plus a short text introduction to Ellie |
+| `ellie-portrait` | About, left column | 4:5 crop · 1333×2000. **In use** (approved 2026-12-19) | Biography spans the width |
+| `ellie-at-work` | Reserved | 4:5 · 1600×2000 | Not placed |
+| `{service}-card` ×6 | Homepage services collection | 4:5 · 1600×2000 | Typographic entries |
+| `{service}-opening` ×6 | Service page introduction, right column | 4:3 · 2400×1800 | "What's Included" index |
+| `postpartum-feature` | Postpartum "Planning Overnight Care" band | 4:5 · 1600×2000 | Text only |
+| `housekeeping-feature` | Housekeeping "Deep Cleaning" band | 4:5 · 1600×2000 | Text and list |
+| `nourishment-feature` | Nourishment "Postpartum Meals" band | 4:5 · 1600×2000 | Text only |
+| `signature-*` ×4 | Featured arrangements | 3:2 · 1800×1200 | Text only |
 
 Service ids in slot names: `postpartum`, `childhood`, `housekeeping`, `organization`,
-`nourishment`, `concierge`.
+`nourishment`, `concierge`. The same photograph must never appear twice on one page.
+
+## Shot list, in priority order
+
+1. **Hero: Ellie at work in a family home** (landscape 3:2). Kitchen counter, folding
+   laundry, or with a child; face visible, natural light. The single biggest
+   improvement: it completes the first screen.
+2. **Six service card images** (4:5), roughly equal weight across services:
+   a parent resting while Ellie holds a newborn (postpartum); a child absorbed in play,
+   from the child's height (childhood); folded linens or a clean, lived-in kitchen
+   (housekeeping); an unstaged, organized pantry or closet (organization); food being
+   prepared on a stovetop or labeled containers (nourishment); a packed bag, a calendar
+   or gifts being wrapped (concierge).
+3. **Housekeeping and Postpartum openings** (4:3): the two pages families compare most.
+4. **Deep cleaning feature** (4:5): a bright clean surface, no products as props.
+5. **The remaining four openings** and the postpartum and nourishment features.
+6. **Four arrangement images** (3:2).
+7. **Ellie at work** (4:5) for a second About or service image.
+
+Client homes or children appear only with written permission recorded as
+`permission: "approved"`.
 
 ## Character
 

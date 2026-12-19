@@ -2,7 +2,8 @@
 
 Everything a visitor reads lives in `src/content/`. You don't need to touch components or
 styles to change copy, publish a rate, add a testimonial or switch the availability
-notice. Write in Ellie's voice ([EDITORIAL.md](EDITORIAL.md)); keep to the design
+notice. Write in Ellie's professional voice
+([EDITORIAL_GUIDELINES.md](EDITORIAL_GUIDELINES.md)); keep to the design
 ([DESIGN.md](DESIGN.md)).
 
 **The publishing rule.** Anything unconfirmed carries `published: false` (or `null`)
@@ -13,40 +14,46 @@ sitemap. Publish only what Ellie has confirmed, by setting the value **and**
 After any edit, run `npm run check`. It catches typos in the data and runs the content
 guardrail tests (`tests/content.test.ts`).
 
-Text fields accept `*asterisks*` around one phrase to set it in italic:
-`"Care for *you*, too."` Use it once per heading at most (DESIGN.md §4.3).
+Headings are plain text: no `*asterisks*` for italics (a test fails if any appear in
+service copy). Headings and buttons use Title Case; body text and lists use sentence case
+(EDITORIAL_GUIDELINES.md §9).
 
 ---
 
 ## 1. Identity and homepage copy
 
-- `site.ts`: name, descriptor, location label, email signature, closing line, the
-  public URL (from `NEXT_PUBLIC_SITE_URL`) and `copyrightStartYear`. Also the
-  service-area copy. `radiusMiles` (20) is an internal guide and stays unpublished
-  (`radiusPublished: false`). Never add an address, ZIP code or map.
-- `home.ts`: the opening spread (statement, supporting line, buttons), the
-  service index heading and introduction, and the inquiry and thank-you copy.
-
-The `number`, `label`, `contentsLabel` and `plateLine` fields in these files are no
-longer shown anywhere (numbers and small labels were removed on 2026-12-19). Editing them
-changes nothing on the site.
+- `site.ts`: name, descriptor, location, email signature ("Ellie Coburn, M.Ed."), the
+  professional identity used in structured data, the public URL (from
+  `NEXT_PUBLIC_SITE_URL`) and `copyrightStartYear`. Also the service-area copy.
+  `radiusMiles` (20) is an internal guide and stays unpublished. Never add an address,
+  ZIP code or map.
+- `home.ts`: the hero (statement, supporting line, the short introduction shown when
+  there is no hero photograph, and the two buttons), the services and arrangements
+  introductions, How It Works steps, and the inquiry and thank-you copy.
 
 ## 2. Services (`services.ts`)
 
-Six services in fixed order. Each has `name`, `shortLine` (index and menus), `accent`,
-`seo`,
-`headline`, `intro`, `body`, `blocks`, `photos`, `faqGroup`, `ctaLabel` and `related`.
+Six services in fixed order. Fields:
 
-`blocks` is the page's composition, a sequence of patterns:
-`body` · `statement` · `ledger` · `chapters` · `band` · `moments` · `flow` · `notes` ·
-`plate`. Each chapter uses a different sequence on purpose (DESIGN.md §15); a test fails
-if two become identical.
+- `name` (menus and the homepage collection; fixed), optional `title` (the page heading
+  when it differs, e.g. "Home Organization") and `subtitle` (e.g. "Meal Planning &
+  In-Home Preparation").
+- `summary` (one sentence, used in the collection, menus and related links) and
+  `highlights` (three or four short examples).
+- `seo`, `intro` (opening paragraphs), `sections`, `notes` ("Scope of Service"),
+  `photos.card` / `photos.opening`, `faqGroup`, `ctaLabel` ("Inquire About …") and
+  `related`.
 
-- **Hide a service:** `published: false`. It disappears from navigation, the index, the
-  sitemap, structured data and the inquiry form, and its URL returns 404.
-- **Birth Support** exists only as an unpublished draft. Leave it unpublished unless Ellie
-  decides otherwise.
-- Lists are "things I can help with", never guaranteed inclusions.
+`sections` are rendered in order. Types: `groups` (categories, each with optional
+`description` and `items`), `feature` (a band with paragraphs and optional list or
+photograph), `approach` (titled examples) and `list` (one list). Category titles become
+anchors in the "What's Included" index.
+
+- **Hide a service:** `published: false`. It disappears from navigation, the
+  collection, the sitemap, structured data and the inquiry form, and its URL returns 404.
+- **Birth Support** exists only as an unpublished draft.
+- Lists describe the scope of the practice, never guaranteed inclusions. Deep cleaning
+  copy must keep the team/Ellie distinction (a test checks it).
 
 ## 3. Contact (`contact.ts`)
 
@@ -57,7 +64,7 @@ contact details.
 
 ## 4. Availability notice (`availability.ts`)
 
-One quiet line above the header. Fields: `enabled`, `message`, `shortMessage` (phones),
+One quiet line above the header. Fields: `enabled`, `message`,
 `startDate` / `endDate` (inclusive, `YYYY-MM-DD`, America/Los_Angeles), `cta` and
 optional `services` (a notice that shows only on those service pages and wins over the
 site-wide one there). Expired notices disappear on their own; pages re-render hourly and
@@ -65,20 +72,23 @@ the browser re-checks the date. Never add counts, countdowns or "spots left".
 
 ## 5. About (`about.ts`)
 
-Biography, pull sentence, the "A little more about my background" disclosure, the
-opening statement and the philosophy band. Rules: no current certification claims (CPR,
-BLS, first aid) until verified; no details about foster placements, adopted children,
-former clients or family members; never name or link the early childhood community Ellie
-directs.
+`heading` ("Ellie Coburn, M.Ed."), `bio` (Ellie's approved biography; preserve the
+wording), `ctaLabel` ("Education & Professional Experience"), `background.groups`
+(Education, Professional Experience, Areas of Practice, Training & Approaches) and
+`photos.portrait`. Publish only credentials listed in EDITORIAL_GUIDELINES.md §2. No
+certification claims (CPR, first aid) until verified; nothing about foster placements,
+Ellie's children, former clients or family members; never name or link the early
+childhood program she owns.
 
 ## 6. Signature Offerings (`signature-offerings.ts`)
 
-Ten named arrangements. `featured: true` puts an offering in the homepage list (keep it to
-three or four); the rest sit in the expandable index. Each has its own inquiry link that
-preselects it in the form. Don't imply fixed
-inclusions, times or prices.
+Ten named arrangements with Ellie's approved descriptions. `featuredOrder` picks the
+four shown on the homepage; the rest sit under "More arrangements". Each "Inquire" link
+preselects the arrangement in the form. Explain customization once, in the section
+introduction (`home.ts`), not under each offering. Don't imply fixed inclusions, times
+or prices.
 
-## 7. Investment (`pricing.ts`, server-only)
+## 7. Service Rates (`pricing.ts`, server-only; page `/investment`)
 
 Ellie books her time in **support blocks**, charged by the hour (confirmed 2026-12-19):
 

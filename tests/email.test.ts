@@ -31,7 +31,8 @@ describe("email templates", () => {
 
   it("acknowledgment never repeats submitted details", () => {
     const ack = acknowledgmentEmail("Sam");
-    expect(ack.subject).toBe("Thank you for reaching out, Sam.");
+    expect(ack.subject).toBe("Thank you for your inquiry");
+    expect(ack.text).toContain("Hi Sam,");
     expect(ack.text).not.toContain("Overnights");
     expect(ack.text).toContain("Warmly,");
   });

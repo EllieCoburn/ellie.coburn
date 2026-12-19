@@ -34,14 +34,14 @@ export const CLEAN_TYPES = ["deep", "routine", "both", "unsure"] as const;
 export const RECURRENCE = ["recurring", "occasional", "unsure"] as const;
 
 export const SUPPORT_LABELS: Record<(typeof SUPPORT_TYPES)[number], string> = {
-  "one-time": "One-time support",
-  occasional: "Occasional support",
-  weekly: "Weekly support",
+  "one-time": "One-time visit",
+  occasional: "Occasional visits",
+  weekly: "Weekly visits",
   "multiple-weekly": "Multiple visits per week",
-  "short-term": "Short-term support",
-  "long-term": "Long-term support",
-  project: "Project-based help",
-  unsure: "Unsure",
+  "short-term": "Short-term arrangement",
+  "long-term": "Ongoing arrangement",
+  project: "Project-based",
+  unsure: "Not sure yet",
 };
 
 export const CHOICE_LABELS: Record<ServiceChoice, string> = {
@@ -51,9 +51,9 @@ export const CHOICE_LABELS: Record<ServiceChoice, string> = {
   organization: "Organization",
   nourishment: "Nourishment",
   "family-concierge": "Family Concierge",
-  signature: "One of my arrangements",
+  signature: "A signature arrangement",
   combination: "A combination of services",
-  unsure: "I'm not quite sure yet",
+  unsure: "Not sure yet",
 };
 
 /** Text fields and their maximum lengths. */
@@ -181,7 +181,7 @@ export function validateInquiry(input: InquiryInput, options: ValidationOptions)
   const t = input.text;
 
   if (input.services.length === 0) {
-    errors.services = "Please choose at least one option, even if it's \u201cI'm not quite sure yet.\u201d";
+    errors.services = "Please select at least one service. If you're not sure, choose \u201cNot sure yet.\u201d";
   } else {
     const allowed = new Set<string>([...options.allowedServices, "signature", "combination", "unsure"]);
     if (input.services.some((s) => !allowed.has(s))) {
@@ -190,7 +190,7 @@ export function validateInquiry(input: InquiryInput, options: ValidationOptions)
   }
 
   if (!t.firstName) errors.firstName = "Please add your first name.";
-  if (!t.email) errors.email = "Please add an email address so I can reply.";
+  if (!t.email) errors.email = "Please add an email address so I can respond to your inquiry.";
   else if (!EMAIL_RE.test(t.email)) errors.email = "That email address doesn't look quite right. Please check it.";
 
   if (t.phone && !PHONE_RE.test(t.phone)) errors.phone = "Please use digits only, for example 619 555 0123.";

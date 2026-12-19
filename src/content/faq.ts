@@ -17,37 +17,37 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         id: "need-baby",
-        question: "Do I need to have a baby to work with you?",
+        question: "Do I need to have a newborn to request services?",
         answer:
-          "No. Housekeeping, organization, meal preparation, family concierge services and childcare are for households at every stage, whether or not there's a baby on the way.",
+          "No. My housekeeping, organization, meal preparation, childcare, and family concierge services are available independently of postpartum care.",
         published: true,
       },
       {
         id: "more-than-one",
-        question: "Can I request more than one service?",
+        question: "Can I combine multiple services?",
         answer:
-          "Yes. You can engage me for one kind of support or combine several into an arrangement that suits your household. When services are combined, we'll plan the order of things so that caring for children always has my full attention.",
+          "Yes. Services can be combined within an individually arranged visit or a recurring schedule. We'll establish the responsibilities, priorities, and anticipated time in advance. When childcare is part of a visit, the children in my care always come first.",
         published: true,
       },
       {
         id: "recurring",
         question: "Do you offer recurring arrangements?",
         answer:
-          "Yes. Support can be weekly or several visits a week, and a recurring arrangement can change as your household does.",
+          "Yes. Services can be scheduled weekly or several times a week, and a recurring arrangement can be adjusted as your household's needs change.",
         published: true,
       },
       {
         id: "occasional",
-        question: "Can I book occasional support?",
+        question: "Can I book a single visit?",
         answer:
-          "Yes. One-time and occasional support are both welcome, from a single household reset to one night of newborn care.",
+          "Yes. I accept one-time and occasional bookings, from a single household reset to one night of newborn care.",
         published: true,
       },
       {
         id: "areas",
-        question: "What areas of San Diego do you serve?",
+        question: "Which areas of San Diego do you serve?",
         answer:
-          "I provide in-home support to families throughout San Diego. If you're unsure whether I travel to your neighborhood, please ask.",
+          "I provide in-home services to families throughout San Diego. If you're unsure whether your neighborhood is within my service area, please ask when you inquire.",
         published: true,
       },
       {
@@ -80,48 +80,48 @@ export const faqGroups: FaqGroup[] = [
         id: "after-inquiry",
         question: "What happens after I inquire?",
         answer:
-          "I'll read what you've shared and reply personally to talk about your household and the help you have in mind. You'll know the expected cost before you commit to anything. Sending an inquiry doesn't reserve a date or commit you to anything.",
+          "I'll review your inquiry and contact you to discuss your household, the services you're considering, and your preferred schedule. You'll receive an estimate before anything is booked. Sending an inquiry doesn't reserve a date or create any obligation.",
         published: true,
       },
     ],
   },
   {
     id: "postpartum-childcare",
-    title: "Postpartum & childcare",
+    title: "Postpartum Care and Childcare",
     items: [
       {
         id: "doula",
         question: "What does a postpartum doula do?",
         answer:
-          "A postpartum doula offers practical, emotional and educational support after a baby arrives: caring for the baby so you can rest, helping with feeding within an agreed scope, sharing practical newborn care, and keeping the household running. It's nonclinical support; medical questions belong with your healthcare providers.",
+          "A postpartum doula provides practical, emotional, and educational support after a baby arrives. That includes direct newborn care so parents can rest, feeding assistance within an agreed scope, newborn care education, and household assistance. Doula care is nonclinical. Questions about your recovery or your baby's health belong with your healthcare providers.",
         published: true,
       },
       {
         id: "overnight-shift",
-        question: "What does an overnight shift look like?",
+        question: "What does an overnight shift involve?",
         answer:
-          "We agree on the rhythm beforehand. Through the night I care for your baby according to your feeding plan, either bringing them to you to nurse or managing agreed-upon bottle feeds, then settle them back in an appropriate sleep space. I wash and prepare feeding equipment, keep notes on the night, and hand over in the morning.",
+          "We agree on feeding preferences, overnight responsibilities, and how you'd like me to communicate during the night before care begins. Overnight, I care for your baby according to that plan, either bringing your baby to you for feeds or managing agreed-upon bottle feeds, and then settle your baby in a safe sleep space. I clean and prepare feeding equipment, keep written notes, and give you a handoff in the morning.",
         published: true,
       },
       {
         id: "feeding",
-        question: "Can you support different feeding preferences?",
+        question: "Can you support different feeding methods?",
         answer:
-          "Yes. Whether you nurse, pump, use formula or combine them, I follow the plan you've chosen and take care of the bottles and pump parts. For feeding difficulties, a lactation consultant or your pediatrician is the right person to ask.",
+          "Yes. Whether you nurse, pump, use formula, or combine methods, I follow the plan you've chosen and manage bottles and pump parts. For feeding difficulties, I'll recommend contacting a lactation consultant or your pediatrician.",
         published: true,
       },
       {
         id: "siblings",
-        question: "Can you help with older siblings?",
+        question: "Do you care for older siblings?",
         answer:
-          "Yes. Helping older siblings adjust is part of postpartum care, and I also offer care for older children on its own.",
+          "Yes. Sibling care and adjustment support are part of postpartum care, and I also provide childcare for older children as a separate service.",
         published: true,
       },
       {
         id: "home-during-care",
         question: "Can I be home while you care for my baby?",
         answer:
-          "Of course. You might be resting down the hall, working in the next room, or spending time with an older child.",
+          "Yes. Many parents are resting in another room, working from home, or spending time with an older child while I'm caring for the baby.",
         published: true,
       },
     ],
@@ -132,15 +132,16 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         id: "deep-clean",
-        question: "What is included in a deep clean?",
+        question: "Will you be present during a deep clean?",
         answer:
-          "For deep cleaning, I work alongside a trusted team of professional cleaners and remain onsite throughout to oversee the details, while I help with organization, laundry, meals or other priorities. A deep clean usually covers kitchen and bathroom cleaning, showers and bathtubs, dusting, vacuuming and mopping, baseboards and doorframes, cabinet and appliance exteriors, mirrors, windowsills and high-touch surfaces. Oven, refrigerator and cabinet interiors can be added. We agree on the scope and the arrangement before the day.",
+          "Yes. I work alongside a trusted team of professional cleaners and remain onsite throughout the service to oversee the details. During that time I can also take on organization, laundry, meal preparation, or other household responsibilities arranged in advance. The scope of the deep clean is agreed before the appointment.",
         published: true,
       },
       {
         id: "laundry-only",
-        question: "Can I request help with laundry only?",
-        answer: "Yes. Garment and linen care can be the focus of a visit.",
+        question: "Can I book laundry and linen care on its own?",
+        answer:
+          "Yes. A visit can focus entirely on laundry, bedding, and linen care.",
         published: true,
       },
       {
@@ -152,13 +153,15 @@ export const faqGroups: FaqGroup[] = [
       {
         id: "prioritize",
         question: "Can we prioritize particular rooms?",
-        answer: "Yes. We'll decide together which spaces matter most, and I'll start there.",
+        answer:
+          "Yes. We'll agree on which areas matter most before the visit, and I'll start with those.",
         published: true,
       },
       {
         id: "recurring-housekeeping",
         question: "Do you offer recurring housekeeping?",
-        answer: "Yes, weekly or on another rhythm that suits your home.",
+        answer:
+          "Yes. Recurring housekeeping can be scheduled weekly or at another interval that suits your home.",
         published: true,
       },
     ],
@@ -169,30 +172,30 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         id: "before-arrive",
-        question: "Do I need to organize anything before you arrive?",
+        question: "Do I need to prepare anything before an organization project?",
         answer:
-          "No. It helps to know what bothers you most about a space, but there's no need to tidy first.",
+          "No. It's helpful to know which areas are causing the most difficulty, but there's no need to tidy beforehand.",
         published: true,
       },
       {
         id: "decide-keep",
         question: "Can you help me decide what to keep?",
         answer:
-          "Yes, I'm glad to help you think it through, but every decision is yours. Nothing is discarded, donated or removed without your say-so.",
+          "Yes. I can help you work through those decisions, but every decision is yours. Nothing is discarded, donated, or removed without your approval.",
         published: true,
       },
       {
         id: "supplies",
         question: "Are organizing supplies included?",
         answer:
-          "No. Products and containers are separate from my rate. If something would genuinely help, we'll agree on it and a budget before anything is bought.",
+          "No. Organizing products and containers are separate from my rate. If a purchase would be useful, we'll agree on it and on a budget before anything is bought.",
         published: true,
       },
       {
         id: "children-spaces",
-        question: "Can you organize children's spaces?",
+        question: "Do you organize children's spaces?",
         answer:
-          "Yes: playrooms, closets, books, art supplies and school things, arranged so children can reach and put away what they use.",
+          "Yes. Playrooms, closets, books, art supplies, and school materials, arranged so children can reach and put away what they use.",
         published: true,
       },
     ],
@@ -203,60 +206,64 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         id: "personalized",
-        question: "Can meals be personalized to our preferences?",
+        question: "Can meals be tailored to our preferences?",
         answer:
-          "Yes. Meals are planned around your household's preferences and instructions. I don't provide medical or therapeutic diets, and I can't guarantee allergen-free preparation.",
+          "Yes. Meals are planned around your household's preferences and instructions. I'm not a dietitian, I don't prepare medical or therapeutic diets, and I can't guarantee allergen-free preparation.",
         published: true,
       },
       {
         id: "groceries",
         question: "Are groceries included?",
         answer:
-          "No. Groceries are a separate expense from my service fee, and we'll agree on how they're purchased.",
+          "No. Groceries are a household expense separate from my service fee. We'll agree in advance on how they're purchased.",
         published: true,
       },
       {
         id: "where",
         question: "Where are meals prepared?",
-        answer: "In your home kitchen.",
+        answer:
+          "In your kitchen, using your equipment.",
         published: true,
       },
       {
         id: "freezer",
-        question: "Can you prepare meals for the freezer?",
-        answer: "Yes, labeled and stored the way you like.",
+        question: "Do you prepare freezer meals?",
+        answer:
+          "Yes. Freezer meals are labeled and stored according to your preferences.",
         published: true,
       },
     ],
   },
   {
     id: "concierge",
-    title: "Family concierge",
+    title: "Family Concierge",
     items: [
       {
         id: "errands",
-        question: "Can you assist with errands?",
+        question: "Do you run errands?",
         answer:
-          "Yes: shopping, returns, replenishing supplies, and sourcing and wrapping gifts. How purchases are made is agreed individually.",
+          "Yes. Shopping, returns and exchanges, household replenishment, and gift sourcing and wrapping. How purchases are made is agreed with each family.",
         published: true,
       },
       {
         id: "travel",
         question: "Can you help us prepare for travel?",
         answer:
-          "Yes, before you leave and after you return: packing lists, children's and infant packing, preparing the house, and unpacking and laundry afterward. Care during family travel can be arranged separately.",
+          "Yes. Before you leave, I can prepare packing lists, pack for children and infants, and prepare the house. When you return, I can unpack, take care of laundry, and restock groceries. Childcare during family travel can be arranged separately.",
         published: true,
       },
       {
         id: "weekly",
         question: "Can I establish a recurring weekly arrangement?",
-        answer: "Yes. Many kinds of support work well as a familiar part of the week.",
+        answer:
+          "Yes. Family concierge services work well on a consistent weekly schedule, with responsibilities agreed in advance.",
         published: true,
       },
       {
         id: "project",
-        question: "Can you assist with a specific household project?",
-        answer: "Yes. Tell me about it in your inquiry and we'll talk through what it involves.",
+        question: "Can you take on a specific household project?",
+        answer:
+          "Yes. Describe the project in your inquiry and we'll discuss its scope and timing.",
         published: true,
       },
     ],

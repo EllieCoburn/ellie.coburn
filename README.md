@@ -13,11 +13,13 @@ no accounts, no payments.
 |---|---|
 | [CLAUDE.md](CLAUDE.md) | Standing rules for anyone (or any AI session) working here |
 | [DESIGN.md](DESIGN.md) | The visual system: color, type, spacing, patterns, what's prohibited |
-| [EDITORIAL.md](EDITORIAL.md) | How the site speaks |
+| [EDITORIAL_GUIDELINES.md](EDITORIAL_GUIDELINES.md) | The professional voice, credentials, terminology and CTAs |
+| [EDITORIAL.md](EDITORIAL.md) | Standing rules on respect and accuracy |
+| [WEBSITE_COPY_AUDIT.md](WEBSITE_COPY_AUDIT.md) | The 2026-12 copy revision and open questions for Ellie |
 | [CONTENT_GUIDE.md](CONTENT_GUIDE.md) | Editing copy, prices, availability, FAQs, testimonials |
 | [PHOTOGRAPHY_GUIDE.md](PHOTOGRAPHY_GUIDE.md) | Adding approved photographs |
 | [LAUNCH_CHECKLIST.md](LAUNCH_CHECKLIST.md) | What's needed before going public |
-| [design-references/](design-references/) | The Oura and Apple DESIGN.md references (MIT), with live-site notes |
+| [design-references/](design-references/) | The Apple and Oura references (MIT), with live-site notes |
 
 ## Run it
 
@@ -55,7 +57,7 @@ Screenshots go to `qa/screens/` (ignored by git).
 
 `/` · `/services/postpartum` · `/services/infancy-childhood` · `/services/housekeeping` ·
 `/services/organization` · `/services/nourishment` · `/services/family-concierge` ·
-`/inquire` · `/thank-you` · `/privacy` · `/terms` · `/api/inquiry` (POST) ·
+`/investment` (Service Rates) · `/inquire` · `/thank-you` · `/privacy` · `/terms` · `/api/inquiry` (POST) ·
 `/sitemap.xml` · `/robots.txt`
 
 ## How it's built
@@ -70,9 +72,10 @@ Screenshots go to `qa/screens/` (ignored by git).
 - `src/app/api/inquiry/route.ts`: validates, rate-limits, filters spam (hidden field and
   minimum fill time), drops duplicates and sends through Resend's HTTP API. It reports
   success only after Resend accepts the email, and never logs what families submit.
-- `src/styles/`: `tokens.css` mirrors DESIGN.md; then base, chrome, sections, service and
-  form styles.
-- Fonts: Newsreader and DM Sans (SIL OFL 1.1), self-hosted from `src/fonts/`.
+- `src/styles/`: `tokens.css` mirrors DESIGN.md; then base, chrome, home, service,
+  investment and form styles.
+- Font: Instrument Sans (SIL OFL 1.1, provisional until Ellie chooses a replacement),
+  self-hosted from `src/fonts/`.
 
 ## Environment variables
 

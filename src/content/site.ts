@@ -12,7 +12,7 @@ export const site = {
   /** Shown in emails and signatures. */
   signature: "Ellie Coburn, M.Ed.",
   professionalIdentity:
-    "An independently practicing family care professional offering individualized support across postpartum, childhood, and the everyday management of family life.",
+    "A San Diego-based postpartum doula, early childhood educator, and family care professional providing postpartum care, childcare, housekeeping, home organization, meal preparation, and family concierge services.",
   /** Public URL. Set NEXT_PUBLIC_SITE_URL in the environment; this is the fallback. */
   url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
   /** First year of the practice for the copyright line. null = current year only. */
@@ -24,7 +24,7 @@ export const site = {
  * Never publish a home address, ZIP code or map pin.
  */
 export const serviceArea = {
-  copy: "I work in family homes throughout San Diego.",
+  copy: "I provide in-home services to families throughout San Diego.",
   /** Used in structured data as the area served. */
   areaServed: "San Diego, California",
   radiusMiles: 20,

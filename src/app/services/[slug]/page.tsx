@@ -71,7 +71,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 Services
               </Link>
             </p>
-            <h1 className="t-page">{service.name}</h1>
+            <h1 className="t-page">{service.title ?? service.name}</h1>
+            {service.subtitle && <p className="service-intro__subtitle">{service.subtitle}</p>}
             <p className="t-lead service-intro__lead">{lead}</p>
             {rest.map((p) => (
               <p key={p} className="service-intro__body">
@@ -92,7 +93,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             index.length > 1 && (
               <nav className="service-index" aria-labelledby="service-index-title">
                 <h2 id="service-index-title" className="t-label">
-                  What&rsquo;s included
+                  What&rsquo;s Included
                 </h2>
                 <ul>
                   {index.map((i) => (
@@ -116,7 +117,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <section className="section snotes" aria-labelledby="notes-title">
           <div className="wrap snotes__grid">
             <h2 id="notes-title" className="t-subsection">
-              Good to know
+              Scope of Service
             </h2>
             <dl className={`snotes__list snotes__list--${Math.min(service.notes.length, 3)}`}>
               {service.notes.map((n) => (
@@ -154,7 +155,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </div>
           <div className="sinquire__action">
             <h2 id="inquire-title" className="t-subsection">
-              {service.ctaLabel}
+              Availability and Inquiries
             </h2>
             {notice && (
               <ExpiryGuard startDate={notice.startDate} endDate={notice.endDate}>
@@ -162,7 +163,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               </ExpiryGuard>
             )}
             <Link href={inquireHref} className="btn btn--primary">
-              Start an inquiry
+              {service.ctaLabel}
             </Link>
           </div>
         </div>
@@ -173,10 +174,10 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <div className="wrap">
             <header className="section-head section-head--compact">
               <h2 id="related-title" className="t-subsection">
-                Often paired with
+                Related Services
               </h2>
               <Link href="/#services" className="link">
-                All services
+                All Services
               </Link>
             </header>
             <ul className="srelated__grid">
@@ -189,7 +190,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                   </h3>
                   <p className="svc__summary">{r.summary}</p>
                   <span className="svc__more" aria-hidden="true">
-                    View service
+                    View Details
                     <Arrow />
                   </span>
                 </li>

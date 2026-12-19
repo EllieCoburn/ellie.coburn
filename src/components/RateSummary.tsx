@@ -23,7 +23,7 @@ export function RateSummary({ blocks }: { blocks: PublicBlock[] }) {
           </li>
         ))}
       </ul>
-      {range && <p>Prepaid support blocks of 20, 40 or 65 hours save {range}.</p>}
+      {range && <p>Prepaid support blocks of 20, 40, or 65 hours are discounted {range}.</p>}
       <Link href="/investment" className="link link--arrow">
         {ratesCopy.detailsLabel}
         <Arrow />

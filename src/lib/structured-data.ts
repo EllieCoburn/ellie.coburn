@@ -16,7 +16,8 @@ export function personSchema() {
     "@id": `${site.url}/#ellie`,
     name: site.name,
     description: site.professionalIdentity,
-    jobTitle: "Family care professional",
+    honorificSuffix: "M.Ed.",
+    jobTitle: "Postpartum doula, early childhood educator, and family care professional",
     url: site.url,
     homeLocation: { "@type": "City", name: site.city, address: { "@type": "PostalAddress", addressLocality: site.city, addressRegion: site.region, addressCountry: site.country } },
     knowsAbout: publishedServices.map((s) => s.name),
@@ -29,7 +30,7 @@ export function serviceSchema(service: Service) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: service.name,
+    name: service.title ?? service.name,
     serviceType: plain(service.seo.title.split("|")[0].replace(/ in San Diego/i, "").trim()),
     description: service.seo.description,
     url: `${site.url}${serviceHref(service.slug)}`,

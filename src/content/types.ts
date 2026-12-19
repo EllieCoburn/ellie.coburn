@@ -40,6 +40,10 @@ export interface Service {
   /** Sort key only. Never displayed (DESIGN.md §10). */
   number: string;
   name: string;
+  /** Page heading, when it differs from the name used in menus ("Home Organization"). */
+  title?: string;
+  /** A descriptive line beneath the page heading ("Meal Planning & In-Home Preparation"). */
+  subtitle?: string;
   /** false = not shown anywhere: navigation, routes, sitemap, metadata, structured data. */
   published: boolean;
   /** One sentence: the services collection, menus and related links. */

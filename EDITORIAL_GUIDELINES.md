@@ -1,0 +1,215 @@
+# EDITORIAL_GUIDELINES.md: the professional voice of Ellie Coburn, M.Ed.
+
+The standard for every public word on the site: headings, body copy, buttons, form
+labels, hints, errors, confirmation messages, FAQ answers, alt text, metadata, structured
+data and automated emails. **It supersedes earlier copywriting instructions wherever they
+conflict** (including EDITORIAL.md, which now covers only what this file doesn't).
+
+Established 2026-12-19 from Ellie's copywriting and positioning brief.
+
+---
+
+## 1. Professional identity
+
+- **Name and designation:** Ellie Coburn, M.Ed.
+- **Brand descriptor:** In Service of Family Life. This is the site's one editorial
+  statement. Don't add slogans or philosophies around it.
+- **Who she is:** a San Diego-based postpartum doula, early childhood educator and family
+  care professional providing individualized support to children, parents and
+  households.
+- **Positioning:** an experienced, educated and highly capable professional who provides
+  a broad range of services in the home. Housekeeping, meal preparation, organization and
+  household management have the same standing as postpartum and infant care.
+
+## 2. Credentials and background (verified by Ellie)
+
+Publish only from this list. Use it selectively: the site isn't a résumé.
+
+**Education**
+- Master of Education in Early Childhood Education
+- Bachelor of Science in Biocultural Anthropology, cum laude
+- Minor in History
+- Certificate in Medical Humanities
+- Additional study in psychology and anthropology
+
+**Experience**
+- Nearly a decade of hands-on caregiving experience
+- Ownership and administration of an early childhood program (never name or link it)
+- Postpartum doula and overnight newborn care
+- Private infant and childhood care
+- Licensed resource parent since 2017
+- Care across more than 16 foster placements
+- Families with multiple children
+
+**Training and approaches**
+- Postpartum doula training and birth doula training (training, not certification)
+- Positive Discipline parent education
+- Developmentally appropriate practice; trauma-informed caregiving
+- RIE, Reggio Emilia and Waldorf-informed approaches ("informed by", never "trained in"
+  or "certified")
+
+**Never invent or imply:** certifications, clinical qualifications, medical licenses,
+CPR/first aid, years of experience in a single service, memberships, insurance, awards,
+client outcomes, testimonials or employment history. Academic study is not clinical
+training. Never disclose details about Ellie's children, former foster placements,
+clients or family circumstances. Her adoptive motherhood is private and is not published.
+
+## 3. The six services
+
+Equal in importance, always in this order. Menu names are fixed; page titles may be more
+descriptive.
+
+| Menu name | Page title | Subtitle |
+|---|---|---|
+| Postpartum | Postpartum Care | |
+| Infancy & Childhood | Infancy & Childhood | |
+| Housekeeping | Housekeeping | |
+| Organization | Home Organization | |
+| Nourishment | Nourishment | Meal Planning & In-Home Preparation |
+| Family Concierge | Family Concierge | |
+
+Birth doula services are not offered publicly.
+
+## 4. Voice
+
+Ellie speaking directly to a prospective client: articulate, experienced, warm and
+discreet. Natural confidence, not formality.
+
+- **First person:** I, my, me; you, your family, your household. Never "we" for the
+  practice and never "our team".
+- **Specific over general.** Describe the actual work ("bottle preparation and cleaning
+  feeding equipment"), not the feeling of it.
+- **Show the qualities, don't list them.** Competence, discretion, reliability, judgment
+  and respect for privacy come through in precise descriptions of the work and in how
+  scope is explained. Don't stack adjectives.
+- **Warm, not familiar.** Contractions are fine. Pet names, gushing and exclamation marks
+  aren't.
+- **No justification.** Household services are professional services. Never explain
+  them as hobbies ("I love laundry") or apologize for offering them.
+- **One personal note at most per page**, and only when it tells a client something
+  useful.
+
+## 5. Preferred terminology
+
+Newborn care · infant care · postpartum care · overnight care · childcare ·
+private childcare · in-home · housekeeping · deep cleaning · laundry and linen care ·
+household resets · home organization · meal preparation · meal planning ·
+household management · family concierge services · support blocks · an arrangement.
+
+Children: your child, your children, your baby, infants, toddlers, children, families.
+
+Deep cleaning: "a trusted team of professional cleaners" whom Ellie works alongside and
+oversees onsite. **Never "partners"** (Ellie's instruction, which takes precedence over
+any suggested wording that uses it) and never present a deep clean as her own work.
+Routine housekeeping, resets, laundry and linens are her own work.
+
+## 6. Language to avoid
+
+**Casual or diminishing:** a little help · another set of hands · the little things ·
+all the things · whatever you need · I can help out · taking things off your plate ·
+keeping things running · getting things done · someone to lend a hand · the practical
+side of family life · I enjoy / I find it satisfying (as a reason for a service) ·
+your little people / tiny humans / kiddos / littles / little loves.
+
+**Sentimental:** the quiet work of caring · every season of life · the rhythm of your
+household · holding space · coming alongside · feeling seen · the invisible work ·
+your unique journey · a little more room to breathe · a little more village · the art of
+keeping home · a deep appreciation for all of it · there's something lovely about.
+
+**Corporate:** comprehensive solutions · delivering excellence · unparalleled ·
+seamless · transformative · elevated experiences · bespoke · holistic · client-centric ·
+leveraging expertise · optimizing household operations · your trusted partner ·
+a passion for helping others.
+
+**Constructions:** "not just… but", "more than just", "not only… but also",
+"whether you're… or…" openers, rhetorical questions, three-part slogans, poetic
+fragments, a tagline under every heading, the same "from… to…" in successive
+paragraphs.
+
+## 7. Professional boundaries (state once, where relevant)
+
+- Postpartum doula care is nonclinical. No medical, lactation, dietitian, sleep or
+  therapy claims; no guarantees about sleep, feeding, recovery or any outcome.
+- Service lists describe the scope of the practice, not guaranteed inclusions. Scope,
+  priorities and time are agreed in advance; nothing is unlimited within a booking.
+- Nothing is discarded, donated or purchased without the client's approval.
+- Put boundaries in the "Scope of Service" notes, FAQ and Terms, not in every paragraph.
+
+## 8. Calls to action
+
+Title Case, verb first, short. The approved set:
+
+Explore Services · View Services · View Details · Learn More · Contact Ellie ·
+Inquire About Services · Request an Estimate · Check Availability · Send Inquiry ·
+View Experience & Qualifications · View Service Rates · Return to the Homepage
+
+Service-specific: Inquire About Postpartum Care · Inquire About Childcare ·
+Inquire About Housekeeping · Inquire About Organization ·
+Inquire About Meal Preparation · Inquire About Family Concierge Services.
+
+Arrangement links read "Inquire" with the arrangement's name for screen readers. Never
+"Ask about…", "Let's…", "Tell me what would feel helpful" or "Discover how I can help".
+
+## 9. Consistency
+
+- American English, Oxford comma, few em dashes, few semicolons.
+- **Title Case** for page titles, section and category headings, navigation, footer
+  links and buttons. **Sentence case** for body text, list items, form labels and hints.
+  A heading that is a full sentence (the confirmation "Thank you for your inquiry.") keeps
+  sentence case and its full stop.
+- List items: sentence case, nouns first, no trailing punctuation.
+- Numbers: services are never numbered.
+- Dates: "January and February 2027". Place: "San Diego".
+- Metadata: `Primary phrase in San Diego | Ellie Coburn`; descriptions are one natural
+  sentence of 140–160 characters.
+
+## 10. Approved biography (About section)
+
+Heading: **Ellie Coburn, M.Ed.** (set in the wordmark style). Preserve this wording.
+
+> I am a San Diego-based postpartum doula, early childhood educator, and family care
+> professional with nearly a decade of experience supporting children and families
+> across a variety of personal and professional settings.
+>
+> My background is informed by a master's degree in Early Childhood Education, a
+> bachelor's degree in Biocultural Anthropology, and extensive hands-on experience in
+> newborn care, foster parenting, private childcare, and the ownership and administration
+> of an early childhood program.
+>
+> Throughout my career, I have developed a particular interest in whole-family care and
+> the relationship between child development, parental wellbeing, and the functioning of
+> the household.
+>
+> My practice brings together specialized postpartum and infant care with professional
+> housekeeping, home organization, meal preparation, and household management. This
+> breadth of experience allows me to provide continuity of support as the needs of a
+> family evolve.
+>
+> I approach my work with a high degree of discretion, attention to detail, and respect
+> for the individual preferences, routines, and values of every household I serve.
+
+No closing quotation, sentimental conclusion, badges or statistics beneath it. Full
+credentials sit behind the "Education & Professional Experience" disclosure.
+
+## 11. Automated email
+
+Subject "Thank you for your inquiry". Greets by first name, thanks the family, confirms
+receipt, says Ellie will be in touch, and signs off:
+
+```
+Warmly,
+Ellie Coburn, M.Ed.
+In Service of Family Life
+San Diego, California
+```
+
+Never repeat what the family submitted, never promise a response time, and never send
+real email during development.
+
+## 12. Before publishing any copy
+
+1. Would an experienced professional say this to a prospective client on the phone?
+2. Is there a concrete noun in every sentence?
+3. Does it repeat something the page already says?
+4. Could another provider paste it onto their site unchanged? Then make it specific.
+5. Is every fact on the verified lists above, or confirmed by Ellie?

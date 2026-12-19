@@ -246,10 +246,10 @@ export function SiteHeader({
           </ul>
           <div className="submenu__more">
             <Link href="/#arrangements" className="link" onClick={closeAll}>
-              Ways to work together
+              Ways to Work Together
             </Link>
             <Link href="/#services" className="link" onClick={closeAll}>
-              All services
+              All Services
             </Link>
           </div>
         </div>
@@ -285,7 +285,7 @@ export function SiteHeader({
                 ))}
                 <li>
                   <Link href="/#arrangements" onClick={closeAll}>
-                    Ways to work together
+                    Ways to Work Together
                   </Link>
                 </li>
               </ul>
@@ -300,7 +300,7 @@ export function SiteHeader({
           </ul>
           <div className="mobile-panel__actions">
             <Link href="/inquire" className="btn btn--primary" onClick={closeAll}>
-              Get in touch
+              Contact Ellie
             </Link>
             {smsHref && (
               <a href={smsHref} className="link">

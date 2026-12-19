@@ -4,26 +4,26 @@
  */
 export const seo = {
   home: {
-    title: "Ellie Coburn | Family Care & Household Services in San Diego",
+    title: "Ellie Coburn, M.Ed. | Postpartum Care, Childcare & Household Services in San Diego",
     description:
-      "Personalized postpartum care, private childcare, housekeeping, home organization, meal preparation, and family concierge services in San Diego.",
+      "Postpartum care, private childcare, housekeeping, home organization, meal preparation, and family concierge services in San Diego from Ellie Coburn, M.Ed.",
   },
   investment: {
-    title: "Rates for Family Care in San Diego | Ellie Coburn",
+    title: "Service Rates for Family Care in San Diego | Ellie Coburn",
     description:
       "Hourly rates for daytime and overnight support blocks, minimum booking times, and discounts for prepaying 20, 40 or 65 hours of family care in San Diego.",
   },
   inquire: {
-    title: "Inquire | Ellie Coburn, San Diego Family Care",
+    title: "Service Inquiries | Ellie Coburn, San Diego Family Care",
     description:
-      "Tell me a little about your family and the support you have in mind: postpartum, childcare, housekeeping, organization, meals or family concierge.",
+      "Inquire about availability and rates for postpartum care, childcare, housekeeping, home organization, meal preparation, or concierge services in San Diego.",
   },
-  privacy: { title: "Privacy | Ellie Coburn", description: "How inquiry information is collected, used and kept." },
+  privacy: { title: "Privacy | Ellie Coburn", description: "How information shared through the inquiry form is collected, used, and kept." },
   terms: {
     title: "Terms & Professional Scope | Ellie Coburn",
-    description: "How inquiries, arrangements, pricing and the scope of care work.",
+    description: "How inquiries, arrangements, pricing, and the scope of services work.",
   },
-  thankYou: { title: "Thank you | Ellie Coburn", description: "Your inquiry has been received." },
+  thankYou: { title: "Thank You | Ellie Coburn", description: "Your inquiry has been received." },
   /** Static social preview image in /public. */
   ogImage: { url: "/og.png", width: 1200, height: 630, alt: "Ellie Coburn, In Service of Family Life" },
 };
