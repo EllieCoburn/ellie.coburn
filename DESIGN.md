@@ -156,8 +156,9 @@ cropped, at one shared height. From 1200px the height is set from the row's widt
 all four fit; below that the row is 400px (480px from 768px) tall and scrolls sideways
 with snap points, bleeding to the screen edge so the next photograph shows. The row is a
 focusable, labelled region for keyboard scrolling. Square corners, no captions, no
-motion. Beneath the row, Ellie's three-paragraph personal note in body size, aligned
-with the biography column (cols 7–12) on desktop, followed by "Inquire About Services"
+motion. Beneath the row, Ellie's three-paragraph personal note in body size, starting at
+the left margin under the first photograph, at most 40em wide (not pushed to the right
+column, which left an empty half-page beside it; Ellie, 2026-12-20), followed by "Inquire About Services"
 (Ellie placed the qualifications above the note, 2026-12-20). (Ellie rejected a hover
 accordion that showed partial photographs, 2026-12-20.)
 
