@@ -138,6 +138,8 @@ explicit authorization.
   (Investment), `/questions`, `/inquire`, `/thank-you`, `/privacy`, `/terms`.
 - Placeholder photographs: `SHOW_PHOTO_PLACEHOLDERS` in `src/content/photography.ts`
   (temporary, at Ellie's request). Replace them or switch it off before launch.
+  Stock preview photographs (`stockPreview`, Pexels) render only on Vercel preview
+  deployments or with `STOCK_PREVIEW=1`, never on production.
 - Fonts are self-hosted from `src/fonts/` via `next/font/local`.
 
 ## Commands

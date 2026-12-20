@@ -29,6 +29,14 @@ tonal placeholder blocks while `SHOW_PHOTO_PLACEHOLDERS` is true in
 approved photograph fills its slot. Before launch, fill the remaining slots or set the
 switch to false, and the layouts fall back to their typographic compositions.
 
+## Stock preview photographs (preview deployments only)
+
+At Ellie's request (2026-12-20), nine free Pexels photographs stand in for the empty
+homepage hero and gallery slots on Vercel preview deployments, so the design can be
+judged with real images. They never appear on production. Source pages are recorded
+in `stockPreview` in `src/content/photography.ts`. They also show the kind of
+photograph each slot wants (the shot list below still applies to Ellie's own).
+
 ## How to add one
 
 1. Export a JPEG (sRGB, quality ~82) at the size in the table below. Next.js creates

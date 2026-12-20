@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { SHOW_PHOTO_PLACEHOLDERS, getPhoto, hasPicture, photos } from "@/content/photography";
+import { SHOW_PHOTO_PLACEHOLDERS, getPhoto, getStockPreview, hasPicture, photos } from "@/content/photography";
 
 /**
  * Renders an approved photograph from the manifest, or nothing. Callers check
@@ -25,7 +25,8 @@ export function Photo({
   /** Empty alt text, for a photograph inside a link already named by its text. */
   decorative?: boolean;
 }) {
-  const photo = getPhoto(id);
+  // Preview deployments only: a stock photograph in an empty slot (photography.ts).
+  const photo = getPhoto(id) ?? getStockPreview(id);
   if (!photo) {
     // Temporary placeholder (photography.ts, SHOW_PHOTO_PLACEHOLDERS): a plain tonal
     // block at the slot's ratio, hidden from assistive technology.

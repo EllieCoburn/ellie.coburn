@@ -159,6 +159,52 @@ export const photos: PhotoSlot[] = [
  */
 export const SHOW_PHOTO_PLACEHOLDERS = true;
 
+/**
+ * Stock preview photographs (Ellie's decision, 2026-12-20: "preview only"). Free
+ * Pexels photographs (pexels.com/license) stand in for empty homepage slots so the
+ * design can be judged with real images. They render ONLY on Vercel preview
+ * deployments, or locally with STOCK_PREVIEW=1. Never on production
+ * (VERCEL_ENV=production) or any other build, so they can't reach the launched site,
+ * and DESIGN.md §14 (no stock photography) still holds there. Each disappears as soon
+ * as an approved photograph fills its slot. People shown are Pexels models, never
+ * presented as Ellie or her clients; no names or captions.
+ */
+export const STOCK_PREVIEW_ENABLED =
+  process.env.VERCEL_ENV === "preview" || process.env.STOCK_PREVIEW === "1";
+
+interface StockPhoto {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  focal?: string;
+  /** The Pexels page the photograph came from. */
+  source: string;
+}
+
+const stock = (slot: string, id: number, width: number, height: number, alt: string, focal?: string): [string, StockPhoto] => [
+  slot,
+  { src: `/images/stock/${slot.replace(/-card$/, "")}-pexels-${id}.jpg`, width, height, alt, focal, source: `https://www.pexels.com/photo/${id}/` },
+];
+
+export const stockPreview: Record<string, StockPhoto> = Object.fromEntries([
+  stock("hero", 34483129, 2000, 2667, "Morning sunlight across a white kitchen counter with a coffee maker and sink", "50% 55%"),
+  stock("postpartum-card", 30012172, 1400, 2100, "A sleeping newborn swaddled in an ochre wrap in a woven basket"),
+  stock("childhood-card", 3933255, 1400, 2100, "A toddler sitting on the floor playing with wooden blocks", "50% 60%"),
+  stock("housekeeping-card", 5858237, 1400, 2100, "White bed linens and pillows in soft daylight"),
+  stock("organization-card", 8581052, 1400, 933, "Woven storage baskets on a white shelf", "30% 50%"),
+  stock("nourishment-card", 8580742, 1400, 2100, "Glass jars of grains and pasta arranged on pantry shelves"),
+  stock("concierge-card", 9185832, 1400, 2100, "Hands packing folded clothes into a suitcase"),
+  stock("consultation-card", 34250126, 1400, 2101, "Children's books stacked on a wooden bookshelf"),
+  stock("end-of-life-card", 9107394, 1400, 1050, "An old sepia photograph resting on handwritten letters", "62% 50%"),
+]);
+
+/** A stock preview photograph for an empty slot, only where previews are enabled. */
+export function getStockPreview(id: string | undefined): StockPhoto | null {
+  if (!id || !STOCK_PREVIEW_ENABLED || getPhoto(id)) return null;
+  return stockPreview[id] ?? null;
+}
+
 export type ApprovedPhoto = PhotoSlot & { src: string };
 
 /** Returns the photo only if it has a file, approved permission and alt text. */
@@ -171,5 +217,5 @@ export function getPhoto(id: string | undefined): ApprovedPhoto | null {
 
 /** True when the slot will show something: an approved photograph or a placeholder. */
 export function hasPicture(id: string | undefined): boolean {
-  return !!getPhoto(id) || (!!id && SHOW_PHOTO_PLACEHOLDERS && photos.some((x) => x.id === id));
+  return !!getPhoto(id) || !!getStockPreview(id) || (!!id && SHOW_PHOTO_PLACEHOLDERS && photos.some((x) => x.id === id));
 }

@@ -254,6 +254,13 @@ top with links, inline text prefixed "Error:" for screen readers, `aria-invalid`
   the service gallery on the homepage and /services. Service pages keep their
   typographic compositions. Replace them with Ellie's photographs, or turn the switch
   off, before launch.
+- **Stock preview photographs (Ellie's decision, 2026-12-20: "preview only").** Nine
+  free Pexels photographs fill the homepage hero and the eight gallery slots
+  (`stockPreview` in `photography.ts`, files in `public/images/stock/`). They render
+  only on Vercel preview deployments or locally with `STOCK_PREVIEW=1`, never on
+  production or any other build, so §14's ban on stock photography still holds for the
+  launched site. Each gives way to an approved photograph in its slot. No people in them
+  are presented as Ellie or her clients.
 - With placeholders off, a missing photograph changes the composition; nothing is
   drawn in its place, and no paragraphs are added to compensate.
 - Approved photographs today: Ellie's portrait (homepage About and /about) and four
