@@ -32,7 +32,7 @@ describe("email templates", () => {
     expect(subject).not.toMatch(/end|life|bereave|consult/i);
     expect(text).toContain("Legacy preservation");
     expect(text).toContain("The next few weeks");
-    expect(text).toContain("Childcare and educational placement");
+    expect(text).toContain("Nanny, childcare, and school placement");
   });
 
   it("escapes submitted text in HTML", () => {

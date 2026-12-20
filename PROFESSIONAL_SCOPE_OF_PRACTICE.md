@@ -65,7 +65,10 @@ Experience statements use only the verified list in EDITORIAL_GUIDELINES.md §2.
   nonclinical.
 - **Outstanding decisions:** none.
 
-### 02 Infancy & Childhood (Status A)
+### 02 Infancy & Childhood (not offered since 2026-12-20)
+
+Ellie: "i dont offer it i have decided." The page and its rate are unpublished; the
+section below is kept for the record.
 
 - **Description:** private infant and childcare in the family's home.
 - **Experience:** private infant and childhood care; ownership and administration of
@@ -133,7 +136,11 @@ Experience statements use only the verified list in EDITORIAL_GUIDELINES.md §2.
 ### 07 Consultation (Status A, added 2026-12-19)
 
 - **Description:** private educational consultations on infant care, early childhood
-  development, parent education, childcare and preschool research, home and learning
+  development, parent education, nanny and private childcare placement (added
+  2026-12-20; advice only: defining needs, job descriptions, where to search, interview
+  and trial-day preparation, reference-check guidance; the family searches, interviews,
+  hires and employs; no recruiting or presenting candidates, background checks or
+  guarantees), childcare and preschool research, home and learning
   environments, family transitions and travel preparation.
 - **Experience:** M.Ed. in Early Childhood Education; B.S. in Biocultural Anthropology;
   ownership and administration of an early childhood programs; Positive Discipline parent
@@ -181,7 +188,7 @@ Navigation title "End of Life". Ellie is never described as an end-of-life doula
 doula, death midwife, grief counselor, or hospice or palliative care professional.
 
 - **Description:** practical, nonmedical support for the *household* during serious
-  illness and after a death: household assistance, childcare for other children, meal
+  illness and after a death: household assistance, meal
   preparation, memorial preparation, legacy preservation, organizing belongings at an
   authorized person's direction, resource research, and educational resources for
   parents supporting children through loss.

@@ -19,14 +19,14 @@ export const faqGroups: FaqGroup[] = [
         id: "need-baby",
         question: "Do I need to have a newborn to request services?",
         answer:
-          "No. Consultations, childcare, housekeeping, organization, meal preparation, family concierge services, and end-of-life and bereavement support are all available independently of postpartum care.",
+          "No. Consultations, housekeeping, organization, meal preparation, family concierge services, and end-of-life and bereavement support are all available independently of postpartum care.",
         published: true,
       },
       {
         id: "more-than-one",
         question: "Can I combine different services?",
         answer:
-          "Where appropriate, multiple services can be incorporated into an individualized arrangement. We'll establish your priorities, the anticipated time required, and the associated investment in advance. When childcare is part of a visit, the children in my care always come first.",
+          "Where appropriate, multiple services can be incorporated into an individualized arrangement. We'll establish your priorities, the anticipated time required, and the associated investment in advance.",
         published: true,
       },
       {
@@ -127,14 +127,13 @@ export const faqGroups: FaqGroup[] = [
         id: "inv-combine",
         question: "Can I combine services in a single visit?",
         answer:
-          "Yes, where it makes sense. We'll agree on your priorities and the time each part needs before the visit. When childcare is part of a visit, the children in my care always come first.",
+          "Yes, where it makes sense. We'll agree on your priorities and the time each part needs before the visit.",
         published: true,
       },
       {
         id: "inv-overnight-weekend",
-        question: "Do you offer overnight and weekend care?",
-        answer:
-          "Overnight care is available for newborn and postpartum care and for childcare, though not for household services. Childcare can also include evenings and weekends.",
+        question: "Do you offer overnight care?",
+        answer: "Overnight care is available for newborn and postpartum care, though not for household services.",
         published: true,
       },
       {
@@ -201,7 +200,7 @@ export const faqGroups: FaqGroup[] = [
         id: "siblings",
         question: "Do you care for older siblings?",
         answer:
-          "Yes. Sibling care and adjustment support are part of postpartum care, and I also provide childcare for older children as a separate service.",
+          "Yes, as part of postpartum care. Sibling care and adjustment support help older children settle in while you rest or spend time with the baby. I don't offer childcare as a separate service.",
         published: true,
       },
       {
@@ -214,6 +213,7 @@ export const faqGroups: FaqGroup[] = [
     ],
   },
   {
+    // Infancy & Childhood is no longer offered (Ellie, 2026-12-20); kept unpublished.
     id: "childcare",
     title: "Infancy & Childhood",
     items: [
@@ -418,7 +418,7 @@ export const faqGroups: FaqGroup[] = [
         id: "consultation-types",
         question: "What types of consultations do you offer?",
         answer:
-          "My consultations cover infant care, early childhood development, parent education, childcare selection, household organization, and practical preparation for family transitions.",
+          "My consultations cover infant care, early childhood development, parent education, nanny and childcare placement, school selection, household organization, and practical preparation for family transitions.",
         published: true,
       },
       {
@@ -457,6 +457,15 @@ export const faqGroups: FaqGroup[] = [
         published: true,
       },
       {
+        // Ellie, 2026-12-20: "i wont provide childcare but i will help you find a great
+        // childcare match for you".
+        id: "consultation-placement",
+        question: "Can you help us find a nanny?",
+        answer:
+          "Yes. I help families define what they need, write a clear job description, decide where to search, prepare for interviews, and plan a trial day. You make the hiring decision and remain the employer. I don't recruit or present candidates, run background checks, or guarantee a match, and I don't provide childcare myself.",
+        published: true,
+      },
+      {
         id: "consultation-programs",
         question: "Can you help us choose a childcare program or school?",
         answer:
@@ -491,7 +500,7 @@ export const faqGroups: FaqGroup[] = [
         id: "before-loss",
         question: "Can you provide support before a loved one passes away?",
         answer:
-          "Yes. Families may arrange household assistance, childcare, legacy projects, and practical family preparation during a loved one's illness.",
+          "Yes. Families may arrange household assistance, legacy projects, and practical family preparation during a loved one's illness.",
         published: true,
       },
       {

@@ -275,3 +275,19 @@ signature with "San Diego, California". Notification labels aligned with the for
     - **Photographs (2026-12-20):** your portrait was replaced beside every note, at
       your request, by a preview-only stock photograph. On the live site the notes are
       text-only until you supply photographs for them.
+13. **Infancy & Childhood removed (2026-12-20).** You no longer provide childcare. The
+    page, its $50 rate and card, its questions and the childcare fields on the inquiry
+    form are unpublished or removed; Investment now has eight cards in two rows of four.
+    Consultation gains "Nanny & Private Childcare Placement" (in a new "Finding
+    Childcare" section with the program and preschool research) and the question "Can
+    you help us find a nanny?". Please confirm:
+    - Your **biography** still says "private childcare" twice (your exact wording,
+      unchanged): "newborn and infant care, private childcare, household management"
+      and "postpartum support, private childcare, parent education". Change them?
+    - **Postpartum** still includes sibling care and adjustment support for older
+      children during postpartum visits. Keep?
+    - The word **"placement"**: the copy says you advise and the family hires; you don't
+      recruit, present candidates or run background checks. See the checklist item.
+    - Your photograph with your child (the old Infancy & Childhood card) is no longer
+      shown anywhere. The homepage gallery has seven entries (a row of four and a row of
+      three).

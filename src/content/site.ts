@@ -12,7 +12,7 @@ export const site = {
   /** Shown in emails and signatures. */
   signature: "Ellie Coburn, M.Ed., PCD(DONA)",
   professionalIdentity:
-    "A San Diego-based postpartum doula, early childhood educator, and family care professional providing postpartum care, childcare, housekeeping, home organization, meal preparation, and family concierge services.",
+    "A San Diego-based postpartum doula, early childhood educator, and family care professional providing postpartum care, family consultation, housekeeping, home organization, meal preparation, and family concierge services.",
   /** Public URL. Set NEXT_PUBLIC_SITE_URL in the environment; this is the fallback. */
   url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
   /** First year of the practice for the copyright line. null = current year only. */

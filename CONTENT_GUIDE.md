@@ -35,7 +35,7 @@ service copy). Headings and buttons use Title Case; body text and lists use sent
 
 ## 2. Services (`services.ts`)
 
-Eight services in fixed order. Fields:
+Seven published services in fixed order (Infancy & Childhood unpublished since 2026-12-20). Fields:
 
 - `name` (the homepage collection, form and related links; fixed), optional `navName`
   (header, menus and footer when shorter, e.g. "End of Life"), optional `title` (the page heading
@@ -105,15 +105,14 @@ Starting rates (approved by Ellie 2026-12-20, replacing the 2026-12-19 rates), p
 |---|---|---|
 | Postpartum Doula Care (daytime) | $55 per hour | 90 minutes |
 | Overnight Newborn Care | $60 per hour | 4 hours |
-| Infancy & Childhood (daytime) | $50 per hour | 90 minutes |
 | Housekeeping | $50 per hour | 90 minutes |
 | Home Organization | $65 per hour | 90 minutes |
 | Kitchen & Pantry | $50 per hour | 90 minutes |
 | Family Concierge | $50 per hour | 90 minutes |
 | Parent Consultation | $125 per session | none stated |
 
-End-of-Life & Bereavement Support has no rate: it is estimated individually. Overnight
-childcare has no rate until Ellie confirms one. Photography ($650 per session) is in
+End-of-Life & Bereavement Support has no rate: it is estimated individually. Childcare
+is no longer offered (2026-12-20) and has no rate. Photography ($650 per session) is in
 `unpublishedOfferings` and never rendered.
 
 **Prepaid arrangements (PRIVATE):** 5% off for 20 hours, 10% off for 40 hours, 15% off

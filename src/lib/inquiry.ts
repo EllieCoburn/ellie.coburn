@@ -9,7 +9,6 @@
 
 export const SERVICE_CHOICES = [
   "postpartum",
-  "infancy-childhood",
   "housekeeping",
   "organization",
   "kitchen-pantry",
@@ -54,7 +53,7 @@ export const CONSULT_TOPIC_LABELS: Record<(typeof CONSULT_TOPICS)[number], strin
   sleep: "Infant sleep and routines",
   development: "Early childhood development",
   "parent-education": "Parent education",
-  placement: "Childcare and educational placement",
+  placement: "Nanny, childcare, and school placement",
   environments: "Home and learning environments",
   transitions: "Family transitions",
   travel: "Travel preparation",
@@ -108,7 +107,6 @@ export const SUPPORT_LABELS: Record<(typeof SUPPORT_TYPES)[number], string> = {
 
 export const CHOICE_LABELS: Record<ServiceChoice, string> = {
   postpartum: "Postpartum",
-  "infancy-childhood": "Infancy & Childhood",
   housekeeping: "Housekeeping",
   organization: "Organization",
   "kitchen-pantry": "Kitchen & Pantry",
@@ -134,10 +132,6 @@ export const LIMITS = {
   // postpartum
   ppDueOrAge: 80,
   ppFrequency: 160,
-  // childcare
-  ccChildren: 12,
-  ccAges: 160,
-  ccArrangement: 300,
   // housekeeping
   hkHomeSize: 80,
   hkBedrooms: 12,
@@ -194,7 +188,6 @@ export interface ValidationOptions {
 /** Which conditional text fields belong to which service. */
 const CONDITIONAL: Record<string, TextField[]> = {
   postpartum: ["ppDueOrAge", "ppFrequency"],
-  "infancy-childhood": ["ccChildren", "ccAges", "ccArrangement"],
   housekeeping: ["hkHomeSize", "hkBedrooms", "hkBathrooms", "hkPriorities"],
   organization: ["orSpaces", "orGoals", "orTransition"],
   "kitchen-pantry": ["nuHousehold", "nuMeals", "nuFrequency", "nuPreferences"],
@@ -273,7 +266,7 @@ export function validateInquiry(input: InquiryInput, options: ValidationOptions)
     errors.phone = "Please add a phone number, or choose email as your preferred contact method.";
   }
 
-  for (const key of ["ccChildren", "hkBedrooms", "hkBathrooms", "nuHousehold"] as const) {
+  for (const key of ["hkBedrooms", "hkBathrooms", "nuHousehold"] as const) {
     const v = t[key];
     if (v && !NUMBERISH_RE.test(v)) errors[key] = "Please enter a number.";
   }

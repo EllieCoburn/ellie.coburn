@@ -115,7 +115,7 @@ secondary pages (§7.6–§7.8, §7.5, /inquire).
    full height of the first screen; 3:2 on tablets; square and edge to edge beneath
    the text on phones. No credentials panel, caption or second button. Without a
    photograph the statement stands alone. The portrait is **not** reused here.
-2. **Services.** The heading "Services" and the photographic gallery: eight entries,
+2. **Services.** The heading "Services" and the photographic gallery: seven entries (eight until childcare was removed, 2026-12-20; the last row of four holds three),
    each one 4:5 photograph, the service name and a small arrow, nothing else. The
    whole entry is one link. Four columns from 1024px, two below (square crops from
    600–1023px so the gallery stays short). No summaries, lists, rules, buttons, boxes,
@@ -233,9 +233,10 @@ discretion. Pricing is easy to find and read, and never visually dominant.
      paragraph and "All services begin with a complimentary conversation." in weight 560.
      Compact, so the first row of cards is in view on a laptop. No hairline before the
      cards.
-  2. **Service cards:** nine, one per service in service order, with Overnight Newborn
+  2. **Service cards:** eight, one per service in service order, with Overnight Newborn
      Care after Postpartum and End-of-Life & Bereavement Support last ("Arranged
-     individually" in place of a figure, linking to the inquiry form): three columns from 1024px, two from 768px, one below. Each card
+     individually" in place of a figure, linking to the inquiry form): four columns from
+     1200px, two from 768px, one below, so every row is full. Each card
      is `--warm` on the paper page, with a 1px `--line` edge, the 4px radius, no
      shadow. Inside, in order: the name (card size, weight 560, sans), "Starting at"
      (label size, muted), the figure (subsection size, weight 420, tabular) with
@@ -306,7 +307,7 @@ section only.
 - **Header:** wordmark left; About (/about) · Services (submenu) · Investment (only with
   published rates) · Inquire (small secondary button). Nothing else in primary
   navigation. Hides on scroll down, returns on scroll up.
-- **Services submenu:** the eight services (menu names, so "End of Life") with summaries
+- **Services submenu:** the seven services (menu names, so "End of Life") with summaries
   in four columns, then "All Services" (/services). Click/Enter/Space to open, Esc and outside click to
   close.
 - **Mobile menu (<1024):** "Menu"/"Close" toggle; full-height panel below the header,
@@ -341,7 +342,7 @@ top with links, inline text prefixed "Error:" for screen readers, `aria-invalid`
   typographic compositions. Replace them with Ellie's photographs, or turn the switch
   off, before launch.
 - **Stock preview photographs (Ellie's decision, 2026-12-20: "preview only").** Nine
-  free Pexels photographs fill the homepage hero and the eight gallery slots
+  free Pexels photographs fill the homepage hero and the gallery slots
   (`stockPreview` in `photography.ts`, files in `public/images/stock/`). They render
   only on Vercel preview deployments or locally with `STOCK_PREVIEW=1`, never on
   production or any other build, so §14's ban on stock photography still holds for the
@@ -361,8 +362,9 @@ top with links, inline text prefixed "Error:" for screen readers, `aria-invalid`
   a crop of Ellie's bath photograph chosen by her, 2026-12-20; at her request it no longer
   appears in the /about row), Ellie's portrait
   (homepage About and /about), six
-  family photographs (the /about photograph row only) Ellie with her own child in the
-  Infancy & Childhood gallery entry, and a client family's photograph
+  family photographs (the /about photograph row only), Ellie with her own child (the
+  former Infancy & Childhood gallery entry, unused since that service was removed on
+  2026-12-20), and a client family's photograph
   in the Postpartum gallery entry (homepage and /services; written permission confirmed
   by Ellie, 2026-12-20). It appears on the live site; the other gallery entries are
   still preview-only stock.

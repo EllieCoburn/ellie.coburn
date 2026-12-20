@@ -85,12 +85,6 @@ export function buildSections(input: InquiryInput): Section[] {
       ["Postpartum: daytime or overnight", input.ppTiming ? TIMING[input.ppTiming] : undefined],
       ["Postpartum: frequency", t("ppFrequency")],
     );
-  if (has("infancy-childhood"))
-    details.push(
-      ["Childcare: number of children", t("ccChildren")],
-      ["Childcare: ages", t("ccAges")],
-      ["Childcare: arrangement", t("ccArrangement")],
-    );
   if (has("housekeeping"))
     details.push(
       ["Housekeeping: home size", t("hkHomeSize")],

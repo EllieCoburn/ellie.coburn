@@ -79,7 +79,7 @@ placement or disclose details about Ellie's children, clients or family circumst
 beyond what her biography says. Don't repeat the adoption or NICU details outside the
 biography and its lists.
 
-## 3. The eight services
+## 3. The seven services
 
 Equal in importance, always in this order. Menu names are fixed; page titles may be more
 descriptive. The homepage collection, form and related links use the collection name.
@@ -87,7 +87,6 @@ descriptive. The homepage collection, form and related links use the collection 
 | Menu name | Page title | Subtitle |
 |---|---|---|
 | Postpartum | Postpartum Care | |
-| Infancy & Childhood | Infancy & Childhood | |
 | Housekeeping | Housekeeping | |
 | Organization | Home Organization | |
 | Kitchen & Pantry | Kitchen & Pantry | Meal Planning & In-Home Preparation |
@@ -96,7 +95,10 @@ descriptive. The homepage collection, form and related links use the collection 
 | End of Life | End-of-Life & Bereavement Support | |
 
 The collection name for End of Life is "End-of-Life & Bereavement Support".
-Birth doula services are not offered publicly.
+Birth doula services are not offered publicly. Infancy & Childhood (childcare) is no
+longer offered (Ellie, 2026-12-20); its page is unpublished. Consultation includes
+nanny and private childcare placement as advice: never imply Ellie recruits, screens,
+employs or guarantees caregivers, or that she provides childcare herself.
 
 **Consultation** is educational and informational. Say "consultation", "parent
 education", "educational guidance", "written recommendations". Never "sleep
@@ -199,7 +201,7 @@ Read Full Biography · Inquire (the header button) · Return to the Homepage
 
 Never: Book Now · Buy a Package · Purchase Hours · Get a Quote.
 
-Service-specific: Inquire About Postpartum Care · Inquire About Childcare ·
+Service-specific: Inquire About Postpartum Care ·
 Inquire About Housekeeping · Inquire About Organization ·
 Inquire About Meal Preparation · Inquire About Family Concierge Services ·
 Inquire About a Consultation · Inquire About Support (End-of-Life & Bereavement Support).

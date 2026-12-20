@@ -15,13 +15,16 @@ private-client inquiries (booking throughout 2027) and to establish a
 lasting personal professional identity.
 
 - **Wordmark:** Ellie Coburn. **Descriptor:** In Service of Family Life.
-- **Eight services, equal in importance, always in this order:**
-  01 Postpartum · 02 Infancy & Childhood · 03 Housekeeping · 04 Organization ·
+- **Seven services, equal in importance, always in this order:**
+  01 Postpartum · 03 Housekeeping · 04 Organization ·
   05 Kitchen & Pantry · 06 Family Concierge · 07 Consultation · 08 End of Life
   (End-of-Life & Bereavement Support). The numbers are sort keys; services are never
-  numbered publicly.
+  numbered publicly. 02 Infancy & Childhood is unpublished: Ellie no longer provides
+  childcare (2026-12-20). Consultation includes nanny and private childcare placement as
+  advice only: the family searches, interviews and hires; Ellie never recruits or
+  presents candidates, runs background checks or guarantees a match.
 - **Positioning:** an experienced, educated, highly capable professional who provides a
-  broad range of services in the home. All eight services are presented as professional
+  broad range of services in the home. All seven services are presented as professional
   offerings of equal standing (EDITORIAL_GUIDELINES.md §1). She is not primarily a birth
   doula, babysitter, nanny, cleaning company, professional organizer, virtual assistant
   or lifestyle coach.
@@ -142,7 +145,7 @@ explicit authorization.
   (temporary, at Ellie's request). Replace them or switch it off before launch.
   Stock preview photographs (`stockPreview`, Pexels) render only on Vercel preview
   deployments or with `STOCK_PREVIEW=1`, never on production. The same applies to the
-  photograph rows on the eight service pages (`serviceStockRows`) and the photographs
+  photograph rows on the seven service pages (`serviceStockRows`) and the photographs
   beside each "A Note from Ellie" (`note-{service}` in `stockPreview`).
 - Fonts are self-hosted from `src/fonts/` via `next/font/local`.
 

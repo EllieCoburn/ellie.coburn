@@ -16,10 +16,11 @@ import { testimonials, hasKindWords } from "@/content/testimonials";
 import { contact, publicContact } from "@/content/contact";
 
 describe("content guardrails", () => {
-  it("publishes the eight services in order and keeps birth support unpublished", () => {
-    expect(publishedServices.map((s) => s.number)).toEqual(["01", "02", "03", "04", "05", "06", "07", "08"]);
-    expect(publishedServices.slice(6).map((s) => s.slug)).toEqual(["consultation", "end-of-life-bereavement"]);
+  it("publishes the seven services in order and keeps birth support and childcare unpublished", () => {
+    expect(publishedServices.map((s) => s.number)).toEqual(["01", "03", "04", "05", "06", "07", "08"]);
+    expect(publishedServices.slice(5).map((s) => s.slug)).toEqual(["consultation", "end-of-life-bereavement"]);
     expect(services.find((s) => s.slug === "birth-support")?.published).toBe(false);
+    expect(services.find((s) => s.slug === "infancy-childhood")?.published).toBe(false);
   });
 
   it("uses Ellie's titles, calls to action and scope statements for the two new services", () => {
@@ -94,7 +95,6 @@ describe("content guardrails", () => {
     expect(publishedRates().map((r) => [r.id, r.amount, r.unit])).toEqual([
       ["postpartum", 55, "hour"],
       ["overnight", 60, "hour"],
-      ["childcare", 50, "hour"],
       ["housekeeping", 50, "hour"],
       ["organization", 65, "hour"],
       ["kitchen-pantry", 50, "hour"],
@@ -143,7 +143,6 @@ describe("content guardrails", () => {
     expect(cards.map((c) => (c.price ? `${c.title} ${c.price.amount}/${c.price.unit}` : `${c.title} ${c.priceText}`))).toEqual([
       "Postpartum Doula Care $55/hour",
       "Overnight Newborn Care $60/hour",
-      "Infancy & Childhood $50/hour",
       "Housekeeping $50/hour",
       "Home Organization $65/hour",
       "Kitchen & Pantry $50/hour",

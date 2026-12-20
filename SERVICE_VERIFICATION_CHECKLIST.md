@@ -31,6 +31,12 @@ Created 2026-12-19. Nothing has been confirmed yet.
       obligations (payroll, workers' compensation). Evidence:
 - [ ] Business registration and any San Diego business tax certificate. Evidence:
 
+- [ ] **Nanny and private childcare placement (added 2026-12-20).** Confirm with a
+  California employment attorney that advice-only placement consultation (no
+  recruiting or presenting candidates, no fee from caregivers, no background checks)
+  is not a domestic-worker employment agency activity (Cal. Civ. Code §1812.5095 and
+  related rules), and whether the title "placement" is appropriate.
+
 ## Third parties
 
 - [ ] Deep-cleaning team: written arrangement, scope, payment and insurance. Never call

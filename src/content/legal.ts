@@ -106,7 +106,6 @@ export const terms = {
       heading: "Scope of Each Arrangement",
       paragraphs: [
         "The services described on this website indicate the scope of my practice; they aren't guaranteed inclusions. Scope, priorities, and time are agreed in advance with each family.",
-        "When childcare is combined with other services, the children in my care always come first.",
       ],
     },
     {

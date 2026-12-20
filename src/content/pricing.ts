@@ -4,7 +4,7 @@
  * browser except what a server component deliberately renders.
  *
  * Starting rates approved by Ellie on 2026-12-20 (they replace the 2026-12-19 rates):
- * postpartum doula care $55/hour, overnight newborn care $60/hour, childcare,
+ * postpartum doula care $55/hour, overnight newborn care $60/hour,
  * housekeeping, kitchen & pantry and family concierge $50/hour, home organization
  * $65/hour, parent consultation $125/session. Minimums (2026-12-19): 90 minutes by day,
  * 4 hours overnight. Prepaid arrangements: 5% off for 20 hours, 10% off for 40 hours,
@@ -45,14 +45,14 @@ export const supportBlocks: SupportBlock[] = [
     name: "Daytime support",
     minimumMinutes: 90,
     description:
-      "Postpartum care, childcare, housekeeping, home organization, meal preparation, and family concierge services during the day.",
+      "Postpartum care, housekeeping, home organization, meal preparation, and family concierge services during the day.",
     published: true,
   },
   {
     id: "overnight",
     name: "Overnight support",
     minimumMinutes: 240,
-    description: "Overnight newborn and postpartum care, and overnight childcare. Not offered for household services.",
+    description: "Overnight newborn and postpartum care. Not offered for household services.",
     published: true,
   },
 ];
@@ -83,8 +83,7 @@ export type PriceUnit = "hour" | "session";
  * service page ("Daytime Postpartum Care"); `block` gives its minimum. Services with no
  * rate here (end-of-life and bereavement support) show their own estimate paragraph.
  *
- * Overnight childcare had the overnight rate until 2026-12-20; Ellie's approved list
- * names no overnight childcare rate, so none is shown until she confirms one.
+ * Childcare ($50/hour) was removed on 2026-12-20 when Ellie stopped offering it.
  */
 export interface Rate {
   id: string;
@@ -100,7 +99,6 @@ export interface Rate {
 export const rates: Rate[] = [
   { id: "postpartum", service: "postpartum", label: "Daytime Postpartum Care", amount: 55, unit: "hour", block: "daytime", published: true },
   { id: "overnight", service: "postpartum", label: "Overnight Newborn Care", amount: 60, unit: "hour", block: "overnight", published: true },
-  { id: "childcare", service: "infancy-childhood", label: "Childcare", amount: 50, unit: "hour", block: "daytime", published: true },
   { id: "housekeeping", service: "housekeeping", label: "Housekeeping", amount: 50, unit: "hour", block: "daytime", published: true },
   { id: "organization", service: "organization", label: "Home Organization", amount: 65, unit: "hour", block: "daytime", published: true },
   { id: "kitchen-pantry", service: "kitchen-pantry", label: "Kitchen & Pantry", amount: 50, unit: "hour", block: "daytime", published: true },
@@ -187,11 +185,6 @@ export const investmentCards: InvestmentCard[] = [
     description: "Experienced, consistent care for your baby through the night, so you can rest.",
   },
   {
-    rate: "childcare",
-    title: "Infancy & Childhood",
-    description: "Attentive care for infants and children, occasional or recurring, built around your family's routines.",
-  },
-  {
     rate: "housekeeping",
     title: "Housekeeping",
     description: "The everyday work of running a home, from laundry and linens to the tasks that keep getting pushed to tomorrow.",
@@ -214,7 +207,7 @@ export const investmentCards: InvestmentCard[] = [
   {
     rate: "consultation",
     title: "Parent Consultation",
-    description: "Dedicated time to talk through the questions, challenges, and transitions that come with raising children.",
+    description: "Dedicated time to talk through the questions and transitions of raising children, including finding the right nanny.",
   },
   {
     // No figure: arranged individually (Ellie, 2026-12-20: "integrate the bereavement

@@ -1,5 +1,5 @@
 /**
- * The eight services (and one unpublished service). Equal in standing, always in this order.
+ * The seven published services (and two unpublished ones). Equal in standing, always in this order.
  *
  * - `published: false` removes a service from navigation, routes, sitemap, metadata
  *   and structured data.
@@ -88,14 +88,16 @@ export const services: Service[] = [
     photos: { card: "postpartum-card", opening: "postpartum-opening" },
     faqGroup: "postpartum",
     ctaLabel: "Inquire About Postpartum Care",
-    related: ["kitchen-pantry", "housekeeping", "infancy-childhood"],
+    related: ["kitchen-pantry", "housekeeping", "consultation"],
   },
 
   {
     slug: "infancy-childhood",
     number: "02",
     name: "Infancy & Childhood",
-    published: true,
+    // Not offered (Ellie, 2026-12-20: "i dont offer it"). Nanny and private childcare
+    // placement is part of Consultation instead. Kept unpublished; never rendered.
+    published: false,
     summary: "Private childcare for infants and children, occasional or recurring, including evenings, weekends, and overnights.",
     highlights: ["Newborn and infant care", "Toddlers through school age", "Evening, weekend, and overnight care", "Event childcare"],
     seo: {
@@ -452,17 +454,17 @@ export const services: Service[] = [
     title: "Private Family Consultation & Parent Education",
     published: true,
     summary:
-      "Private educational consultations for parents and caregivers seeking guidance on infant care, early childhood development, childcare selection, and family organization.",
+      "Private educational consultations on infant care, early childhood development, nanny and private childcare placement, and family organization.",
     highlights: [
       "Newborn preparation",
       "Infant sleep and daily routines",
-      "Childcare and preschool research",
+      "Nanny and private childcare placement",
       "Written recommendations and resources",
     ],
     seo: {
       title: "Private Family Consultation & Parent Education in San Diego | Ellie Coburn",
       description:
-        "Educational consultations with Ellie Coburn, M.Ed., PCD(DONA), on infant care, early childhood development, childcare selection, and family organization.",
+        "Consultations with Ellie Coburn, M.Ed., PCD(DONA), on infant care, child development, nanny and childcare placement, and family organization.",
     },
     // Ellie's wording (2026-12-19). She offers consultations in the home and virtually
     // (confirmed 2026-12-19; answered in the FAQ). Virtual consultations are open to
@@ -545,7 +547,7 @@ export const services: Service[] = [
       {
         type: "groups",
         id: "parenting-and-family-planning",
-        heading: "Parenting, Childcare, and the Home",
+        heading: "Parenting and the Home",
         categories: [
           {
             title: "Parent Education",
@@ -566,27 +568,6 @@ export const services: Service[] = [
             ],
           },
           {
-            title: "Childcare & Educational Placement",
-            description:
-              "I provide individualized research and consultation to families evaluating childcare, preschool, and early educational programs. Recommendations take into consideration the child's age, family priorities, preferred educational philosophy, schedule, location, and anticipated investment.",
-            items: [
-              "Individualized childcare research",
-              "Preschool and early education research",
-              "Montessori program comparisons",
-              "Reggio Emilia program comparisons",
-              "Waldorf-informed program comparisons",
-              "Educational philosophy discussions",
-              "Childcare program comparison",
-              "Tuition and fee research",
-              "Application and waitlist planning",
-              "Tour preparation",
-              "Caregiver interview preparation",
-              "Transition planning",
-              "Personalized resource guides",
-              "Written program recommendations",
-            ],
-          },
-          {
             title: "Home & Learning Environments",
             description:
               "Consultations focused on the organization of children's spaces and the development of practical home environments that encourage accessibility, independence, play, and participation in everyday family life.",
@@ -603,6 +584,54 @@ export const services: Service[] = [
               "Child-accessible household systems",
               "Age-appropriate opportunities for independence",
               "Household organization for families with multiple children",
+            ],
+          },
+        ],
+      },
+      {
+        type: "groups",
+        id: "finding-childcare",
+        heading: "Finding Childcare",
+        categories: [
+          {
+            // Ellie, 2026-12-20: "i wont provide childcare but i will help you find a
+            // great childcare match for you". Consultation only: no employment,
+            // screening, background checks or guarantees (see the consultation FAQ).
+            title: "Nanny & Private Childcare Placement",
+            description:
+              "I help families find the right nanny or private childcare provider. Together we work out what your family needs, where to look, and how to evaluate the people you meet, so that the hiring decision you make is a well-informed one.",
+            items: [
+              "Defining your family's childcare needs",
+              "Nanny, nanny share, and babysitter options",
+              "Writing a clear job description",
+              "Where and how to search",
+              "Reviewing applications with you",
+              "Interview questions and preparation",
+              "Reference check guidance",
+              "Planning a paid trial day",
+              "Schedules, expectations, and household guidelines",
+              "Welcoming a new caregiver into your home",
+              "Caregiver transition planning",
+            ],
+          },
+          {
+            title: "Childcare Programs & Preschools",
+            description:
+              "I provide individualized research and consultation to families evaluating childcare, preschool, and early educational programs. Recommendations take into consideration the child's age, family priorities, preferred educational philosophy, schedule, location, and anticipated investment.",
+            items: [
+              "Individualized childcare research",
+              "Preschool and early education research",
+              "Montessori program comparisons",
+              "Reggio Emilia program comparisons",
+              "Waldorf-informed program comparisons",
+              "Educational philosophy discussions",
+              "Childcare program comparison",
+              "Tuition and fee research",
+              "Application and waitlist planning",
+              "Tour preparation",
+              "Transition planning",
+              "Personalized resource guides",
+              "Written program recommendations",
             ],
           },
         ],
@@ -677,7 +706,7 @@ export const services: Service[] = [
     ctaLabel: "Inquire About a Consultation",
     investmentText:
       "Additional research, written recommendations, and in-home services are arranged according to the scope of your inquiry, with an estimate provided in advance of our appointment.",
-    related: ["infancy-childhood", "postpartum", "organization"],
+    related: ["postpartum", "organization", "family-concierge"],
   },
 
   {
@@ -697,7 +726,7 @@ export const services: Service[] = [
     seo: {
       title: "End-of-Life & Bereavement Family Support in San Diego | Ellie Coburn",
       description:
-        "Practical household assistance, legacy preservation, childcare, and family support during serious illness and bereavement in San Diego.",
+        "Practical household assistance, legacy preservation, and family support for San Diego households during serious illness and in the period after a loss.",
     },
     // Ellie's wording (2026-12-19). Practical and nonmedical only: never describe Ellie
     // as an end-of-life or death doula, a grief counselor, or a hospice or palliative
@@ -705,7 +734,7 @@ export const services: Service[] = [
     intro: [
       "I offer practical, nonmedical support to families navigating serious illness, the anticipated death of a loved one, and the period following a loss.",
       "My background in caregiving, early childhood education, biocultural anthropology, and medical humanities informs my interest in the ways illness and bereavement affect individuals, children, and the broader household.",
-      "Services may include household assistance, family organization, legacy preservation, childcare, and educational resources for parents supporting children through loss.",
+      "Services may include household assistance, family organization, legacy preservation, and educational resources for parents supporting children through loss.",
       "The responsibilities of maintaining a household often continue throughout periods of illness and bereavement. My role is to assist with the practical responsibilities families would prefer to delegate, with discretion and respect for their personal, cultural, and spiritual preferences.",
     ],
     sections: [
@@ -726,7 +755,6 @@ export const services: Service[] = [
               "Grocery shopping for the household",
               "Meal preparation for family members",
               "Household errands",
-              "Childcare for other children in the household",
               "School and activity preparation",
               "Guest room preparation",
               "Household organization",
@@ -748,7 +776,6 @@ export const services: Service[] = [
               "Guest preparation",
               "Household hospitality",
               "Family scheduling",
-              "Childcare during gatherings",
               "Meal coordination",
               "Organizing correspondence",
               "Preparing acknowledgment cards",
@@ -765,7 +792,6 @@ export const services: Service[] = [
               "Grocery shopping",
               "Meal preparation",
               "Guest preparation",
-              "Childcare",
               "School and activity preparation",
               "Household administration",
               "Errands",

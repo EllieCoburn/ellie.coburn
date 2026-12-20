@@ -70,9 +70,11 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (min-width: 1024px) {
+/* Eight cards (2026-12-20, childcare removed): two full rows of four from 1200px,
+   four rows of two below, so no row is left short. */
+@media (min-width: 1200px) {
   .invest-cards {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 

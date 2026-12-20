@@ -6,7 +6,7 @@ export const seo = {
   home: {
     title: "San Diego Family Support Services",
     description:
-      "Postpartum care, childcare, household services, family consultation, and end-of-life and bereavement support in San Diego from Ellie Coburn, M.Ed., PCD(DONA).",
+      "Postpartum care, household services, family consultation and nanny placement, and end-of-life and bereavement support in San Diego from Ellie Coburn, M.Ed., PCD(DONA).",
   },
   about: {
     title: "About Ellie Coburn, M.Ed., PCD(DONA) | Family Care in San Diego",
@@ -16,7 +16,7 @@ export const seo = {
   services: {
     title: "Family Care and Household Services in San Diego | Ellie Coburn",
     description:
-      "Postpartum care, childcare, housekeeping, organization, meal preparation, family concierge, consultation, and bereavement support in San Diego.",
+      "Postpartum care, housekeeping, organization, meal preparation, family concierge, consultation, and bereavement support for San Diego families.",
   },
   questions: {
     title: "Questions About Family Care Services in San Diego | Ellie Coburn",

@@ -66,7 +66,6 @@ const FIELD_LABELS: Record<string, string> = {
   firstName: "First name",
   email: "Email address",
   phone: "Phone number",
-  ccChildren: "Number of children",
   hkBedrooms: "Bedrooms",
   hkBathrooms: "Bathrooms",
   nuHousehold: "Household size",
@@ -287,15 +286,6 @@ export function InquiryForm(props: InquiryFormProps) {
               onChange={(v) => set("ppTiming", v)}
             />
             {text("ppFrequency", "Anticipated frequency")}
-          </Conditional>
-        )}
-        {has("infancy-childhood") && (
-          <Conditional title="Infancy & Childhood">
-            <div className="fields fields--pair">
-              {text("ccChildren", "Number of children", { inputMode: "numeric", width: "short" })}
-              {text("ccAges", "Children\u2019s ages")}
-            </div>
-            {text("ccArrangement", "Childcare schedule and responsibilities", { long: true })}
           </Conditional>
         )}
         {has("housekeeping") && (
