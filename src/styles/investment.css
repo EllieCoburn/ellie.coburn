@@ -5,9 +5,28 @@
 .invest-intro {
   padding-top: var(--s-7);
 }
-.invest-intro__lead {
-  max-width: 34em;
+.invest-intro__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  max-width: 40em;
   margin-top: var(--s-5);
+}
+.invest-intro__note {
+  font-weight: 560;
+}
+
+/* The cards follow the introduction directly: no hairline, a shorter interval, so the
+   first row is in view on a laptop screen. */
+.section.invest-intro[class]:has(+ .invest-cards-section) {
+  padding-bottom: var(--s-8);
+}
+.section.invest-cards-section[class] {
+  padding-top: 0;
+}
+.section.invest-cards-section[class][class] > .wrap.wrap {
+  padding-top: 0;
+  border-top: 0;
 }
 
 .invest-grid {
@@ -37,32 +56,164 @@
   margin-top: var(--s-3);
 }
 
-.invest-rates {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-6);
-  margin-bottom: var(--s-2);
+/* ── Service cards (DESIGN.md §7.5) ─────────────────────────────
+   Printed-stationery cards: warm white on the paper page, a hairline edge, the 4px
+   radius of buttons and fields, no shadow. The name, the starting rate and its unit
+   read in that order; the link sits on the bottom edge of every card in a row. */
+
+.invest-cards {
+  display: grid;
+  gap: var(--gutter);
 }
-.invest-rates__item {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-1);
+@media (min-width: 768px) {
+  .invest-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
-.invest-rates__item dt {
-  font-weight: 560;
-}
-.invest-rates__rate {
-  font-size: var(--t-card);
-  line-height: 1.35;
+@media (min-width: 1024px) {
+  .invest-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
-/* Links to the services priced by estimate. */
-.invest-links {
+.invest-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--s-7) var(--s-6) var(--s-6);
+  background: var(--warm);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color var(--dur-ui) var(--ease), background-color var(--dur-ui) var(--ease);
+}
+@media (min-width: 1024px) {
+  .invest-card {
+    padding: var(--s-8) var(--s-7) var(--s-7);
+  }
+}
+.invest-card:hover,
+.invest-card:focus-within {
+  border-color: var(--field-line);
+}
+
+.invest-card__title {
+  font-size: var(--t-card);
+  font-weight: 560;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.invest-card__price {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: var(--s-6);
+}
+.invest-card__from {
+  font-size: var(--t-label);
+  color: var(--muted);
+}
+.invest-card__figure {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35em;
+}
+.invest-card__amount {
+  font-size: var(--t-subsection);
+  font-weight: 420;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.invest-card__amount--text {
+  font-size: var(--t-card);
+}
+.invest-card__unit {
+  font-size: var(--t-body);
+  color: var(--muted);
+}
+
+.invest-card__text {
+  margin-top: var(--s-5);
+  color: var(--muted);
+  max-width: 30em;
+}
+
+.invest-card__link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.5em;
+  min-height: 44px;
+  margin-top: auto;
+  padding-top: var(--s-6);
+  font-weight: 560;
+}
+
+.invest-cards__notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin-top: var(--s-6);
+  max-width: 48em;
+}
+.invest-cards__provisional {
+  color: var(--ink);
+  font-weight: 560;
+}
+
+/* ── End-of-life and bereavement support: quieter, no figure ── */
+
+.invest-eol__grid {
+  display: grid;
+  gap: var(--s-5) var(--gutter);
+}
+.invest-eol__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-4);
+  max-width: 36em;
+}
+@media (min-width: 1024px) {
+  .invest-eol__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+  }
+  .invest-eol__head {
+    grid-column: 1 / span 4;
+  }
+  .invest-eol__body {
+    grid-column: 6 / span 6;
+  }
+}
+
+/* ── Personal note: shares the homepage About composition ───── */
+
+.invest-note .about-home__body p:not(.t-lead) {
+  max-width: 34em;
+}
+
+/* ── Closing invitation: the inquiry panel (DESIGN.md §8.5) ─── */
+
+.section.invest-closing[class] {
+  padding-top: 0;
+}
+.section.invest-closing[class][class] > .wrap.wrap {
+  padding-top: 0;
+  border-top: 0;
+}
+.section.invest-faq[class]:has(+ .invest-closing) {
+  padding-bottom: 0;
+}
+.invest-closing .inquiry-panel {
+  margin-top: var(--s-9);
+}
+.invest-closing__contact {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--s-2) var(--s-6);
+  gap: 0 var(--s-6);
 }
-.invest-links .link {
+.invest-closing__contact .link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;

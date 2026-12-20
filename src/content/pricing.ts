@@ -113,24 +113,189 @@ export const investmentSummary = {
     "Groceries, household supplies, organizing products, and travel expenses are separate from service fees and always agreed in advance.",
 };
 
-/** Copy for the /investment page. */
+/** Copy for the /investment page (redesigned 2026-12-20 from Ellie's brief). */
 export const investmentCopy = {
   heading: "Investment",
-  ratesHeading: "Hourly Rates",
-  arrangementsHeading: "Extended Care Arrangements",
-  arrangementsText: [
-    "For families interested in establishing a more consistent schedule of support, I offer prepaid arrangements of 20 hours or more with preferential pricing. These can be structured around the anticipated needs of your household.",
-    "Each arrangement can be personalized to accommodate your family's schedule, service preferences, and anticipated duration of care. Working with the same household over time allows me to learn its routines and preferences, and to provide consistent, continuous support.",
+  intro: [
+    "Some periods of family life call for occasional help, and others for steady support over several weeks or months.",
+    "If you're expecting a baby, adjusting to a growing family, or finding your household hard to keep up with, I'd like to hear what life looks like for you right now and where my support would be most useful.",
   ],
-  /** Services priced by estimate rather than by the hourly rates. */
-  estimatedHeading: "Consultation and End-of-Life Support",
-  estimatedText:
-    "Consultations and end-of-life and bereavement support are arranged individually, according to the type of assistance requested and the scope of work. I provide an estimate in advance.",
-  proposalHeading: "Personalized Proposals",
-  proposalText:
-    "After an initial conversation about your household and the services you're considering, I'll recommend a schedule and provide a detailed proposal before anything is booked.",
-  ctaLabel: "Request a Proposal",
+  introNote: "All services begin with a complimentary conversation.",
+  cardsHeading: "Services and Starting Rates",
+  startingAt: "Starting at",
+  priceOnRequest: "Priced individually",
+  cardLinkLabel: "Explore Service",
+  provisionalNote: "Preview only: provisional rates awaiting Ellie's approval. The live site shows confirmed rates.",
+  endOfLife: {
+    heading: "End-of-Life & Bereavement Support",
+    text: "Practical, nonmedical help and a familiar presence for households caring for someone at the end of life, and in the period after a loss.",
+    note: "Please reach out to discuss your family's circumstances.",
+    linkLabel: "Inquire About Support",
+  },
+  note: {
+    heading: "Every Family Is Different",
+    paragraphs: [
+      "Some families reach out for a single afternoon of help getting their home back in order. Others invite me into their homes several nights a week for the first few months of their baby's life. Many find themselves somewhere in between.",
+      "I'm happy to put together an arrangement that suits your family, your priorities, and your budget. Prepaid arrangements of 20 hours or more receive preferential pricing.",
+      "You'll always have a clear understanding of what to expect financially before we begin working together.",
+    ],
+  },
+  faqHeading: "Questions",
+  closing: {
+    heading: "What Would Make Life Easier Right Now?",
+    text: "You don't need to know exactly what you're looking for before reaching out. We can work that out together.",
+    ctaLabel: "Contact Ellie",
+  },
 };
+
+// ---------------------------------------------------------------------------
+// Investment cards (/investment). One card per published service, in the service
+// order, with Overnight Newborn Care beside Postpartum. End-of-life and bereavement
+// support is not a card: it has its own band, without a figure.
+//
+// PROVISIONAL RATES (Ellie's brief, 2026-12-20, "preliminary pricing ... pending my
+// approval"). `provisional` holds her proposed starting rate. It renders only on
+// Vercel preview deployments or with PROVISIONAL_PRICING=1, marked as provisional.
+// Production shows the confirmed rate from `supportBlocks` (`confirmed`), or "Priced
+// individually" where none exists. When Ellie approves: move the figure into
+// supportBlocks (or a confirmed field) and delete `provisional`.
+//
+// Discrepancies with the confirmed rates, for Ellie's review (WEBSITE_COPY_AUDIT.md):
+// overnight $60 vs confirmed $62; childcare, housekeeping, kitchen & pantry and family
+// concierge $50 vs confirmed $55; organization $65 vs confirmed $55; consultation
+// $125 per session (no confirmed rate). Photography ($650 per session) is not a
+// service on the site and is withheld (PROFESSIONAL_SCOPE_OF_PRACTICE.md); it is kept
+// below, unpublished.
+
+export type PriceUnit = "hour" | "session";
+
+export interface InvestmentCard {
+  id: string;
+  /** The service page the card links to. */
+  service: ServiceSlug;
+  title: string;
+  description: string;
+  /** The confirmed rate this card shows on production. */
+  confirmed?: BlockId;
+  /** Ellie's proposed starting rate, awaiting approval. Preview only. */
+  provisional?: { amount: number; unit: PriceUnit };
+  published: boolean;
+}
+
+export const investmentCards: InvestmentCard[] = [
+  {
+    id: "postpartum",
+    service: "postpartum",
+    title: "Postpartum Doula Care",
+    description: "Thoughtful, hands-on support as you recover, get to know your baby, and settle into life together at home.",
+    confirmed: "daytime",
+    provisional: { amount: 55, unit: "hour" },
+    published: true,
+  },
+  {
+    id: "overnight",
+    service: "postpartum",
+    title: "Overnight Newborn Care",
+    description: "Experienced, consistent care for your baby through the night, so you can rest.",
+    confirmed: "overnight",
+    provisional: { amount: 60, unit: "hour" },
+    published: true,
+  },
+  {
+    id: "childcare",
+    service: "infancy-childhood",
+    title: "Infancy & Childhood",
+    description: "Attentive care for infants and children, occasional or recurring, built around your family's routines.",
+    confirmed: "daytime",
+    provisional: { amount: 50, unit: "hour" },
+    published: true,
+  },
+  {
+    id: "housekeeping",
+    service: "housekeeping",
+    title: "Housekeeping",
+    description: "The everyday work of running a home, from laundry and linens to the tasks that keep getting pushed to tomorrow.",
+    confirmed: "daytime",
+    provisional: { amount: 50, unit: "hour" },
+    published: true,
+  },
+  {
+    id: "organization",
+    service: "organization",
+    title: "Home Organization",
+    description: "From an overflowing playroom to a nursery waiting to be put together, I'll create spaces that make everyday life easier.",
+    confirmed: "daytime",
+    provisional: { amount: 65, unit: "hour" },
+    published: true,
+  },
+  {
+    id: "kitchen-pantry",
+    service: "kitchen-pantry",
+    title: "Kitchen & Pantry",
+    description: "Meal planning, grocery shopping, and meals prepared in your own kitchen for the days ahead.",
+    confirmed: "daytime",
+    provisional: { amount: 50, unit: "hour" },
+    published: true,
+  },
+  {
+    id: "family-concierge",
+    service: "family-concierge",
+    title: "Family Concierge",
+    description: "Errands, appointment coordination, and the administration that keeps a busy household on schedule.",
+    confirmed: "daytime",
+    provisional: { amount: 50, unit: "hour" },
+    published: true,
+  },
+  {
+    id: "consultation",
+    service: "consultation",
+    title: "Parent Consultation",
+    description: "Dedicated time to talk through the questions, challenges, and transitions that come with raising children.",
+    provisional: { amount: 125, unit: "session" },
+    published: true,
+  },
+];
+
+/** Not a service on the site (withheld). Never rendered while unpublished. */
+export const unpublishedOfferings = [{ id: "photography", title: "Photography", provisional: { amount: 650, unit: "session" as PriceUnit }, published: false }];
+
+/** Provisional rates render only on preview deployments, or locally with PROVISIONAL_PRICING=1. */
+export const PROVISIONAL_PRICING_ENABLED =
+  process.env.VERCEL_ENV === "preview" || process.env.PROVISIONAL_PRICING === "1";
+
+export interface PublicCard {
+  id: string;
+  service: ServiceSlug;
+  title: string;
+  description: string;
+  /** "$55" and "hour", or null when the service is priced individually. */
+  price: { amount: string; unit: PriceUnit } | null;
+  provisional: boolean;
+}
+
+/** The cards as displayed. Production (provisional = false) shows only confirmed rates. */
+export function publicInvestmentCards(provisional = PROVISIONAL_PRICING_ENABLED): PublicCard[] {
+  const blocks = publishedBlocks();
+  return investmentCards
+    .filter((c) => c.published)
+    .map((c) => {
+      const confirmed = blocks.find((b) => b.id === c.confirmed);
+      const price =
+        provisional && c.provisional
+          ? { amount: usd(c.provisional.amount), unit: c.provisional.unit }
+          : confirmed
+            ? { amount: usd(confirmed.rate), unit: "hour" as PriceUnit }
+            : null;
+      return {
+        id: c.id,
+        service: c.service,
+        title: c.title,
+        description: c.description,
+        price,
+        provisional: provisional && !!c.provisional,
+      };
+    });
+}
 
 /**
  * Policies Ellie hasn't confirmed yet. Each stays hidden until filled in and published.

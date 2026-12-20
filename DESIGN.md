@@ -201,19 +201,40 @@ availability line, with the anchor `#how-it-works`.
 Revised 2026-12-19 at Ellie's direction: a boutique practice presents its fees with
 discretion. Pricing is easy to find and read, and never visually dominant.
 
-- **Page:** title "Investment" with a one-sentence lead stating both hourly rates; then
-  plain sections on the paper background (hairlines between, heading on cols 1–4,
-  content on cols 5–11): "Hourly Rates" (a `<dl>`: name, then "$55 per hour, 90-minute
-  minimum" at card size and regular weight, then what it covers), "Extended Care
-  Arrangements" (prose only), "Personalized Proposals" with one primary button,
-  "Request a Proposal".
+- **Page (redesigned 2026-12-20 from Ellie's brief):**
+  1. **Introduction:** the h1 "Investment" (no eyebrow), a lead sentence, one body
+     paragraph and "All services begin with a complimentary conversation." in weight 560.
+     Compact, so the first row of cards is in view on a laptop. No hairline before the
+     cards.
+  2. **Service cards:** one per service, in service order, with Overnight Newborn Care
+     after Postpartum: three columns from 1024px, two from 768px, one below. Each card
+     is `--warm` on the paper page, with a 1px `--line` edge, the 4px radius, no
+     shadow. Inside, in order: the name (card size, weight 560, sans), "Starting at"
+     (label size, muted), the figure (subsection size, weight 420, tabular) with
+     "/ hour" or "/ session" muted at body size, one muted sentence, and "Explore
+     Service →" pinned to the card's bottom edge so links align across a row. Hover
+     and focus darken the edge to `--field-line`. The expenses note sits beneath the
+     grid.
+  3. **End-of-Life & Bereavement Support:** no card and no figure. A plain section
+     after a hairline, heading on cols 1–4, a sentence, a muted note and one text link,
+     "Inquire About Support".
+  4. **"Every Family Is Different":** the warm band in the homepage About composition
+     (portrait cols 1–5, text cols 7–11).
+  5. **Questions:** heading cols 1–4, accordion (§8 disclosures) on the right.
+  6. **Closing:** the inquiry panel (§8.5) with the question heading, one sentence,
+     the email address and phone number as text links, and "Contact Ellie".
 - **Summaries** (service pages): the applicable rates as short
   text lines (name in weight 560, rate and minimum beneath in body size), one sentence on
   preferential pricing, "View Investment Details", and the expenses note.
 - **Never:** discount percentages, package totals, effective hourly rates, savings,
-  comparison tables (in any disclosure, modal or tooltip), side-by-side pricing cards,
-  large or bold dollar figures, colored price containers, badges, crossed-out prices,
-  "best value" or "most popular" labels, or more than one button per section.
+  comparison tables (in any disclosure, modal or tooltip), tiered or featured
+  "plans", oversized or bold dollar figures, colored price containers, badges,
+  crossed-out prices, checkmark lists, icons, "best value" or "most popular" labels, or
+  more than one button per section. Per-service cards with one starting rate each are
+  allowed on /investment only (Ellie, 2026-12-20): they are a list of services, not a
+  comparison of plans.
+- **Provisional rates** render only on preview builds and are labeled "Preview only"
+  beneath the grid (CONTENT_GUIDE.md §7).
 - Every figure comes from `pricing.ts`. Without a published rate, the page 404s and its
   links disappear.
 

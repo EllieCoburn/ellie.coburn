@@ -10,6 +10,7 @@ import {
   investmentCopy,
   investmentSummary,
   investmentLead,
+  publicInvestmentCards,
 } from "@/content/pricing";
 import { photos, getPhoto } from "@/content/photography";
 import { testimonials, hasKindWords } from "@/content/testimonials";
@@ -127,6 +128,18 @@ describe("content guardrails", () => {
     expect(investmentLead()).toBe("Daytime support is offered at $55 per hour, with overnight care offered at $62 per hour.");
     // Only the two standard rates may appear as dollar figures.
     for (const m of publicText.match(/\$[\d,.]+/g) ?? []) expect(["$55", "$62"]).toContain(m);
+  });
+
+  it("shows provisional rates only when enabled, and confirmed rates on production", () => {
+    const live = publicInvestmentCards(false);
+    expect(live.some((c) => c.provisional)).toBe(false);
+    for (const c of live) if (c.price) expect(["$55", "$62"]).toContain(c.price.amount);
+    expect(live.find((c) => c.id === "overnight")?.price?.amount).toBe("$62");
+    expect(live.find((c) => c.id === "consultation")?.price).toBeNull();
+    const preview = publicInvestmentCards(true);
+    expect(preview.find((c) => c.id === "overnight")?.price?.amount).toBe("$60");
+    expect(preview.every((c) => c.provisional)).toBe(true);
+    expect(preview.map((c) => c.title).join(" ")).not.toMatch(/photograph/i);
   });
 
   it("shows no photograph without approval and alt text", () => {

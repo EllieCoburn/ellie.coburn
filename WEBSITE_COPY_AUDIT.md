@@ -205,7 +205,8 @@ signature with "San Diego, California". Notification labels aligned with the for
 6. **Unanswered FAQs (hidden):** how far in advance to inquire, meeting before booking,
    payment, and who supplies cleaning products.
 7. **Routine housekeeping** is presented as your own work. Correct?
-8. **Contact details** (email, phone, Instagram) remain unpublished.
+8. **Contact details.** Resolved 2026-12-20: hello@elliecoburn.com and 619.876.1089 are
+   published. Instagram remains unpublished.
 9. **Hero photograph.** A landscape photograph of you at work would complete the
    first screen (PHOTOGRAPHY_GUIDE.md, shot list item 1).
 10. **Consultation and End-of-Life & Bereavement Support (added 2026-12-19):**
@@ -225,3 +226,29 @@ signature with "San Diego, California". Notification labels aligned with the for
     - Everything in SERVICE_VERIFICATION_CHECKLIST.md, above all the home care question
       (PROFESSIONAL_SCOPE_OF_PRACTICE.md §4) before offering anything directly to an
       adult who is ill.
+11. **Investment page redesign (2026-12-20).** Your proposed starting rates are on the
+    page, but only on preview builds, marked "Preview only". The live site still shows
+    the confirmed rates ($55 daytime, $62 overnight) and "Priced individually" for
+    Consultation. To approve them, confirm each figure:
+    - Overnight Newborn Care: **$60** proposed vs **$62** confirmed.
+    - Infancy & Childhood, Housekeeping, Kitchen & Pantry, Family Concierge: **$50**
+      proposed vs **$55** confirmed. (Your brief's "Family & Household Support" card
+      was split into these four, so no service was consolidated.)
+    - Home Organization: **$65** proposed vs **$55** confirmed.
+    - Parent Consultation: **$125 per session** proposed; no confirmed rate.
+    - Do the 90-minute daytime and 4-hour overnight minimums still apply to the new
+      rates? The page's FAQ states them.
+    - Once approved, the service pages, homepage and /investment lead should use the
+      same figures; today they show the confirmed rates everywhere except the preview
+      cards.
+    - **Photography ($650 per session)** is stored unpublished: it isn't one of the
+      eight services and Legacy Photography is withheld.
+    - **Unanswered questions (hidden):** gifting services to another family; insurance,
+      HSA and FSA eligibility; how far in advance to book.
+    - **"Complimentary conversation"** is published from your brief. Confirm it applies
+      to every service, including Consultation.
+    - **Wording changed from the brief** (EDITORIAL_GUIDELINES.md §6): "An extra set of
+      hands" (heading is "Investment"; no eyebrow), "come alongside you", "Whether
+      you're…", "a little underwater", "the little things", "we'll create" (now "I'll"),
+      "preferred rates" (now "preferential pricing", §13), "Get in touch" (now "Contact
+      Ellie", §8), and "companionship" in End-of-Life support (withheld service).

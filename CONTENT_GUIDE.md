@@ -114,8 +114,16 @@ pricing (EDITORIAL_GUIDELINES.md §13).
   test fails if discount language or other dollar figures reach the public copy.
 - `serviceBlocks`: which rates each service page lists and their labels there
   ("Daytime Postpartum Care").
-- `investmentSummary`, `investmentCopy`, `investmentLead()`: the public words. The lead
-  sentence is built from the published rates.
+- `investmentSummary`, `investmentCopy`, `investmentLead()`: the public words.
+  `investmentCopy` holds all of /investment's copy (redesigned 2026-12-20).
+- `investmentCards`: the /investment cards, one per service in service order (plus
+  Overnight Newborn Care). Each names its confirmed block (`confirmed`) and Ellie's
+  proposed starting rate (`provisional`, per hour or per session). Provisional rates
+  render only on Vercel previews or with `PROVISIONAL_PRICING=1`, marked "Preview only";
+  production shows the confirmed rate or "Priced individually". To approve a rate,
+  move it into `supportBlocks` (or make it the confirmed figure) and delete
+  `provisional`. A test checks that production shows only confirmed figures.
+- `unpublishedOfferings`: Photography ($650 per session), not a service on the site.
 - `pricingPolicies`: questions still open (prepaid expiry, mixing daytime and overnight
   hours, how 20+ hour arrangements between tiers are priced, when overnight hours begin,
   deep cleaning team pricing). Each stays hidden until filled in and published.

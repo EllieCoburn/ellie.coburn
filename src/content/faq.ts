@@ -103,6 +103,68 @@ export const faqGroups: FaqGroup[] = [
     ],
   },
   {
+    // The /investment page's questions (Ellie's brief, 2026-12-20). Answers come only
+    // from what the site already states. Gifting, insurance/HSA/FSA eligibility and
+    // booking timelines need Ellie's answer and stay unpublished until she gives one.
+    id: "investment",
+    title: "Investment",
+    items: [
+      {
+        id: "inv-minimum",
+        question: "Is there a minimum booking?",
+        // Confirmed by Ellie on 2026-12-19. Keep in step with pricing.ts.
+        answer: "Yes. Daytime visits have a minimum of 90 minutes, and overnight care a minimum of 4 hours.",
+        published: true,
+      },
+      {
+        id: "inv-ongoing",
+        question: "Is there preferential pricing for ongoing care?",
+        answer:
+          "Yes. Prepaid arrangements of 20 hours or more receive preferential pricing. I'm happy to put together a proposal once we've talked about the support your household needs.",
+        published: true,
+      },
+      {
+        id: "inv-combine",
+        question: "Can I combine services in a single visit?",
+        answer:
+          "Yes, where it makes sense. We'll agree on your priorities and the time each part needs before the visit. When childcare is part of a visit, the children in my care always come first.",
+        published: true,
+      },
+      {
+        id: "inv-overnight-weekend",
+        question: "Do you offer overnight and weekend care?",
+        answer:
+          "Overnight care is available for newborn and postpartum care and for childcare, though not for household services. Childcare can also include evenings and weekends.",
+        published: true,
+      },
+      {
+        id: "inv-gift",
+        question: "Can I give your services as a gift to another family?",
+        answer: null,
+        published: false,
+      },
+      {
+        id: "inv-insurance",
+        question: "Are your services eligible for insurance, HSA, or FSA reimbursement?",
+        answer: null,
+        published: false,
+      },
+      {
+        id: "inv-timeline",
+        question: "How far in advance should I book?",
+        answer: null,
+        published: false,
+      },
+      {
+        id: "inv-area",
+        question: "Where do you work?",
+        answer:
+          "I provide in-home services throughout San Diego. Consultations can also take place virtually, including for families outside San Diego.",
+        published: true,
+      },
+    ],
+  },
+  {
     id: "postpartum",
     title: "Postpartum Care",
     items: [
