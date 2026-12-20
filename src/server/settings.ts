@@ -11,7 +11,7 @@ export interface PortalSettings {
   defaultPaymentInstructions: string;
   /** Hours before an appointment to send a reminder. */
   reminderHours: number;
-  /** Days after the due date to send a payment reminder (0 = off). */
+  /** Days after the due date to send one payment reminder (0 = off, the default). */
   paymentReminderDays: number;
 }
 
@@ -25,9 +25,9 @@ export const DEFAULT_SETTINGS: PortalSettings = {
     website: site.url.replace(/^https?:\/\//, ""),
   },
   invoicePrefix: "EC",
-  defaultPaymentInstructions: "You can pay online through your family portal, or by Zelle or check. Please include the invoice number with your payment.",
+  defaultPaymentInstructions: "You can pay online through your family portal. If you would prefer another payment method, please contact me. Please include the invoice number with any payment.",
   reminderHours: 24,
-  paymentReminderDays: 3,
+  paymentReminderDays: 0,
 };
 
 export async function getSettings(db: DbOrTx): Promise<PortalSettings> {

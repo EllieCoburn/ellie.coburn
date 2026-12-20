@@ -1,0 +1,850 @@
+/* Family Portal and administration (DESIGN.md §17). The site's own tokens, type and
+   controls: paper page, hairlines, charcoal primary buttons, text statuses. No cards
+   with shadows, pills, badges, icons or new colors. Mobile first: Ellie runs the
+   dashboard from her phone. */
+
+.app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-bar {
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+.app-bar__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  min-height: 60px;
+}
+.app-bar__brand {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-3);
+  min-width: 0;
+  text-decoration: none;
+}
+.app-bar__wordmark {
+  font-family: var(--serif);
+  font-size: 23px;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+}
+.app-bar__area {
+  font-size: var(--t-label);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.app-bar__aside {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  font-size: var(--t-small);
+}
+.app-bar__aside form {
+  display: contents;
+}
+
+/* Section navigation: a row of text links that scrolls sideways on phones. */
+.app-nav {
+  display: flex;
+  gap: var(--s-6);
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-bottom: -1px;
+}
+.app-nav::-webkit-scrollbar {
+  display: none;
+}
+.app-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 2px solid transparent;
+  font-size: var(--t-nav);
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.app-nav a[aria-current="page"] {
+  border-bottom-color: var(--ink);
+  color: var(--ink);
+  font-weight: 560;
+}
+@media (hover: hover) {
+  .app-nav a:hover {
+    color: var(--ink);
+  }
+}
+
+.app-main {
+  flex: 1;
+  padding-block: var(--s-7) var(--s-9);
+}
+.app-main > .wrap,
+.app-narrow {
+  max-width: 1120px;
+}
+.app-narrow {
+  width: min(100% - 2 * var(--margin), 34rem);
+  margin-inline: auto;
+}
+
+.app-foot {
+  border-top: 1px solid var(--line);
+  padding-block: var(--s-6);
+  font-size: var(--t-small);
+  color: var(--muted);
+}
+.app-foot .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-6);
+  justify-content: space-between;
+  max-width: 1120px;
+}
+
+/* Page heading row: title, optional line, actions on the right from 768px. */
+.page-head {
+  display: grid;
+  gap: var(--s-4);
+  margin-bottom: var(--s-7);
+}
+.page-head h1 {
+  font-size: var(--t-subsection);
+  font-weight: 560;
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.page-head p {
+  color: var(--muted);
+}
+.page-head__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+@media (min-width: 768px) {
+  .page-head {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
+
+.crumb {
+  display: inline-block;
+  margin-bottom: var(--s-3);
+  font-size: var(--t-small);
+  color: var(--muted);
+}
+
+/* Blocks of content separated by hairlines, never boxed. */
+.block + .block {
+  margin-top: var(--s-8);
+}
+.block__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--ink);
+}
+.block__head h2 {
+  font-size: var(--t-card);
+  font-weight: 560;
+  line-height: 1.25;
+}
+.block__head a {
+  font-size: var(--t-small);
+}
+.block__note {
+  padding-block: var(--s-4);
+  color: var(--muted);
+}
+
+/* The next appointment on the overview: a warm panel, square corners, no shadow. */
+.feature {
+  display: grid;
+  gap: var(--s-5);
+  padding: var(--s-6);
+  background: var(--warm);
+}
+.feature__when {
+  font-size: var(--t-card);
+  font-weight: 560;
+  line-height: 1.3;
+}
+@media (min-width: 768px) {
+  .feature {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    padding: var(--s-7);
+  }
+}
+
+/* Key figures (balances, totals) as quiet text, never colored tiles. */
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  gap: 0 var(--gutter);
+  border-top: 1px solid var(--line);
+}
+.figure {
+  display: grid;
+  gap: 2px;
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+.figure__label {
+  font-size: var(--t-label);
+  color: var(--muted);
+}
+.figure__value {
+  font-size: var(--t-card);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.figure__value a {
+  text-decoration: none;
+}
+
+/* Rows: the main list pattern (appointments, invoices, payments, families). */
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.row {
+  display: grid;
+  gap: 2px var(--s-4);
+  grid-template-columns: 1fr auto;
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+.row__main {
+  min-width: 0;
+}
+.row__title {
+  font-weight: 560;
+}
+.row__title a {
+  text-decoration: none;
+}
+.row__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.row:has(.row__title a) {
+  position: relative;
+}
+.row:has(.row__title a):hover {
+  background: color-mix(in srgb, var(--warm) 60%, transparent);
+}
+.row__meta {
+  color: var(--muted);
+  font-size: var(--t-small);
+}
+.row__side {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.row__side .row__meta {
+  white-space: nowrap;
+}
+.row__actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-5);
+  position: relative;
+  z-index: 1;
+  font-size: var(--t-small);
+}
+.row__actions > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Status as words. A small mark beside the word helps scanning but never carries
+   meaning alone (DESIGN.md §3). */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--t-small);
+  white-space: nowrap;
+}
+.status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid var(--muted);
+}
+.status--done::before {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.status--due::before {
+  background: var(--paper);
+  border-color: var(--ink);
+}
+.status--alert {
+  color: var(--error);
+}
+.status--alert::before {
+  background: var(--error);
+  border-color: var(--error);
+}
+.status--quiet {
+  color: var(--muted);
+}
+
+/* Day groups in the agenda. */
+.day {
+  display: grid;
+  gap: var(--s-1);
+  padding-top: var(--s-6);
+}
+.day__label {
+  font-size: var(--t-label);
+  font-weight: 560;
+  color: var(--muted);
+}
+.day__label--today {
+  color: var(--ink);
+}
+
+/* Calendar toolbar: view switch, previous/next, Today. */
+.cal-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-5);
+  margin-bottom: var(--s-5);
+}
+.cal-bar__title {
+  font-size: var(--t-card);
+  font-weight: 560;
+}
+.cal-bar__nav,
+.seg {
+  display: flex;
+  gap: var(--s-2);
+}
+.seg a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: var(--t-small);
+  text-decoration: none;
+}
+.seg a[aria-current="page"] {
+  border-color: var(--ink);
+  font-weight: 560;
+}
+
+/* Month grid. Below 768px the month view becomes a list of days with appointments. */
+.month {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.month__dow {
+  padding: var(--s-2);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--t-label);
+  color: var(--muted);
+}
+.month__cell {
+  position: relative;
+  min-height: 7.5rem;
+  padding: var(--s-2);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--t-label);
+}
+.month__cell--out {
+  background: color-mix(in srgb, var(--warm) 55%, transparent);
+  color: var(--muted);
+}
+.month__date {
+  display: inline-block;
+  min-width: 1.75em;
+  margin-bottom: var(--s-1);
+  font-variant-numeric: tabular-nums;
+}
+.month__cell--today .month__date {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.month__new {
+  position: absolute;
+  inset: 0;
+}
+.chip {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin-top: 3px;
+  padding: 3px 6px;
+  border-left: 3px solid var(--tone, var(--ink));
+  background: var(--paper);
+  line-height: 1.3;
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chip--cancelled {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.chip--tentative {
+  border-left-style: dashed;
+}
+@media (max-width: 767px) {
+  .month--wide {
+    display: none;
+  }
+}
+@media (min-width: 768px) {
+  .month-list {
+    display: none;
+  }
+}
+
+/* Week view: seven day columns from 1024px, a list of days below. */
+.week {
+  display: grid;
+  gap: var(--s-4);
+}
+@media (min-width: 1024px) {
+  .week {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0;
+    border-left: 1px solid var(--line);
+    border-top: 1px solid var(--line);
+  }
+  .week__day {
+    min-height: 16rem;
+    padding: var(--s-2);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+}
+.week__head {
+  font-size: var(--t-label);
+  color: var(--muted);
+  margin-bottom: var(--s-2);
+}
+.week__head--today {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Subtle service tones for Ellie's calendar: a 3px edge only, from the site palette. */
+.tone-0 { --tone: var(--ink); }
+.tone-1 { --tone: var(--green); }
+.tone-2 { --tone: var(--field-line); }
+.tone-3 { --tone: #8a7a62; }
+.tone-4 { --tone: #5d6b78; }
+.tone-5 { --tone: #a39a8a; }
+
+/* Details: label and value pairs. */
+.details {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.details > div {
+  display: grid;
+  gap: 2px var(--s-5);
+  padding-block: var(--s-3);
+  border-bottom: 1px solid var(--line);
+}
+.details dt {
+  font-size: var(--t-label);
+  color: var(--muted);
+}
+.details dd {
+  margin: 0;
+  white-space: pre-line;
+}
+@media (min-width: 768px) {
+  .details > div {
+    grid-template-columns: 12rem 1fr;
+  }
+}
+
+/* Tables for invoice lines and reports: plain, hairlines, tabular figures. On phones a
+   table scrolls inside its own labelled region. */
+.table-wrap {
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.table th,
+.table td {
+  padding: var(--s-3) var(--s-3) var(--s-3) 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.table th {
+  font-size: var(--t-label);
+  font-weight: 500;
+  color: var(--muted);
+  border-bottom-color: var(--ink);
+  white-space: nowrap;
+}
+.table .num {
+  text-align: right;
+  white-space: nowrap;
+}
+.table tfoot td {
+  border-bottom: 0;
+}
+.table__sub {
+  display: block;
+  font-size: var(--t-small);
+  color: var(--muted);
+}
+
+/* Invoice summary totals. */
+.totals {
+  display: grid;
+  gap: var(--s-1);
+  max-width: 22rem;
+  margin: var(--s-5) 0 0 auto;
+  font-variant-numeric: tabular-nums;
+}
+.totals > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-5);
+}
+.totals dt {
+  color: var(--muted);
+}
+.totals dd {
+  margin: 0;
+}
+.totals__due {
+  margin-top: var(--s-2);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--ink);
+  font-size: var(--t-card);
+  font-weight: 560;
+}
+.totals__due dt {
+  color: var(--ink);
+}
+
+/* Notices: a hairline-framed message, used for confirmations and errors. */
+.notice {
+  margin-bottom: var(--s-6);
+  padding: var(--s-4) var(--s-5);
+  border-left: 3px solid var(--ink);
+  background: var(--warm);
+}
+.notice--error {
+  border-left-color: var(--error);
+}
+.notice--error strong {
+  color: var(--error);
+}
+
+/* Filters above a list. */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+  align-items: center;
+  margin-bottom: var(--s-4);
+  font-size: var(--t-small);
+}
+.filters a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.filters a[aria-current="true"] {
+  color: var(--ink);
+  font-weight: 560;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Forms in the dashboard: the site's fields, in a denser grid. */
+.form {
+  display: grid;
+  gap: var(--s-5);
+}
+.form-grid {
+  display: grid;
+  gap: var(--s-5) var(--gutter);
+}
+@media (min-width: 768px) {
+  .form-grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .form-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .form-grid--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .span-2 {
+    grid-column: span 2;
+  }
+  .span-all {
+    grid-column: 1 / -1;
+  }
+}
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  min-height: 44px;
+  padding-block: var(--s-2);
+}
+.check input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--charcoal);
+  flex: none;
+}
+.fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-3);
+}
+.fieldset legend {
+  padding: 0;
+  margin-bottom: var(--s-2);
+  font-size: var(--t-small);
+  font-weight: 600;
+}
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-5);
+  padding-top: var(--s-2);
+}
+.btn--danger {
+  border-color: var(--error);
+  color: var(--error);
+  background: transparent;
+}
+@media (hover: hover) {
+  .btn--danger:hover {
+    background: var(--error);
+    color: var(--on-dark);
+  }
+}
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 3px;
+  cursor: pointer;
+  min-height: 44px;
+}
+.link-button:hover {
+  text-decoration-color: currentColor;
+}
+.inline-form {
+  display: inline;
+}
+
+/* Disclosure panels in the dashboard reuse native <details>. */
+.panel {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.panel + .panel {
+  border-top: 0;
+}
+.panel > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  font-weight: 560;
+  cursor: pointer;
+  list-style: none;
+}
+.panel > summary::-webkit-details-marker {
+  display: none;
+}
+.panel > summary::after {
+  content: "+";
+  font-weight: 400;
+  font-size: 1.25rem;
+}
+.panel[open] > summary::after {
+  content: "\2013";
+}
+.panel__body {
+  padding-bottom: var(--s-6);
+}
+
+/* Tabs on the family profile: links with aria-current, scrolling on phones. */
+.tabs {
+  display: flex;
+  gap: var(--s-5);
+  overflow-x: auto;
+  margin-bottom: var(--s-7);
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: none;
+}
+.tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  font-size: var(--t-small);
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.tabs a[aria-current="page"] {
+  border-bottom-color: var(--ink);
+  color: var(--ink);
+  font-weight: 560;
+}
+
+/* Sign-in pages. */
+.auth {
+  padding-block: clamp(3rem, 10vh, 7rem);
+}
+.auth h1 {
+  font-size: var(--t-subsection);
+  font-weight: 560;
+  line-height: 1.15;
+  margin-bottom: var(--s-4);
+}
+.auth p {
+  margin-bottom: var(--s-5);
+}
+.auth .muted {
+  font-size: var(--t-small);
+}
+.codes {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: var(--s-2) var(--s-7);
+  margin-block: var(--s-5);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1.0625rem;
+}
+
+/* Invoice builder: one editable line per row. */
+.lines {
+  display: grid;
+  gap: 0;
+}
+.line {
+  display: grid;
+  gap: var(--s-3);
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 1024px) {
+  .line {
+    grid-template-columns: 8.5rem minmax(0, 1fr) 6rem 7rem 7.5rem auto;
+    align-items: start;
+  }
+}
+.line .field__input {
+  min-height: 44px;
+  padding: 9px 10px;
+  font-size: 1rem;
+}
+.line__amount {
+  padding-top: 10px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 560;
+}
+.line__tools {
+  display: flex;
+  gap: var(--s-1);
+}
+.icon-btn {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.icon-btn:hover {
+  border-color: var(--ink);
+}
+
+.sticky-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  margin-top: var(--s-7);
+  padding-block: var(--s-4);
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.preview-frame {
+  width: 100%;
+  min-height: 36rem;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.pre {
+  white-space: pre-wrap;
+}
+.nowrap {
+  white-space: nowrap;
+}
+.right {
+  text-align: right;
+}
+.mt-6 {
+  margin-top: var(--s-6);
+}
+.mt-8 {
+  margin-top: var(--s-8);
+}

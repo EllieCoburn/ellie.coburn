@@ -41,7 +41,7 @@ export function invitationEmail(o: { name: string; familyName: string; url: stri
     ...layout(
       [
         `Hi ${first(o.name)},`,
-        `I've set up a private family portal for the ${o.familyName}. You can see your upcoming support, download invoices, and pay online in one place.`,
+        `I've set up a private family portal for the ${o.familyName} family. You can see your upcoming support, download invoices, and pay online in one place.`,
         "This link is for you alone and expires in seven days.",
       ],
       { label: "Open Your Family Portal", url: o.url },
@@ -89,7 +89,7 @@ export function blockEmail(kind: "confirmed" | "changed" | "cancelled" | "remind
   const extra = [o.block.location && kind !== "cancelled" ? `Location: ${o.block.location}` : "", kind !== "cancelled" && o.block.notes ? o.block.notes : ""].filter(Boolean);
   return {
     subject: header(subject),
-    ...layout([`Hi ${first(o.name)},`, lead, ...extra, "If anything needs to change, just reply to this email or send me a text."], {
+    ...layout([`Hi ${first(o.name)},`, lead, ...extra, "If anything needs to change, reply to this email and I will take care of it."], {
       label: "View Your Calendar",
       url: o.url,
     }),
@@ -149,7 +149,7 @@ export function paymentConfirmationEmail(o: { name: string; amountCents: number;
   const what = o.prepaid ? "as prepaid credit" : o.invoiceNumber ? `for invoice ${o.invoiceNumber}` : "";
   return {
     subject: `Payment received: ${formatUsd(o.amountCents)}`,
-    ...layout([`Hi ${first(o.name)},`, `Thank you. I've received your payment of ${formatUsd(o.amountCents)} ${what}. Your receipt (${o.receiptNumber}) is in your family portal.`], {
+    ...layout([`Hi ${first(o.name)},`, `Thank you. I've received your payment of ${formatUsd(o.amountCents)}${what ? ` ${what}` : ""}. Your receipt (${o.receiptNumber}) is in your family portal.`], {
       label: "View Receipt",
       url: o.url,
     }),
