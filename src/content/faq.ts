@@ -200,7 +200,7 @@ export const faqGroups: FaqGroup[] = [
         id: "siblings",
         question: "Do you care for older siblings?",
         answer:
-          "Yes, as part of postpartum care. Sibling care and adjustment support help older children settle in while you rest or spend time with the baby. I don't offer childcare as a separate service.",
+          "Yes, as part of postpartum care. Sibling care and adjustment support help older children settle in while you rest or spend time with the baby. In this season I'm not offering childcare on its own, but if your family needs ongoing care for your children, I'm glad to help you find the right nanny or childcare through a consultation.",
         published: true,
       },
       {
