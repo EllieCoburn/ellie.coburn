@@ -189,8 +189,8 @@ const stock = (slot: string, id: number, width: number, height: number, alt: str
 
 export const stockPreview: Record<string, StockPhoto> = Object.fromEntries([
   stock("hero", 34483129, 2000, 2667, "Morning sunlight across a white kitchen counter with a coffee maker and sink", "50% 55%"),
-  stock("postpartum-card", 30012172, 1400, 2100, "A sleeping newborn swaddled in an ochre wrap in a woven basket"),
-  stock("childhood-card", 3933255, 1400, 2100, "A toddler sitting on the floor playing with wooden blocks", "50% 60%"),
+  stock("postpartum-card", 32744350, 1400, 2100, "A parent holding a baby close on a bed of soft cushions in warm light"),
+  stock("childhood-card", 4609073, 1400, 2100, "An adult reading a book with two young children curled up beside her"),
   stock("housekeeping-card", 5858237, 1400, 2100, "White bed linens and pillows in soft daylight"),
   stock("organization-card", 8581052, 1400, 933, "Woven storage baskets on a white shelf", "30% 50%"),
   stock("nourishment-card", 8580742, 1400, 2100, "Glass jars of grains and pasta arranged on pantry shelves"),
@@ -224,7 +224,7 @@ const serviceStockRows: Record<string, StockPhoto[]> = {
   ],
   "infancy-childhood": [
     serviceStock("infancy-childhood", 6743217, 933, 1400, "An adult reading a picture book with a toddler on her lap on a white floor"),
-    serviceStock("infancy-childhood", 4609073, 933, 1400, "An adult and two young children reading a book together on a cushion"),
+    serviceStock("infancy-childhood", 3818956, 1400, 933, "Two adults reading a picture book with a smiling toddler on the sofa"),
     serviceStock("infancy-childhood", 12887057, 933, 1400, "An adult and a child laughing together on a park bench with a ball"),
     serviceStock("infancy-childhood", 5239934, 1400, 935, "An adult dancing hand in hand with a girl in a red dress outdoors"),
     serviceStock("infancy-childhood", 1741230, 1400, 933, "An adult and a child turning the pages of an illustrated storybook"),
