@@ -257,7 +257,7 @@ top with links, inline text prefixed "Error:" for screen readers, `aria-invalid`
 - With placeholders off, a missing photograph changes the composition; nothing is
   drawn in its place, and no paragraphs are added to compensate.
 - Approved photographs today: Ellie's portrait (homepage About and /about) and four
-  family photographs (the /about accordion only).
+  family photographs (the /about photograph row only).
   See PHOTOGRAPHY_GUIDE.md for the shot list.
 
 ## 12. Motion
