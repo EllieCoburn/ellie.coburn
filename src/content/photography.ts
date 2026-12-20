@@ -18,6 +18,24 @@ const slot = (s: Omit<PhotoSlot, "src" | "permission"> & Partial<Pick<PhotoSlot,
   ...s,
 });
 
+// Approved photographs in the services collection.
+const approvedCards: Partial<Record<string, Partial<PhotoSlot>>> = {
+  // Supplied by Ellie on 2026-12-20: a client family she has worked with. Ellie
+  // confirmed that the family and the photographer gave written permission for public
+  // use on her website; keep that permission on file. Used exactly as supplied (black
+  // and white as delivered), resized and stripped of metadata only. Never name or
+  // describe the family, and never use it anywhere else without asking Ellie.
+  postpartum: {
+    src: "/images/postpartum/postpartum-card.jpg",
+    permission: "approved",
+    orientation: "landscape",
+    width: 2000,
+    height: 1333,
+    alt: "A parent nursing a newborn on a sofa while an older child in a sun hat listens with a stethoscope",
+    focal: "60% 50%",
+  },
+};
+
 export const photos: PhotoSlot[] = [
   // Home
   slot({
@@ -95,6 +113,7 @@ export const photos: PhotoSlot[] = [
       orientation: "portrait", ratio: "4:5", width: 1600, height: 2000,
       recommendedFile: `/images/${dir}/${id}-card.jpg`,
       alt: "",
+      ...(approvedCards[id] ?? {}),
     }),
     slot({
       id: `${id}-opening`,

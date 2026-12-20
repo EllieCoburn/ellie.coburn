@@ -81,6 +81,9 @@ copy and the renewal date of each; remove an item from the site if it lapses.
       whose story is preserved). Evidence:
 - [ ] Photo release for any client photograph (photography.ts `permission: "approved"`).
       Evidence:
+- [ ] Written release from the client family and the photographer for the Postpartum
+      gallery photograph (`postpartum-card`, added 2026-12-20; Ellie confirmed both
+      gave written permission for public use on her website). File a copy. Evidence:
 - [ ] Written authorization for handling a deceased person's belongings, signed by the
       legally authorized person. Evidence:
 - [ ] Service agreement template covering scope, cancellation, payment, the

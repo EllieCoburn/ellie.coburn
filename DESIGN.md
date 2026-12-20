@@ -308,8 +308,11 @@ top with links, inline text prefixed "Error:" for screen readers, `aria-invalid`
   files in `public/images/stock/services/`), under the same preview-only rule (§7.9).
 - With placeholders off, a missing photograph changes the composition; nothing is
   drawn in its place, and no paragraphs are added to compensate.
-- Approved photographs today: Ellie's portrait (homepage About and /about) and four
-  family photographs (the /about photograph row only).
+- Approved photographs today: Ellie's portrait (homepage About and /about), four
+  family photographs (the /about photograph row only) and a client family's photograph
+  in the Postpartum gallery entry (homepage and /services; written permission confirmed
+  by Ellie, 2026-12-20). It appears on the live site; the other gallery entries are
+  still preview-only stock.
   See PHOTOGRAPHY_GUIDE.md for the shot list.
 
 ## 12. Motion
