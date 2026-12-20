@@ -262,12 +262,12 @@ const serviceStockRows: Record<string, StockPhoto[]> = {
     serviceStock("family-concierge", 7328580, 933, 1400, "A birthday cake and tulips on a table set for a family celebration"),
   ],
   "consultation": [
-    serviceStock("consultation", 5585289, 1400, 933, "An older woman and a younger woman talking over tea at a table"),
-    serviceStock("consultation", 6209631, 1400, 933, "An adult listening closely as a young boy speaks at a table"),
-    serviceStock("consultation", 4039184, 1400, 933, "An adult and a child drawing together at a table"),
-    serviceStock("consultation", 4473985, 1400, 933, "An adult and a child coloring with crayons on a wooden table"),
-    serviceStock("consultation", 6135156, 1400, 933, "Two women in conversation on a sofa with cups of tea"),
-    serviceStock("consultation", 7622890, 1400, 933, "A hand writing notes in a notebook beside a cup of tea"),
+    serviceStock("consultation", 7190718, 1400, 933, "An open book, reading glasses, a pencil, and a cup of tea on a white table"),
+    serviceStock("consultation", 6690899, 933, 1400, "A cup of tea beside an open lined notebook on a wooden table"),
+    serviceStock("consultation", 6627188, 933, 1400, "A stack of books on a small wooden table in afternoon sun"),
+    serviceStock("consultation", 34079281, 1400, 1054, "An open notebook of handwritten notes with a pen"),
+    serviceStock("consultation", 6692948, 933, 1400, "A wooden shape-sorting puzzle in soft pastel colors"),
+    serviceStock("consultation", 31259040, 1400, 933, "Children's picture books on a small wooden stand"),
   ],
   "end-of-life-bereavement": [
     serviceStock("end-of-life-bereavement", 8172814, 1400, 1050, "An older person's hand resting over a younger person's hand"),
