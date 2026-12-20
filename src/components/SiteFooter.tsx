@@ -56,6 +56,9 @@ export function SiteFooter() {
             <li>
               <Link href="/questions" className="footer__link">Questions</Link>
             </li>
+            <li>
+              <Link href="/portal" className="footer__link" prefetch={false}>Family Sign In</Link>
+            </li>
           </ul>
         </nav>
 

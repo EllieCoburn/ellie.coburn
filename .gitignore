@@ -12,3 +12,4 @@ next-env.d.ts
 /public/images/_preview/
 npm-debug.log*
 .vercel
+/.data/

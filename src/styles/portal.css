@@ -1,0 +1,286 @@
+/* Family portal and administration (DESIGN.md §17). Private, signed-in pages: the
+   site's own type, color and controls, set as plain statements. No cards, badges,
+   pills, shadows or colored price containers. */
+
+.portal {
+  padding-block: var(--s-8) var(--section);
+}
+.portal__head {
+  display: grid;
+  gap: var(--s-3);
+  margin-bottom: var(--s-7);
+}
+.portal__head .t-page {
+  font-size: var(--t-section);
+}
+.portal__meta {
+  color: var(--muted);
+}
+
+/* Section links beneath the title: text links on a hairline, the current page
+   underlined in full. */
+.portal-nav {
+  margin-bottom: var(--s-8);
+  border-bottom: 1px solid var(--line);
+}
+.portal-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.portal-nav a,
+.portal-nav button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--t-nav);
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  text-decoration-color: transparent;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+.portal-nav a:hover,
+.portal-nav button:hover {
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+.portal-nav a[aria-current="page"] {
+  font-weight: 600;
+  text-decoration-color: currentColor;
+}
+.portal-nav__end {
+  margin-left: auto;
+}
+
+.portal-section + .portal-section {
+  margin-top: var(--s-8);
+  padding-top: var(--s-7);
+  border-top: 1px solid var(--line);
+}
+.portal-section > h2 {
+  margin-bottom: var(--s-5);
+  font-size: var(--t-subsection);
+  font-weight: 500;
+  font-stretch: var(--display-stretch);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.portal-section > h3,
+.portal-sub {
+  margin: var(--s-6) 0 var(--s-3);
+  font-size: var(--t-card);
+  font-weight: 560;
+}
+.portal-section > p {
+  max-width: 40em;
+}
+.portal-section > p + p {
+  margin-top: var(--s-3);
+}
+
+@media (min-width: 1024px) {
+  .portal-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: var(--s-9);
+    align-items: start;
+  }
+  .portal-columns > .portal-section + .portal-section {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+/* Key figures as a definition list. */
+.figures {
+  display: grid;
+  gap: var(--s-4) var(--s-7);
+  margin: 0;
+}
+@media (min-width: 600px) {
+  .figures {
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  }
+}
+.figures dt {
+  font-size: var(--t-label);
+  color: var(--muted);
+}
+.figures dd {
+  margin: 2px 0 0;
+  font-size: var(--t-card);
+  font-weight: 420;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.figures dd small {
+  font-size: var(--t-small);
+  color: var(--muted);
+}
+
+/* Statements: invoice lines, invoices, payments. Hairline rows, figures right-aligned. */
+.table-scroll {
+  overflow-x: auto;
+}
+.table-scroll:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.statement {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-small);
+  line-height: 1.45;
+}
+.statement caption {
+  text-align: left;
+}
+.statement th,
+.statement td {
+  padding: var(--s-3) var(--s-4) var(--s-3) 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.statement th:last-child,
+.statement td:last-child {
+  padding-right: 0;
+}
+.statement thead th {
+  font-size: var(--t-label);
+  font-weight: 560;
+  color: var(--muted);
+  border-bottom-color: var(--field-line);
+}
+.statement .num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.statement tfoot th,
+.statement tfoot td {
+  border-bottom: 0;
+  font-weight: 560;
+}
+.statement tfoot tr:first-child th,
+.statement tfoot tr:first-child td {
+  border-top: 1px solid var(--field-line);
+}
+.statement a {
+  color: inherit;
+}
+@media (min-width: 768px) {
+  .statement {
+    font-size: var(--t-body);
+  }
+}
+
+/* Messages: the inquiry form's status style (form.css), reused. */
+.notice {
+  display: grid;
+  gap: var(--s-2);
+  max-width: 44em;
+  margin-bottom: var(--s-7);
+  padding: var(--s-4) var(--s-5);
+  border-left: 3px solid var(--ink);
+  background: var(--warm);
+}
+.notice--error {
+  border-left-color: var(--error);
+}
+.notice--error .notice__title {
+  color: var(--error);
+}
+.notice__title {
+  font-weight: 600;
+}
+
+/* Forms in the portal and administration: labels above fields (DESIGN.md §10). */
+.stack-form {
+  display: grid;
+  gap: var(--s-5);
+  max-width: 34rem;
+}
+.form-grid {
+  display: grid;
+  gap: var(--s-5) var(--gutter);
+}
+@media (min-width: 768px) {
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .form-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .form-grid > .span-all {
+    grid-column: 1 / -1;
+  }
+}
+.inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  align-items: center;
+}
+.inline-actions form {
+  display: contents;
+}
+.text-button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  cursor: pointer;
+}
+.text-button:hover {
+  text-decoration-color: currentColor;
+}
+.text-button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* The administration setup key, set so it can be read and typed. */
+.setup-key {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: var(--t-body);
+  letter-spacing: 0.06em;
+  word-break: break-all;
+}
+.code-list {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: var(--s-2) var(--s-7);
+  margin: var(--s-4) 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+.review-note {
+  color: var(--error);
+  font-size: var(--t-small);
+}
+
+.session-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.session-list li + li {
+  margin-top: var(--s-4);
+}

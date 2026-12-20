@@ -1,7 +1,8 @@
 import "server-only";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { getDb } from "@/lib/db";
+import { databaseConfigured, getDb } from "@/lib/db";
+import { authConfigured } from "./crypto";
 import { readAdminSession, readFamilySession, SESSION_TTL, type AdminSession, type FamilySession } from "./service";
 
 /**
@@ -32,7 +33,13 @@ export async function sessionToken(kind: "family" | "admin") {
   return (await cookies()).get(kind === "family" ? FAMILY_COOKIE : ADMIN_COOKIE)?.value;
 }
 
+/** The portal needs its database and session secret; without them it says so plainly. */
+export function portalConfigured() {
+  return databaseConfigured() && authConfigured();
+}
+
 export async function currentFamily(): Promise<FamilySession | null> {
+  if (!portalConfigured()) redirect("/portal/unavailable");
   const token = await sessionToken("family");
   if (!token) return null;
   return readFamilySession(await getDb(), token);
@@ -45,6 +52,7 @@ export async function requireFamily(): Promise<FamilySession> {
 }
 
 export async function currentAdmin(): Promise<AdminSession | null> {
+  if (!portalConfigured()) redirect("/portal/unavailable");
   const token = await sessionToken("admin");
   if (!token) return null;
   return readAdminSession(await getDb(), token);
