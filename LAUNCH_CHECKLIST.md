@@ -63,6 +63,17 @@ her go-ahead.
 Until step 3 is done, the form says honestly that online inquiries aren't connected yet
 and offers any published contact options. It never shows success without delivery.
 
+## 5a. Family portal and payments (needs authorization)
+
+See PAYMENTS_AND_PORTAL.md. Sandbox only until Ellie approves production.
+
+- [ ] Neon project in Ellie's own account; migrations applied
+- [ ] Stripe sandbox (practice account, not Yalla's): payment methods, restricted key, webhook
+- [ ] Vercel Development/Preview variables entered by Ellie
+- [ ] Admin sign-in, authenticator and recovery codes set up
+- [ ] Portal Privacy and Terms wording approved (`portalLegalDraft`), with professional review
+- [ ] Production: live keys and `ALLOW_LIVE_PAYMENTS=true` only with Ellie's explicit approval
+
 ## 6. Before going public
 
 - [ ] `npm run check` passes.

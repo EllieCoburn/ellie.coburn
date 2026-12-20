@@ -128,3 +128,49 @@ export const terms = {
     },
   ] as LegalSection[],
 };
+
+/**
+ * DRAFT, NOT PUBLISHED: Privacy and Terms wording for the family portal and online
+ * payments (2026-12-20). Nothing renders it. Ellie reviews it (and a qualified
+ * professional, LAUNCH_CHECKLIST.md §4) before the portal is switched on in production;
+ * then these sections replace or extend the ones above, and the "no cookies" and
+ * "only place this website collects personal information" statements are revised.
+ */
+export const portalLegalDraft = {
+  published: false,
+  privacy: [
+    {
+      heading: "The Family Portal",
+      paragraphs: [
+        "Families I work with can use a private portal to see their invoices, payments, scheduled sessions and agreed arrangements. Access is by invitation only. To create your account I record your name and email address; the portal then keeps the invoices, payments, sessions and arrangement terms I enter for your family. Each family sees only its own records.",
+        "Signing in uses a one-time link sent to your email address. The portal sets one essential cookie to keep you signed in; it isn't used for advertising or analytics.",
+      ],
+    },
+    {
+      heading: "Online Payments",
+      paragraphs: [
+        "Payments by card, Apple Pay, Google Pay or bank account are processed by Stripe on its secure payment page. I never see or store your full card or bank account number. Stripe receives your payment details and email address to process the payment, under its own privacy policy, and tells the portal whether the payment succeeded.",
+      ],
+    },
+    {
+      heading: "Service Providers for the Portal",
+      paragraphs: [
+        "Stripe (payment processing), Neon (the database that holds portal records), Resend (sign-in and receipt emails) and the company that hosts this website process information on my behalf only to provide the portal and payments.",
+      ],
+    },
+  ] as LegalSection[],
+  terms: [
+    {
+      heading: "Invoices and Payments",
+      paragraphs: [
+        "Invoices are issued through the family portal and are due on the date shown, or on receipt if none is shown. You can pay online by card, Apple Pay, Google Pay or bank account (ACH), or by another method we agree. Bank payments take several business days to clear, and an invoice shows as paid once the payment has cleared.",
+      ],
+    },
+    {
+      heading: "Prepaid Arrangements and Advance Payments",
+      paragraphs: [
+        "A prepaid arrangement is paid in advance and recorded as credit for that arrangement, which is applied to the invoices for its services. Advance payments are recorded as credit and applied to your next invoices. Your remaining credit is shown in the portal. [Ellie to confirm: expiry, refunds of unused credit, and cancellation terms, as set out in the service agreement.]",
+      ],
+    },
+  ] as LegalSection[],
+};

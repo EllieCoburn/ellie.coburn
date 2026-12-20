@@ -79,7 +79,7 @@ export default async function PortalArrangements() {
                       <dt>Remaining credit</dt>
                       <dd>
                         {formatCents(Math.max(0, credit))}
-                        {credit > 0 && <small> (about {formatHours(hoursCovered(credit, a.rate_cents))})</small>}
+                        {credit > 0 && <small className="figures__note">About {formatHours(hoursCovered(credit, a.rate_cents))} at your rate</small>}
                       </dd>
                     </div>
                   </>

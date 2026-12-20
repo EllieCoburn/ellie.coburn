@@ -415,4 +415,36 @@ Write down which existing pattern almost works and why it doesn't, which referen
 supports the change, that it breaks nothing in §14, and its mobile composition. Then add
 it here in the same change.
 
+## 17. Family portal and administration (`/portal`, `/admin`)
+
+Added 2026-12-20 for the family portal and payments (PAYMENTS_AND_PORTAL.md). Private,
+signed-in pages inside the site's header and footer; `src/styles/portal.css`.
+
+- **Page head:** the page title at section size (not page size: these are working
+  pages), the family's name muted beneath, then text links on a hairline (Overview ·
+  Invoices · Arrangements · Payments, "Sign Out" at the right); the current page in
+  weight 600 and fully underlined.
+- **Sections:** plain, divided by hairlines (§5), headings at subsection size. On
+  desktop a 7:4 two-column split where a statement sits beside an action or list; on
+  phones one column, with the payment block before the statement on an invoice so the
+  action isn't a screen away.
+- **Figures:** a definition list: label (label size, muted) above the value (card size,
+  weight 420, tabular). No boxes, colored containers, oversized or bold figures.
+- **Statements:** semantic tables with hairline rows, figures right-aligned and tabular,
+  totals in weight 560 above a `--field-line` rule; wrapped in a focusable, labelled
+  region that scrolls sideways if a table is wider than the screen. Status is a word
+  ("Due", "Paid", "Processing"), never a pill, badge or color.
+- **Messages:** the inquiry form's status style: a `--warm` box with a 3px left rule
+  (`--ink`; `--error` for errors), role status or alert.
+- **Forms:** §10. One primary button per view; secondary actions are secondary buttons
+  or underlined text buttons.
+- **Almost works:** the /investment cards (§7.5) present one figure each but are
+  marketing cards; statements need rows and totals. The FAQ disclosures hide content,
+  which a statement shouldn't.
+- **Reference:** `design-references/apple.md` (restraint; information set as text, not
+  dressed up).
+- **§14:** no cards with shadows, badges, pills, icons, colored price containers or
+  comparison tables. A family's own discount appears only here (§7.5 exception,
+  EDITORIAL_GUIDELINES.md §13).
+
 *Last revised: 2026-12-19 (homepage rebuilt as an editorial introduction: photographic gallery, serif wordmark, no loop line or announcement bar; /about, /services and /questions added; temporary placeholder photographs).*

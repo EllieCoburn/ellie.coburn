@@ -60,7 +60,9 @@
   margin-left: auto;
 }
 
-.portal-section + .portal-section {
+.portal-section + .portal-section,
+.portal-section + .portal-columns,
+.portal-columns + .portal-section {
   margin-top: var(--s-8);
   padding-top: var(--s-7);
   border-top: 1px solid var(--line);
@@ -97,6 +99,15 @@
     margin-top: 0;
     padding-top: 0;
     border-top: 0;
+  }
+  /* The payment block comes first in the page on phones, beside the statement here. */
+  .portal-columns--aside-first > :first-child {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .portal-columns--aside-first > :last-child {
+    grid-column: 1;
+    grid-row: 1;
   }
 }
 
@@ -283,4 +294,19 @@
 }
 .session-list li + li {
   margin-top: var(--s-4);
+}
+
+.figures__note {
+  display: block;
+  margin-top: 2px;
+}
+fieldset.field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+fieldset.field > legend {
+  margin-bottom: 6px;
+  padding: 0;
 }

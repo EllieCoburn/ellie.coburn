@@ -45,7 +45,50 @@ export default async function PortalInvoice({ params, searchParams }: { params: 
         </Notice>
       )}
 
-      <div className="portal-columns">
+      <div className="portal-columns portal-columns--aside-first">
+        <div className="portal-section">
+          <h2>Payment</h2>
+          {invoice.status === "open" && due >= MIN_CHARGE_CENTS && !processing ? (
+            <>
+              <p>
+                Pay {formatCents(due)} securely by card, Apple Pay, Google Pay or bank account (ACH). Payments are processed by Stripe; I never see your card or bank details.
+              </p>
+              <form action={payInvoice} style={{ marginTop: "var(--s-5)" }}>
+                <input type="hidden" name="invoice" value={invoice.id} />
+                <button type="submit" className="btn btn--primary">
+                  Pay Invoice
+                </button>
+              </form>
+            </>
+          ) : invoice.status === "paid" ? (
+            <p>This invoice is paid. Thank you.</p>
+          ) : invoice.status === "void" ? (
+            <p>This invoice was voided and nothing is owed on it.</p>
+          ) : (
+            !processing && <p>Please contact me about settling this invoice.</p>
+          )}
+
+          {shown.length > 0 && (
+            <>
+              <h3 className="portal-sub">Payments</h3>
+              <ul className="session-list">
+                {shown.map((p) => (
+                  <li key={p.id}>
+                    <strong>{formatCents(p.amount_cents)}</strong> &middot; {PAYMENT_STATUS[p.status]}
+                    <br />
+                    <span className="muted">
+                      {p.method ? PAYMENT_METHOD[p.method] : "Payment"}, {formatDate(p.settled_at ?? p.created_at)}
+                      {p.amount_refunded_cents > 0 && `; ${formatCents(p.amount_refunded_cents)} refunded`}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          <p style={{ marginTop: "var(--s-6)" }}>
+            <Link href="/portal/invoices" className="link">All Invoices</Link>
+          </p>
+        </div>
         <div className="portal-section">
           <h2>Details</h2>
           <dl className="figures">
@@ -115,49 +158,6 @@ export default async function PortalInvoice({ params, searchParams }: { params: 
           </div>
         </div>
 
-        <div className="portal-section">
-          <h2>Payment</h2>
-          {invoice.status === "open" && due >= MIN_CHARGE_CENTS && !processing ? (
-            <>
-              <p>
-                Pay {formatCents(due)} securely by card, Apple Pay, Google Pay or bank account (ACH). Payments are processed by Stripe; I never see your card or bank details.
-              </p>
-              <form action={payInvoice} style={{ marginTop: "var(--s-5)" }}>
-                <input type="hidden" name="invoice" value={invoice.id} />
-                <button type="submit" className="btn btn--primary">
-                  Pay Invoice
-                </button>
-              </form>
-            </>
-          ) : invoice.status === "paid" ? (
-            <p>This invoice is paid. Thank you.</p>
-          ) : invoice.status === "void" ? (
-            <p>This invoice was voided and nothing is owed on it.</p>
-          ) : (
-            !processing && <p>Please contact me about settling this invoice.</p>
-          )}
-
-          {shown.length > 0 && (
-            <>
-              <h3 className="portal-sub">Payments</h3>
-              <ul className="session-list">
-                {shown.map((p) => (
-                  <li key={p.id}>
-                    <strong>{formatCents(p.amount_cents)}</strong> &middot; {PAYMENT_STATUS[p.status]}
-                    <br />
-                    <span className="muted">
-                      {p.method ? PAYMENT_METHOD[p.method] : "Payment"}, {formatDate(p.settled_at ?? p.created_at)}
-                      {p.amount_refunded_cents > 0 && `; ${formatCents(p.amount_refunded_cents)} refunded`}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-          <p style={{ marginTop: "var(--s-6)" }}>
-            <Link href="/portal/invoices" className="link">All Invoices</Link>
-          </p>
-        </div>
       </div>
     </section>
   );

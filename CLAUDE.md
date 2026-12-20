@@ -118,6 +118,21 @@ Doula care is nonclinical; say so in the service questions (FAQ) and Terms, not 
   described publicly only as "20 hours or more" at "preferential pricing". The public
   heading is "Investment", never "Rates". No subscription-style pricing or promotional
   financial comparisons.
+- **The family portal exception (Ellie, 2026-12-20).** A signed-in family may see its
+  own negotiated rate, preferential pricing percentage, arrangement total, prepaid
+  balance, remaining credit and transaction history, in `/portal` only. These come from
+  that family's records in the portal database (never from `pricing.ts`), are rendered
+  on the server, filtered by the signed-in family in every query, never cached, and
+  never appear on public pages, in metadata, structured data or the sitemap. No family
+  ever sees another family's records.
+- **Payments (Ellie, 2026-12-20).** Stripe processes payments only: Checkout in
+  one-time payment mode (cards with Apple Pay and Google Pay, and ACH Direct Debit).
+  Never enable Stripe Invoicing, Billing or subscriptions, Checkout's `invoice_creation`,
+  or Stripe Tax (off until Ellie decides otherwise). Invoices, agreements, schedules and
+  prepaid balances live in the practice's own Neon database. Sandbox keys only;
+  live keys and live-mode events are refused unless `ALLOW_LIVE_PAYMENTS=true`, which
+  only Ellie authorizes. Never use, read or connect anything belonging to Yalla
+  Childcare (its Stripe account, Neon databases or keys). See PAYMENTS_AND_PORTAL.md.
 - Never use a client photograph without documented public-use permission
   (`permission: 'approved'` in `src/content/photography.ts`). Never alter people in
   photographs, apply color filters, or use generative fill.
@@ -135,12 +150,20 @@ explicit authorization.
 - Next.js App Router + TypeScript, plain CSS (no Tailwind, no component libraries).
 - `src/content/*.ts`: all editable content and configuration (see CONTENT_GUIDE.md).
 - `src/components/*`: presentational components named after DESIGN.md patterns.
-- `src/lib/*`: availability, inquiry schema/validation, email templates, rate limiting.
-- `src/app/api/inquiry/route.ts`: the only server endpoint. Resend via `fetch`, no SDK.
+- `src/lib/*`: availability, inquiry schema/validation, email templates, rate limiting;
+  `db/` (Neon or PGlite), `auth/` (sign-in links, sessions, TOTP), `payments/` (Stripe
+  Checkout and webhook handling), `portal/` (families, agreements, sessions, invoices,
+  ledger, payments, portal email).
+- Server endpoints: `src/app/api/inquiry/route.ts` (Resend via `fetch`, no SDK) and
+  `src/app/api/stripe/webhook/route.ts` (signature-verified, idempotent). Portal and
+  admin changes are server actions in `src/app/portal/actions.ts` and
+  `src/app/admin/actions.ts`, each checking the session itself.
+- `db/migrations/*.sql`: the portal schema. Money in cents, hours in hundredths.
 - `src/styles/`: `tokens.css` (mirrors DESIGN.md), `base.css`, `chrome.css` (header,
-  menus, footer), `home.css`, `service.css`, `investment.css`, `form.css`.
+  menus, footer), `home.css`, `service.css`, `investment.css`, `form.css`, `portal.css`.
 - Routes: `/`, `/about`, `/services`, `/services/[slug]` (eight), `/investment`
-  (Investment), `/questions`, `/inquire`, `/thank-you`, `/privacy`, `/terms`.
+  (Investment), `/questions`, `/inquire`, `/thank-you`, `/privacy`, `/terms`; private:
+  `/portal/*` (families) and `/admin/*` (Ellie), dynamic, noindex, disallowed in robots.
 - Placeholder photographs: `SHOW_PHOTO_PLACEHOLDERS` in `src/content/photography.ts`
   (temporary, at Ellie's request). Replace them or switch it off before launch.
   Stock photographs (`stockPreview`, Pexels) fill slots without an approved photograph
@@ -158,6 +181,8 @@ npm install
 npm run dev          # http://localhost:3000
 npm run check        # typecheck + lint + unit tests + production build
 node scripts/screenshots.mjs   # responsive screenshots (needs `npm run build && npm start`)
+node --env-file=.env.local scripts/migrate.mjs   # apply db/migrations to Neon
+DATABASE_URL=pglite:./.data/portal node scripts/seed-portal-demo.mjs  # local demo data only
 ```
 
 ## Before calling work done
