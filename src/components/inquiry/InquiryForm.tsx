@@ -283,7 +283,7 @@ export function InquiryForm(props: InquiryFormProps) {
           onChange={(v) => set("contactMethod", v)}
         />
         {text("neighborhood", "Neighborhood or ZIP code", {
-          hint: "Optional. Please don't include your street address.",
+          hint: "Optional",
           autoComplete: "off",
           width: "short",
         })}
