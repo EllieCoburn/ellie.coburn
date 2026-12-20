@@ -217,11 +217,12 @@ Services" links point here. "Ways to Work Together" (named arrangements on a gre
 was removed at Ellie's instruction (2026-12-20); don't reintroduce named arrangements
 or bundles.
 
-## 7.8 Questions page (`/questions`) and How It Works
+## 7.8 Questions page (`/questions`)
 
 `/questions` carries the general questions (heading left, accordion right) and links
-to each service's own questions. "How It Works" (three steps) sits on /inquire under the
-availability line, with the anchor `#how-it-works`.
+to each service's own questions. "How It Works" (three steps on /inquire, with a footer
+link) was removed at Ellie's instruction (2026-12-20): it repeated the question "What
+happens after I inquire?" and the no-obligation note beneath the form.
 
 ## 7.5 Investment page (`/investment`) and Investment summaries
 
@@ -315,7 +316,7 @@ section only.
   Investment, then "Inquire" at the bottom. Focus moves in and returns;
   scroll locks only while open.
 - **Footer:** charcoal. Wordmark with descriptor and "San Diego, California"; Services,
-  Information (About Ellie, How It Works, Investment, Questions)
+  Information (About Ellie, Investment, Questions)
   and Contact columns (Title Case links); Privacy and Terms.
 
 ## 10. Forms

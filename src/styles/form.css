@@ -15,33 +15,6 @@
   align-self: flex-start;
   font-weight: 560;
 }
-.inquire__how {
-  margin-bottom: calc(-1 * var(--s-2));
-  scroll-margin-top: calc(var(--header-h, 76px) + var(--s-5));
-}
-.inquire__steps {
-  counter-reset: s;
-  border-top: 1px solid var(--line);
-}
-.inquire__steps li {
-  counter-increment: s;
-  position: relative;
-  padding: 12px 0 12px 28px;
-  border-bottom: 1px solid var(--line);
-  font-size: var(--t-small);
-  color: var(--muted);
-}
-.inquire__steps li::before {
-  content: counter(s);
-  position: absolute;
-  left: 0;
-  font-weight: 600;
-  color: var(--ink);
-}
-.inquire__steps strong {
-  font-weight: 600;
-  color: var(--ink);
-}
 .inquire__direct {
   display: flex;
   flex-wrap: wrap;

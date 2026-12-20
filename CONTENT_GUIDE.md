@@ -29,8 +29,7 @@ service copy). Headings and buttons use Title Case; body text and lists use sent
   ZIP code or map.
 - `home.ts`: the hero (statement, supporting line, one button), the About introduction
   link, the services intro (shown on /services only), the homepage "Inquiries &
-  Availability" copy, How It Works steps
-  (on /inquire), and the inquiry and thank-you copy. The homepage About section uses the
+  Availability" copy, and the inquiry and thank-you copy. The homepage About section uses the
   first paragraph of `about.bio`; /about uses all of it.
 
 ## 2. Services (`services.ts`)

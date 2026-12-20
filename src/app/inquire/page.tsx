@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { seo } from "@/content/seo";
-import { howItWorks, inquiryCopy } from "@/content/home";
+import { inquiryCopy } from "@/content/home";
 import { publishedServices } from "@/content/services";
 import { publicContact } from "@/content/contact";
 import { getActiveAnnouncement } from "@/lib/availability";
@@ -44,16 +44,6 @@ export default function InquirePage() {
           </ExpiryGuard>
         )}
         <p className="t-lead inquire__supporting">{inquiryCopy.supporting}</p>
-        <h2 id="how-it-works" className="t-card inquire__how">
-          {howItWorks.heading}
-        </h2>
-        <ol className="inquire__steps">
-          {howItWorks.steps.map((s) => (
-            <li key={s.title}>
-              <strong>{s.title}.</strong> {s.text}
-            </li>
-          ))}
-        </ol>
         {direct.length > 0 && (
           <ul className="inquire__direct">
             {direct.map((d) => (

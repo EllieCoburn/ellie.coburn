@@ -29,16 +29,6 @@ export const homeInquiry = {
   investmentLabel: "View Investment Details",
 };
 
-/** "How it works": the three steps after an inquiry (consistent with the FAQ answer). */
-export const howItWorks = {
-  heading: "How It Works",
-  steps: [
-    { title: "Send an Inquiry", text: "Share a few details about your household and the services you're considering." },
-    { title: "Initial Conversation", text: "I'll contact you to discuss your family, your schedule, and your priorities." },
-    { title: "Estimate", text: "You'll receive an estimate before anything is booked." },
-  ],
-};
-
 export const inquiryCopy = {
   heading: "Service Inquiries",
   supporting:

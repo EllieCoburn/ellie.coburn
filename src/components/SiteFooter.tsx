@@ -43,9 +43,6 @@ export function SiteFooter() {
             <li>
               <Link href="/about" className="footer__link">About Ellie</Link>
             </li>
-            <li>
-              <Link href="/inquire#how-it-works" className="footer__link">How It Works</Link>
-            </li>
             {hasPublishedRates() && (
               <li>
                 <Link href="/investment" className="footer__link">Investment</Link>
