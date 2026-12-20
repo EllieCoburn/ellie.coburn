@@ -56,7 +56,7 @@ export const photos: PhotoSlot[] = [
     orientation: "landscape", ratio: "5:4 (desktop crop) and 4:5 (mobile crop); supply 3:2 or larger",
     recommendedFile: "/images/hero/ellie-at-home.jpg",
     // Ellie with her own child, chosen by Ellie for the homepage on 2026-12-20 (the same
-    // photograph as family-2 on /about). Cropped at her request to remove the wall sign and
+    // photograph as family-2, which Ellie removed from the /about row on 2026-12-20). Cropped at her request to remove the wall sign and
     // come closer to the bath; crop only, nothing else changed.
     src: "/images/hero/ellie-at-home.jpg",
     permission: "approved",

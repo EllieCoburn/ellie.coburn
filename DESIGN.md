@@ -169,10 +169,10 @@ The approved portrait (4:5, sticky on desktop, cols 1–5) beside the h1 "Ellie 
 M.Ed., PCD(DONA)" and the full approved biography (EDITORIAL_GUIDELINES.md §10), the
 first paragraph at lead size. Then, on the warm band, "Education & Professional
 Qualifications" (heading cols 1–4) and the four lists in two columns (cols 5–12).
-Then Ellie's seven family photographs (approved
+Then Ellie's six family photographs (approved
 2026-12-19 and 2026-12-20, /about only) as a **row of whole photographs**: each shown in full, never
 cropped, at one shared height. From 1200px the height is set from the row's width so
-all fit, but never below 300px (with seven photographs the row scrolls); below that the row is 400px (480px from 768px) tall and scrolls sideways
+all fit, but never below 300px (with six photographs the row scrolls); below that the row is 400px (480px from 768px) tall and scrolls sideways
 with snap points, bleeding to the screen edge so the next photograph shows. The row is a
 focusable, labelled region for keyboard scrolling. Square corners, no captions, no
 motion. Beneath the row, Ellie's three-paragraph personal note in body size, starting at
@@ -309,8 +309,9 @@ top with links, inline text prefixed "Error:" for screen readers, `aria-invalid`
 - With placeholders off, a missing photograph changes the composition; nothing is
   drawn in its place, and no paragraphs are added to compensate.
 - Approved photographs today: the homepage hero (Ellie with her own child in the kitchen,
-  a crop of the /about bath photograph chosen by Ellie, 2026-12-20), Ellie's portrait
-  (homepage About and /about), seven
+  a crop of Ellie's bath photograph chosen by her, 2026-12-20; at her request it no longer
+  appears in the /about row), Ellie's portrait
+  (homepage About and /about), six
   family photographs (the /about photograph row only) Ellie with her own child in the
   Infancy & Childhood gallery entry, and a client family's photograph
   in the Postpartum gallery entry (homepage and /services; written permission confirmed
