@@ -3,7 +3,7 @@ import Link from "next/link";
 import { seo } from "@/content/seo";
 import { about } from "@/content/about";
 import { Photo, getPhoto, hasPicture } from "@/components/Photo";
-import { PhotoAccordion, type AccordionPhoto } from "@/components/about/PhotoAccordion";
+import { PhotoStrip, type StripPhoto } from "@/components/about/PhotoStrip";
 
 export const metadata: Metadata = {
   title: seo.about.title,
@@ -20,9 +20,9 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   const portrait = hasPicture(about.photos.portrait) ? about.photos.portrait : null;
   // Only approved photographs reach the browser.
-  const family: AccordionPhoto[] = about.photos.family.flatMap((id) => {
+  const family: StripPhoto[] = about.photos.family.flatMap((id) => {
     const p = getPhoto(id);
-    return p ? [{ id: p.id, src: p.src, alt: p.alt, width: p.width, height: p.height, focal: p.focal ?? "50% 50%" }] : [];
+    return p ? [{ id: p.id, src: p.src, alt: p.alt, width: p.width, height: p.height }] : [];
   });
   return (
     <>
@@ -49,7 +49,7 @@ export default function AboutPage() {
       {family.length > 0 && (
         <section className="section about-photos">
           <div className="wrap">
-            <PhotoAccordion photos={family} label="Photographs of Ellie with family" />
+            <PhotoStrip photos={family} label="Photographs of Ellie with family" />
           </div>
         </section>
       )}

@@ -55,7 +55,7 @@ today.
 |---|---|---|---|
 | `hero` | Homepage hero, ~55% of the first screen | landscape, 3:2 · 3000×2000 (cropped tall on desktop, 3:2 tablet, square phone) | The statement alone |
 | `ellie-portrait` | Homepage About and /about, left column | 4:5 crop · 1333×2000. **In use** (approved 2026-12-19) | Text spans the width |
-| `family-1`…`family-4` | /about photograph accordion only | as supplied. **In use** (approved 2026-12-19: Ellie's own children, the other adult agreed, photographer's permission confirmed) | Accordion hidden |
+| `family-1`…`family-4` | /about photograph row only (shown whole, never cropped) | as supplied. **In use** (approved 2026-12-19: Ellie's own children, the other adult agreed, photographer's permission confirmed) | Row hidden |
 | `ellie-at-work` | Reserved | 4:5 · 1600×2000 | Not placed |
 | `{service}-card` ×8 | Homepage and /services gallery | 4:5 · 1600×2000 (square on tablets) | Compact typographic index |
 | `{service}-opening` ×6 | Service page introduction, right column | 4:3 · 2400×1800 | "What's Included" index |

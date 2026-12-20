@@ -41,7 +41,7 @@ export const photos: PhotoSlot[] = [
     alt: "Ellie Coburn outdoors in soft light, smiling, in tortoiseshell glasses and a pale green shirt",
     focal: "50% 30%",
   }),
-  // About page family photographs (side-by-side accordion). Supplied by Ellie on
+  // About page family photographs (a row of whole photographs). Supplied by Ellie on
   // 2026-12-19, who confirmed that the children are her own (no foster placements),
   // that the other adult in the beach photograph agreed to appear, and that she has the
   // photographer's permission for commercial use. Resized and stripped of metadata only.
@@ -54,7 +54,7 @@ export const photos: PhotoSlot[] = [
   ] as const).map(([id, alt, width, height, focal]) =>
     slot({
       id,
-      placement: "About page, family photographs accordion",
+      placement: "About page, family photographs row (shown whole, never cropped)",
       subject: "Ellie with family, as supplied",
       orientation: width === height ? "square" : "portrait",
       ratio: width === height ? "1:1" : "2:3",
