@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { seo } from "@/content/seo";
 import { about } from "@/content/about";
 import { Photo, getPhoto, hasPicture } from "@/components/Photo";
+import { InquiryPanel } from "@/components/InquiryPanel";
 import { PhotoStrip, type StripPhoto } from "@/components/about/PhotoStrip";
 
 export const metadata: Metadata = {
@@ -73,12 +73,8 @@ export default function AboutPage() {
             {about.personal.map((p) => (
               <p key={p}>{p}</p>
             ))}
-            <div className="actions about-personal__actions">
-              <Link href="/inquire" className="btn btn--primary">
-                Inquire About Services
-              </Link>
-            </div>
           </div>
+          <InquiryPanel />
         </div>
       </section>
     </>

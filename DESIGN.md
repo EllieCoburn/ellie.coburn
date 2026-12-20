@@ -159,7 +159,8 @@ focusable, labelled region for keyboard scrolling. Square corners, no captions, 
 motion. Beneath the row, Ellie's three-paragraph personal note in body size, starting at
 the left margin under the first photograph, at most 40em wide (not pushed to the right
 column, which left an empty half-page beside it; Ellie, 2026-12-20), followed by "Inquire About Services"
-(Ellie placed the qualifications above the note, 2026-12-20). (Ellie rejected a hover
+(Ellie placed the qualifications above the note, 2026-12-20), set as the inquiry
+panel (§8.5). (Ellie rejected a hover
 accordion that showed partial photographs, 2026-12-20.)
 
 ## 7.7 Services page (`/services`)
@@ -212,6 +213,25 @@ dressed up), §14 (pricing tiers dressed as subscription plans).
 - Press: `scale(0.98)`. Minimum target 44px. On the green band, primary inverts.
 - Disclosures: native `<details>`, full-width summary row with a +/– icon, hairlines.
 - Focus: 2px solid `--ink` outline, 3px offset; paper-colored on dark bands.
+
+## 8.5 Inquiry panel
+
+Added 2026-12-20 at Ellie's request, to close /about with more presence than a lone
+button. One `--stone` panel inset within the page margins (square corners, no border or
+shadow): "Inquiries & Availability" at subsection size, the current availability line
+(when active) and one muted sentence on the left; the primary "Inquire About Services"
+button on the right, vertically centered. From 768px text and button sit side by side;
+below that the button follows the text. One per page, at the end of the last plain
+section only.
+
+- **Almost works:** the homepage Inquiries & Availability band (§6.5) has the same
+  content, but as a full-width band with two columns it is too heavy straight after a
+  photograph row and a short note.
+- **Reference:** `design-references/apple.md` (restraint; one action per view).
+- **§14:** no eyebrow, no italic accent in the heading, no pill button, no lavender or
+  other new color, no rounded container, no shadow. Ellie's example (a Yalla
+  membership banner) used all of these; only its composition was taken, in this
+  site's own tokens, to keep the practice separate from Yalla.
 
 ## 9. Header, availability and footer
 

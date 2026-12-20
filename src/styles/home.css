@@ -504,9 +504,6 @@
   }
 }
 /* Ellie's personal note beneath the photographs, aligned with the biography column. */
-.about-personal__actions {
-  margin-top: var(--s-4);
-}
 .about-personal {
   display: flex;
   flex-direction: column;
@@ -531,5 +528,39 @@
   }
   .photo-strip__list {
     padding-bottom: 0;
+  }
+}
+
+/* ── Inquiry panel (DESIGN.md §8.5): one inset stone panel, text left, button right ── */
+
+.inquiry-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-6);
+  margin-top: var(--s-9);
+  padding: var(--s-7) var(--s-5);
+  background: var(--stone);
+}
+.inquiry-panel__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  max-width: 40em;
+}
+.inquiry-panel__availability {
+  color: var(--ink);
+  font-weight: 560;
+}
+@media (min-width: 768px) {
+  .inquiry-panel {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-7);
+    padding: var(--s-8) var(--s-8);
+  }
+  .inquiry-panel__button {
+    flex-shrink: 0;
   }
 }
