@@ -59,6 +59,10 @@ SERVICE_VERIFICATION_CHECKLIST.md)
   own adoptive motherhood (published by Ellie's choice, 2026-12-19, in her biography
   only)
 
+- Postgraduate research at the intersection of biocultural anthropology, human
+  development, and the social and cultural dimensions of care (stated by Ellie,
+  2026-12-20; ongoing research, not a degree)
+
 **Training and approaches**
 - Birth doula training (training, not certification)
 - Positive Discipline parent education; California mandated reporter training
@@ -257,6 +261,25 @@ in Ellie's wording: Academic Background, Credentials & Certifications, Professio
 Caregiving Experience, and Specialized Training & Approaches.
 
 No closing quotation, sentimental conclusion, badges or statistics beneath it.
+
+**Personal note (/about only, beneath the family photographs).** Ellie's own wording
+(2026-12-20), in the third person by her choice. Preserve it exactly:
+
+> Ellie lives in central San Diego with her beautiful wife and their nine-year-old son
+> and eight-year-old daughter. Together, they are avid campers, lovers of national
+> parks, and enthusiastic explorers of the natural world.
+>
+> A storyteller at heart, Ellie is a writer, a novice painter, and an avid reader and
+> collector of books. Deeply egalitarian in her worldview, she is an outspoken advocate
+> for human rights, systemic reform, and the collective responsibility of caring for
+> one another.
+>
+> Outside of her professional and family life, Ellie continues to pursue postgraduate
+> research at the intersection of biocultural anthropology, human development, and the
+> social and cultural dimensions of care.
+
+Don't repeat these family details (her wife, her children or their ages) anywhere
+else, and update the children's ages only when Ellie does.
 
 ## 11. Automated email
 

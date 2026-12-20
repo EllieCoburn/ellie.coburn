@@ -75,6 +75,16 @@ export const about = {
     ],
   },
   /** The approved portrait. Shown here; the hero uses only the separate "hero" slot. */
+  /**
+   * Beneath the family photographs on /about only. Ellie's own wording (2026-12-20),
+   * in the third person by her choice. Preserve it exactly, and don't repeat these
+   * family details anywhere else on the site.
+   */
+  personal: [
+    "Ellie lives in central San Diego with her beautiful wife and their nine-year-old son and eight-year-old daughter. Together, they are avid campers, lovers of national parks, and enthusiastic explorers of the natural world.",
+    "A storyteller at heart, Ellie is a writer, a novice painter, and an avid reader and collector of books. Deeply egalitarian in her worldview, she is an outspoken advocate for human rights, systemic reform, and the collective responsibility of caring for one another.",
+    "Outside of her professional and family life, Ellie continues to pursue postgraduate research at the intersection of biocultural anthropology, human development, and the social and cultural dimensions of care.",
+  ],
   photos: {
     portrait: "ellie-portrait",
     /** /about only, in this order (photography.ts). */

@@ -50,6 +50,11 @@ export default function AboutPage() {
         <section className="section about-photos">
           <div className="wrap">
             <PhotoStrip photos={family} label="Photographs of Ellie with family" />
+            <div className="about-personal">
+              {about.personal.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
           </div>
         </section>
       )}

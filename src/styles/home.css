@@ -504,6 +504,21 @@
     --strip-h: 480px;
   }
 }
+/* Ellie's personal note beneath the photographs, aligned with the biography column. */
+.about-personal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  max-width: 40em;
+  margin-top: var(--s-7);
+}
+@media (min-width: 1024px) {
+  .about-personal {
+    margin-left: calc(50% + var(--gutter) / 2);
+    max-width: none;
+  }
+}
+
 /* Wide screens: the height is set from the row's own width so all four photographs
    fit whole (three 2:3 photographs and one square = 3 heights, plus three gaps). */
 @media (min-width: 1200px) {

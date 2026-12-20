@@ -39,7 +39,9 @@ lasting personal professional identity.
   navigation, copy, form options, FAQs, metadata, structured data or client bundles.
 - **Adoptive motherhood** is mentioned in the About biography only, in Ellie's own
   words (her choice, 2026-12-19). Don't repeat it, or her foster and NICU history,
-  anywhere else, and never identify a placement.
+  anywhere else, and never identify a placement. Her family (wife, son and daughter,
+  their ages) appears only in her personal note on /about (her choice, 2026-12-20;
+  EDITORIAL_GUIDELINES.md §10); never name them or add detail.
 - **Certifications** (DONA postpartum doula, CTC Program Director Permit, CPR, BLS,
   First Aid) are Ellie's own statements (2026-12-19). Keep evidence and renewal dates in
   SERVICE_VERIFICATION_CHECKLIST.md, and remove a certification from the site if it
