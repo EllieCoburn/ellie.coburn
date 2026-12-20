@@ -11,7 +11,7 @@ They apply to every session, every page and every revision.
 
 **Ellie Coburn, M.Ed.: In Service of Family Life.** The professional website of a San
 Diego-based postpartum doula, early childhood educator and family care professional. Its job is to generate qualified
-private-client inquiries (initially for January and February 2027) and to establish a
+private-client inquiries (booking throughout 2027) and to establish a
 lasting personal professional identity.
 
 - **Wordmark:** Ellie Coburn. **Descriptor:** In Service of Family Life.

@@ -208,7 +208,7 @@ Arrangement links read "Inquire" with the arrangement's name for screen readers.
   sentence case and its full stop.
 - List items: sentence case, nouns first, no trailing punctuation.
 - Numbers: services are never numbered.
-- Dates: "January and February 2027". Place: "San Diego".
+- Dates: "January 2027", "2027" (Ellie is booking throughout 2027, 2026-12-20). Place: "San Diego".
 - Metadata: `Primary phrase in San Diego | Ellie Coburn`; descriptions are one natural
   sentence of 140–160 characters.
 

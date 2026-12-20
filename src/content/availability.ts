@@ -24,11 +24,11 @@ export interface Announcement {
 
 export const announcements: Announcement[] = [
   {
-    id: "winter-2027",
+    id: "2027",
     enabled: true,
-    message: "Booking January & February 2027",
+    message: "Booking for 2027",
     startDate: "2026-12-01",
-    endDate: "2027-02-28",
+    endDate: "2027-12-31",
     cta: { label: "Inquire", href: "/inquire" },
   },
 ];

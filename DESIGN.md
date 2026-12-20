@@ -235,7 +235,7 @@ section only.
 
 ## 9. Header, availability and footer
 
-- **No announcement bar.** Availability ("Booking January & February 2027") appears in
+- **No announcement bar.** Availability ("Booking for 2027") appears in
   the homepage's Inquiries & Availability section, at the top of /inquire and in each
   service page's "Availability and Inquiries". It expires automatically
   (`availability.ts`).
