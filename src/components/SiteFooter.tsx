@@ -72,12 +72,12 @@ export function SiteFooter() {
             </li>
             {c.emailHref && (
               <li>
-                <a href={c.emailHref} className="footer__link">Email</a>
+                <a href={c.emailHref} className="footer__link">{c.email}</a>
               </li>
             )}
-            {c.smsHref && (
+            {c.telHref && (
               <li>
-                <a href={c.smsHref} className="footer__link">Text</a>
+                <a href={c.telHref} className="footer__link">{c.phoneDisplay}</a>
               </li>
             )}
             {c.instagramUrl && (

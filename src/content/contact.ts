@@ -8,8 +8,9 @@
  * Never use Yalla contact details. See CONTENT_GUIDE.md §3.
  */
 export const contact = {
-  email: { value: "", published: false },
-  phone: { value: "", display: "", published: false },
+  // Confirmed by Ellie, 2026-12-20.
+  email: { value: "hello@elliecoburn.com", published: true },
+  phone: { value: "+16198761089", display: "619.876.1089", published: true },
   /** Text messages use the phone number above. */
   allowText: true,
   allowCall: true,

@@ -61,9 +61,10 @@ anchors in the "What's Included" index.
 
 ## 3. Contact (`contact.ts`)
 
-Email, phone (for Text and Call links) and Instagram are empty and unpublished. To publish
-one: fill in the value, set `published: true`. They then appear in the footer, the mobile
-menu ("Text Ellie"), the inquiry page and the form's fallback messages. Never use Yalla
+Email (hello@elliecoburn.com) and phone (619.876.1089) are published (confirmed by
+Ellie, 2026-12-20); Instagram is empty and unpublished. To publish one: fill in the
+value, set `published: true`. They appear in the footer (address and number), the mobile
+menu ("Text Ellie"), the inquiry page, structured data and the form's fallback messages. Never use Yalla
 contact details.
 
 ## 4. Availability notice (`availability.ts`)

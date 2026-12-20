@@ -22,6 +22,7 @@ export function personSchema() {
     homeLocation: { "@type": "City", name: site.city, address: { "@type": "PostalAddress", addressLocality: site.city, addressRegion: site.region, addressCountry: site.country } },
     knowsAbout: publishedServices.map((s) => s.title ?? s.name),
     ...(c.email ? { email: c.email } : {}),
+    ...(c.telHref ? { telephone: c.telHref.slice(4) } : {}),
     ...(c.instagramUrl ? { sameAs: [c.instagramUrl] } : {}),
   };
 }
