@@ -74,8 +74,8 @@ export async function familyBlock(db: DbOrTx, familyId: string, id: string) {
   return shape(rows)[0] ?? null;
 }
 
-export function isUuid(s: string) {
-  return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s);
+export function isUuid(s: unknown): s is string {
+  return typeof s === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s);
 }
 
 export interface FamilyInvoice {

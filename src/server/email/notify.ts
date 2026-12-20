@@ -26,6 +26,11 @@ async function recipients(db: DbOrTx, familyId: string, need: "calendar" | "bill
   return rows.filter((r) => !r.archivedAt && r.access !== "none" && (need === "calendar" ? canSeeCalendar(r.access as Access) : canSeeBilling(r.access as Access)));
 }
 
+/** Email addresses that would receive a family's schedule or billing email. */
+export async function recipientEmails(db: DbOrTx, familyId: string, need: "calendar" | "billing") {
+  return (await recipients(db, familyId, need)).map((r) => r.email!);
+}
+
 async function sendAll(db: DbOrTx, familyId: string, need: "calendar" | "billing", template: string, key: string, render: (name: string) => Rendered) {
   const results: SendResult[] = [];
   for (const r of await recipients(db, familyId, need)) {

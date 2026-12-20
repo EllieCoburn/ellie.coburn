@@ -15,7 +15,7 @@ export interface CalState {
   today: string;
 }
 
-/** Works out the visible local-date range for a view (weeks start on Sunday). */
+/** Works out the visible local-date range for a view (weeks start on Monday, as recurrence does). */
 export function calendarState(viewParam: string | undefined, dateParam: string | undefined, allowed: CalView[], fallback: CalView = "agenda"): CalState {
   const view = (allowed as string[]).includes(viewParam ?? "") ? (viewParam as CalView) : fallback;
   const today = todayLocal();

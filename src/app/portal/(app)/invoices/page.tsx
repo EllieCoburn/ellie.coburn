@@ -1,3 +1,4 @@
+import { stripeConfigured } from "@/server/billing/stripe";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getDb } from "@/server/db";
@@ -15,6 +16,7 @@ export default async function PortalInvoices({ searchParams }: { searchParams: P
   const ctx = await requirePortal("billing");
   const q = await searchParams;
   const db = getDb();
+  const online = stripeConfigured();
   const today = todayLocal();
   const [all, credit, pays] = await Promise.all([familyInvoiceList(db, ctx.familyId, today), familyCredit(db, ctx.familyId), familyPayments(db, ctx.familyId)]);
   const outstanding = all.filter((i) => i.status === "issued" && i.balanceCents > 0);
@@ -95,7 +97,7 @@ export default async function PortalInvoices({ searchParams }: { searchParams: P
                   <a href={`/portal/files/invoice/${i.id}`} className="link">
                     Download PDF<span className="sr-only"> of invoice {i.number}</span>
                   </a>
-                  {i.canPay ? (
+                  {i.canPay && online ? (
                     <form action={payInvoice} className="inline-form">
                       <input type="hidden" name="invoiceId" value={i.id} />
                       <button type="submit" className="link-button">

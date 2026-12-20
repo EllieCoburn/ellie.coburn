@@ -2,6 +2,7 @@ import "server-only";
 import { and, eq, inArray, ne, sql } from "drizzle-orm";
 import type { Db, DbOrTx, Tx } from "../db";
 import { creditLedger, invoices, paymentAllocations, paymentAttempts, payments, refunds, PAYMENT_METHODS } from "../db/schema";
+import { isValidDate } from "../core/time";
 import { audit } from "../audit";
 import { appendEntry, creditBalance, lockFamily } from "./ledger";
 import { invoiceMoney, nextReceiptNumber } from "./invoices";
@@ -39,7 +40,7 @@ async function owedOn(tx: DbOrTx, invoiceId: string, excludePaymentId?: string) 
  * with any excess going to prepaid credit and flagged in the audit log. To an advance
  * request: allocated to it and added to prepaid credit. With no invoice: prepaid credit.
  */
-async function allocate(tx: Tx, p: typeof payments.$inferSelect, invoiceId: string | null, actor: string | null, _today: string) {
+async function allocate(tx: Tx, p: typeof payments.$inferSelect, invoiceId: string | null, actor: string | null) {
   await tx.delete(paymentAllocations).where(eq(paymentAllocations.paymentId, p.id));
   if (!invoiceId) {
     if (p.status === "succeeded")
@@ -84,6 +85,7 @@ export interface ExternalPaymentInput {
 export async function recordExternalPayment(db: Db, input: ExternalPaymentInput, actor: string | null, today: string) {
   if (!Number.isSafeInteger(input.amountCents) || input.amountCents <= 0) throw new PaymentError("Enter an amount.");
   if (!(PAYMENT_METHODS as readonly string[]).includes(input.method) || input.method === ("stripe" as string)) throw new PaymentError("Choose a payment method.");
+  if (!isValidDate(input.receivedOn) || input.receivedOn > today) throw new PaymentError("The date received can't be in the future.");
   const result = await db.transaction(async (tx) => {
     await lockFamily(tx, input.familyId);
     const year = Number(input.receivedOn.slice(0, 4));
@@ -102,7 +104,7 @@ export async function recordExternalPayment(db: Db, input: ExternalPaymentInput,
         succeededAt: new Date(),
       })
       .returning();
-    const a = await allocate(tx, p, input.invoiceId, actor, today);
+    const a = await allocate(tx, p, input.invoiceId, actor);
     await audit(tx, { actor, action: "record_payment", entity: "payment", entityId: p.id, familyId: input.familyId, details: { method: input.method, amountCents: input.amountCents, invoiceId: input.invoiceId, ...a } });
     return { payment: p, ...a };
   });
@@ -256,7 +258,7 @@ export async function settleCheckout(db: Db, o: StripeOutcome, today: string) {
     }
     let allocation = { allocatedCents: 0, excessCents: 0 };
     if (status === "failed") await tx.delete(paymentAllocations).where(eq(paymentAllocations.paymentId, p.id));
-    else allocation = await allocate(tx, p, attempt.invoiceId, null, today);
+    else allocation = await allocate(tx, p, attempt.invoiceId, null);
     await tx
       .update(paymentAttempts)
       .set({ status: status === "failed" ? "failed" : "complete" })

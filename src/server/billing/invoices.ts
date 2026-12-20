@@ -279,38 +279,7 @@ export async function issueInvoice(db: Db, invoiceId: string, actor: string | nu
         actor,
       });
     }
-    const [primary] = await tx
-      .select({ name: familyMembers.name })
-      .from(familyMembers)
-      .where(and(eq(familyMembers.familyId, draft.familyId), eq(familyMembers.isPrimary, true)));
-    const snapshot: InvoiceSnapshot = {
-      number,
-      issueDate,
-      dueDate,
-      periodStart: draft.periodStart,
-      periodEnd: draft.periodEnd,
-      kind: draft.kind,
-      billedTo: { name: fam.displayName, lines: [primary?.name, ...(fam.billingAddress ?? fam.serviceAddress ?? "").split("\n")].filter((x): x is string => Boolean(x && x.trim())) },
-      business: settings.business,
-      lines: lines.map((l) => ({
-        sortOrder: l.sortOrder,
-        kind: l.kind,
-        serviceDate: l.serviceDate,
-        description: l.description,
-        detail: l.detail,
-        quantityMilli: l.quantityMilli,
-        unitLabel: l.unitLabel,
-        rateCents: l.rateCents,
-        amountCents: l.amountCents,
-      })),
-      ...totals,
-      creditAppliedCents: apply,
-      creditBalanceBeforeCents: draft.kind === "advance" || (before === 0 && apply === 0) ? null : before,
-      creditBalanceAfterCents: draft.kind === "advance" || (before === 0 && apply === 0) ? null : before - apply,
-      amountDueCents: totals.totalCents - apply,
-      message: draft.message,
-      paymentInstructions: draft.paymentInstructions ?? settings.defaultPaymentInstructions,
-    };
+    const snapshot = await buildSnapshot(tx, draft, lines, { number, issueDate, dueDate, before, apply, totals });
     const [issued] = await tx
       .update(invoices)
       .set({ status: "issued", number, issueDate, dueDate, ...totals, creditAppliedCents: apply, snapshot, issuedAt: new Date(), updatedAt: new Date() })
@@ -321,6 +290,70 @@ export async function issueInvoice(db: Db, invoiceId: string, actor: string | nu
     await audit(tx, { actor, action: "issue", entity: "invoice", entityId: invoiceId, familyId: draft.familyId, details: { number, totalCents: totals.totalCents, creditAppliedCents: apply } });
     return issued;
   });
+}
+
+type DraftRow = typeof invoices.$inferSelect;
+type LineRow = typeof invoiceLines.$inferSelect;
+
+/** The frozen document an invoice shows. Shared by issuing and the draft preview. */
+async function buildSnapshot(
+  db: DbOrTx,
+  draft: DraftRow,
+  lines: LineRow[],
+  o: { number: string; issueDate: string; dueDate: string | null; before: number; apply: number; totals: ReturnType<typeof invoiceTotals> },
+): Promise<InvoiceSnapshot> {
+  const [fam] = await db.select().from(families).where(eq(families.id, draft.familyId));
+  const settings = await getSettings(db);
+  const [primary] = await db
+    .select({ name: familyMembers.name })
+    .from(familyMembers)
+    .where(and(eq(familyMembers.familyId, draft.familyId), eq(familyMembers.isPrimary, true)));
+  const noCredit = draft.kind === "advance" || (o.before === 0 && o.apply === 0);
+  return {
+    number: o.number,
+    issueDate: o.issueDate,
+    dueDate: o.dueDate,
+    periodStart: draft.periodStart,
+    periodEnd: draft.periodEnd,
+    kind: draft.kind,
+    billedTo: { name: fam.displayName, lines: [primary?.name, ...(fam.billingAddress ?? fam.serviceAddress ?? "").split("\n")].filter((x): x is string => Boolean(x && x.trim())) },
+    business: settings.business,
+    lines: lines.map((l) => ({
+      sortOrder: l.sortOrder,
+      kind: l.kind,
+      serviceDate: l.serviceDate,
+      description: l.description,
+      detail: l.detail,
+      quantityMilli: l.quantityMilli,
+      unitLabel: l.unitLabel,
+      rateCents: l.rateCents,
+      amountCents: l.amountCents,
+    })),
+    ...o.totals,
+    creditAppliedCents: o.apply,
+    creditBalanceBeforeCents: noCredit ? null : o.before,
+    creditBalanceAfterCents: noCredit ? null : o.before - o.apply,
+    amountDueCents: o.totals.totalCents - o.apply,
+    message: draft.message,
+    paymentInstructions: draft.paymentInstructions ?? settings.defaultPaymentInstructions,
+  };
+}
+
+/**
+ * What a draft would look like if issued today, for the preview. Nothing is stored,
+ * numbered or applied; the number reads "Draft".
+ */
+export async function draftSnapshot(db: DbOrTx, invoiceId: string, today: string): Promise<InvoiceSnapshot | null> {
+  const [draft] = await db.select().from(invoices).where(eq(invoices.id, invoiceId));
+  if (!draft || draft.status !== "draft") return null;
+  const lines = await db.select().from(invoiceLines).where(eq(invoiceLines.invoiceId, invoiceId)).orderBy(asc(invoiceLines.sortOrder));
+  const totals = invoiceTotals(lines);
+  const [fam] = await db.select({ terms: families.paymentTermsDays }).from(families).where(eq(families.id, draft.familyId));
+  const issueDate = draft.issueDate ?? today;
+  const dueDate = draft.dueDate ?? addDays(issueDate, fam.terms);
+  const before = await creditBalance(db, draft.familyId);
+  const apply = draft.kind === "advance" ? 0 : creditToApply({ requestedCents: draft.plannedCreditCents, availableCents: before, totalCents: Math.max(0, totals.totalCents) });
+  return buildSnapshot(db, draft, lines, { number: "Draft", issueDate, dueDate, before, apply, totals });
 }
 
 /**

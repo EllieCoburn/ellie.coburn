@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getDb } from "@/server/db";
 import { requirePortal } from "@/server/auth/session";
 import { familyInvoice, invoicePayments } from "@/server/portal/data";
+import { stripeConfigured } from "@/server/billing/stripe";
 import { balanceDue, canPayOnline, isOverdue, paymentStatus } from "@/server/core/billing";
 import { formatUsd } from "@/server/core/money";
 import { formatDate, todayLocal } from "@/server/core/time";
@@ -32,7 +33,7 @@ export default async function PortalInvoice({ params, searchParams }: { params: 
   const today = todayLocal();
   const due = Math.max(0, balanceDue(m) - m.processingCents);
   const pays = await invoicePayments(db, ctx.familyId, id);
-  const canPay = canPayOnline(m);
+  const canPay = canPayOnline(m) && stripeConfigured();
   return (
     <>
       <div className="page-head">

@@ -135,7 +135,7 @@ export function Month({ events, state, newHref, emptyText }: { events: CalEvent[
     <>
       <div className="month month--wide" role="table" aria-label={state.title}>
         <div role="row" style={{ display: "contents" }}>
-          {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => (
+          {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => (
             <div key={d} role="columnheader" className="month__dow">
               {d}
             </div>

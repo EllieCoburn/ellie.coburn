@@ -1,3 +1,4 @@
+import { stripeConfigured } from "@/server/billing/stripe";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getDb } from "@/server/db";
@@ -96,7 +97,7 @@ export default async function PortalOverview() {
                   <p className="tabular">{formatUsd(i.balanceCents)}</p>
                   <InvoiceStatus status={i.status} payment={i.payment} overdue={i.overdue} />
                 </div>
-                {i.canPay ? (
+                {i.canPay && stripeConfigured() ? (
                   <div className="row__actions">
                     <form action={payInvoice}>
                       <input type="hidden" name="invoiceId" value={i.id} />

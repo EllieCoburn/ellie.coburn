@@ -342,6 +342,9 @@
   display: flex;
   gap: var(--s-2);
 }
+.cal-bar__nav {
+  flex-wrap: wrap;
+}
 .seg a {
   display: inline-flex;
   align-items: center;
@@ -847,4 +850,72 @@
 }
 .mt-8 {
   margin-top: var(--s-8);
+}
+
+/* Admin: weekday choices for repeating support, as compact bordered toggles. */
+.weekday-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.check--inline {
+  align-items: center;
+  gap: var(--s-2);
+  padding: 0 var(--s-3);
+  border: 1px solid var(--field-line);
+  border-radius: 4px;
+}
+.check--inline input {
+  margin-top: 0;
+}
+/* Filter selects sit on one line with the filter button. */
+.filters label {
+  flex: 1 1 12rem;
+  max-width: 20rem;
+}
+.filters select.field__input {
+  width: 100%;
+  font-size: var(--t-small);
+}
+.line__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+/* Billing segments of a support block, one fieldset per line. */
+.bill-segs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.bill-seg {
+  padding-block: var(--s-5);
+  border-bottom: 1px solid var(--line);
+}
+.row__check {
+  width: 20px;
+  height: 20px;
+  margin-top: 4px;
+  accent-color: var(--charcoal);
+  flex: none;
+}
+.error-text {
+  color: var(--error);
+  font-size: var(--t-small);
+  margin: 0;
+}
+/* The plain-text version of an email, as the family will read it. */
+.email-preview {
+  margin: var(--s-4) 0;
+  padding: var(--s-5);
+  background: var(--warm);
+  font: inherit;
+  font-size: var(--t-small);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 40em;
 }

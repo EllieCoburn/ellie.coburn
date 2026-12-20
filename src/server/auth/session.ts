@@ -99,7 +99,14 @@ export async function getAdminSession() {
   return s;
 }
 
-/** Every admin page, action and download calls this: a signed-in administrator who has passed MFA. */
+/** For file downloads: the administrator, or null (the route answers 404 rather than redirecting). */
+export async function adminOrNull(): Promise<AdminContext | null> {
+  const s = await getAdminSession();
+  if (!s || !s.user.totpEnabledAt || !s.mfaVerified) return null;
+  return { userId: s.user.id, email: s.user.email, name: s.user.name, tokenHash: s.tokenHash };
+}
+
+/** Every admin page and action calls this: a signed-in administrator who has passed MFA. */
 export async function requireAdmin(): Promise<AdminContext> {
   const s = await getAdminSession();
   if (!s) redirect("/admin/login");

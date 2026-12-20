@@ -52,6 +52,8 @@ export default async function PortalCalendar({ searchParams }: { searchParams: P
           <Link href="/portal/calendar?history=1" className="link">
             Past Support
           </Link>
+          {/* A file download from a route handler, not a page: a plain link is right here. */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a href="/portal/files/ics" className="link">
             Add Upcoming to My Calendar
           </a>
