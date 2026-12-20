@@ -273,7 +273,7 @@ export const faqGroups: FaqGroup[] = [
         id: "travel",
         question: "Can you help us prepare for travel?",
         answer:
-          "Yes. Before you leave, I can prepare packing lists, pack for children and infants, and prepare the house. When you return, I can unpack, take care of laundry, and restock groceries. Childcare during family travel can be arranged separately.",
+          "Yes. Before you leave, I can prepare packing lists, pack for children and infants, and prepare the house. When you return, I can unpack, take care of laundry, and restock groceries.",
         published: true,
       },
       {

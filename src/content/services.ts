@@ -107,7 +107,7 @@ export const services: Service[] = [
     name: "Infancy & Childhood",
     published: true,
     summary: "Private childcare for infants and children, occasional or recurring, including evenings, weekends, and overnights.",
-    highlights: ["Newborn and infant care", "Toddlers through school age", "Evening, weekend, and overnight care", "Travel and event childcare"],
+    highlights: ["Newborn and infant care", "Toddlers through school age", "Evening, weekend, and overnight care", "Event childcare"],
     seo: {
       title: "Private Infant Care & Childcare in San Diego | Ellie Coburn, M.Ed., PCD(DONA)",
       description:
@@ -134,7 +134,6 @@ export const services: Service[] = [
           "Routine and transition support",
           "Care during appointments",
           "School breaks",
-          "Travel childcare",
           "Childcare during special events",
         ],
       },
@@ -430,11 +429,11 @@ export const services: Service[] = [
     name: "Family Concierge",
     published: true,
     summary: "Errands, family administration, travel preparation, and ongoing household management.",
-    highlights: ["Errands and household purchasing", "Calendars and appointments", "Travel preparation and travel care", "Celebrations and hospitality"],
+    highlights: ["Errands and household purchasing", "Calendars and appointments", "Travel preparation", "Celebrations and hospitality"],
     seo: {
       title: "Family Concierge & Household Management in San Diego | Ellie Coburn",
       description:
-        "Family concierge and household management in San Diego: errands, appointment coordination, travel preparation, travel childcare, and help with family events.",
+        "Family concierge and household management in San Diego: errands, appointment coordination, travel preparation, and help with family events and celebrations.",
     },
     intro: [
       "I provide personalized household management and family assistance for clients seeking occasional, project-based, or recurring support with the administrative and practical responsibilities of everyday life.",
@@ -469,15 +468,6 @@ export const services: Service[] = [
               "Household preparation before departure",
               "Grocery replenishment",
               "Post-travel household organization",
-            ],
-          },
-          {
-            title: "Travel Care",
-            items: [
-              "Childcare during travel",
-              "Infant care at accommodations",
-              "Family travel assistance",
-              "Childcare during destination events",
             ],
           },
           {

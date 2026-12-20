@@ -256,6 +256,11 @@ psychotherapy or counseling · legal work · wills, trusts, estates, probate · 
 directing or handling remains · fiduciary roles · employment agency or recruitment ·
 background checks · CPR/BLS/first aid claims without evidence.
 
+Not offered (Ellie, 2026-12-20): childcare during travel, including infant care at
+accommodations and childcare at destination events. Travel preparation at home
+(packing, unpacking, household preparation) and the travel-planning consultation
+remain.
+
 ## 6. Sources reviewed
 
 - Ellie's integration brief and copywriting briefs (2026-12-19).
