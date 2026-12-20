@@ -52,7 +52,13 @@ Internal guide to the private Family Portal (`/portal`) and Ellie's administrati
 - **Paid means confirmed.** Returning from Stripe never marks an invoice paid; only the
   signed webhook does. Amounts are computed on the server, never taken from the
   browser. No card details are stored.
-- **Live Stripe keys are refused** unless `STRIPE_ALLOW_LIVE=true`.
+- **Live Stripe keys are refused** (`sk_live_` and `rk_live_`) unless
+  `STRIPE_ALLOW_LIVE=true`; with a live key and no flag, Pay buttons stay hidden.
+- **Stripe only takes the payment,** through the official SDK
+  (`src/server/billing/stripe.ts`, API `2026-12-16.endive`): Checkout in one-time
+  payment mode, limited in code to cards (with Apple Pay and Google Pay) and ACH Direct
+  Debit, whatever else the dashboard allows. No Stripe Invoicing, Billing,
+  subscriptions, `invoice_creation`, Adaptive Pricing or Stripe Tax.
 - **Privacy:** families can only reach their own records (tested); private notes,
   family rates and internal references never reach the portal, PDFs, calendar files or
   emails; Stripe metadata holds only internal ids; URLs hold only random ids; no family
@@ -94,8 +100,11 @@ Internal guide to the private Family Portal (`/portal`) and Ellie's administrati
 8. **Test email:** on Preview, set `EMAIL_DELIVERY=redirect` and `EMAIL_REDIRECT_TO` to
    Ellie's own address; invite a test household and check every message.
 9. **Stripe account:** Ellie's own, for this practice's legal entity and bank account.
-   Decide card and US bank account (ACH) payment methods in the Stripe dashboard.
-10. **Stripe test mode:** set `STRIPE_SECRET_KEY` (sk_test_…), then add a webhook
+   Turn on cards, Apple Pay, Google Pay and ACH Direct Debit in the dashboard (the code
+   offers only these). Leave Stripe Tax off and Stripe's own receipt emails off.
+10. **Stripe test mode:** set `STRIPE_SECRET_KEY` to a restricted sandbox key
+    (rk_test_…: Checkout Sessions write, Refunds write, PaymentIntents read, Charges
+    read, Balance read), then add a webhook
     endpoint `https://<site>/api/stripe/webhook` with these events:
     `checkout.session.completed`, `checkout.session.async_payment_succeeded`,
     `checkout.session.async_payment_failed`, `checkout.session.expired`,

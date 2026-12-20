@@ -104,7 +104,7 @@ export default async function PortalInvoice({ params, searchParams }: { params: 
         </div>
       ) : null}
 
-      <InvoiceView s={s} />
+      <InvoiceView s={s} live={{ netPaidCents: m.paidCents - m.refundedCents, dueCents: balanceDue(m) }} />
 
       {pays.length ? (
         <section className="block mt-8" aria-labelledby="p-h">

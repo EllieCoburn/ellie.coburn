@@ -3,7 +3,11 @@ import { formatQuantity, formatUsd } from "@/server/core/money";
 import { formatDate, formatPeriod } from "@/server/core/time";
 
 /** The issued invoice exactly as it was issued (from its snapshot). */
-export function InvoiceView({ s }: { s: InvoiceSnapshot }) {
+/**
+ * `live` is the invoice's current position (payments and refunds since it was issued).
+ * Without it (draft previews), the amount due is the one on the issued document.
+ */
+export function InvoiceView({ s, live }: { s: InvoiceSnapshot; live?: { netPaidCents: number; dueCents: number } }) {
   const period = s.periodStart || s.periodEnd ? formatPeriod(s.periodStart, s.periodEnd) : null;
   return (
     <>
@@ -83,9 +87,15 @@ export function InvoiceView({ s }: { s: InvoiceSnapshot }) {
             <dd>{formatUsd(-s.creditAppliedCents)}</dd>
           </div>
         ) : null}
+        {live && live.netPaidCents > 0 ? (
+          <div>
+            <dt>Paid</dt>
+            <dd>{formatUsd(-live.netPaidCents)}</dd>
+          </div>
+        ) : null}
         <div className="totals__due">
           <dt>Amount due</dt>
-          <dd>{formatUsd(s.amountDueCents)}</dd>
+          <dd>{formatUsd(live ? live.dueCents : s.amountDueCents)}</dd>
         </div>
       </dl>
       {s.message ? <p className="pre mt-8" style={{ maxWidth: "40em" }}>{s.message}</p> : null}

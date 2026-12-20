@@ -1,3 +1,4 @@
+import type Stripe from "stripe";
 import { describe, it, expect, beforeEach } from "vitest";
 import { eq } from "drizzle-orm";
 import * as s from "@/server/db/schema";
@@ -7,7 +8,7 @@ import { createBlocks, completeBlock, saveSegments, unbilledBlocks } from "@/ser
 import { draftFromBlocks, createDraft, issueInvoice, invoiceMoney, voidInvoice, replaceInvoice, InvoiceError } from "@/server/billing/invoices";
 import { addCreditEntry, creditBalance, ledgerHistory, CreditError } from "@/server/billing/ledger";
 import { recordExternalPayment, reverseExternalPayment, recordRefund } from "@/server/billing/payments";
-import { setStripeApi, startCheckout, handleStripeEvent, expireOpenCheckouts, verifyStripeSignature, signStripePayload, type StripeApi } from "@/server/billing/stripe";
+import { setStripeApi, startCheckout, handleStripeEvent, expireOpenCheckouts, verifyStripeSignature, signStripePayload, usableKey, stripeConfigured, sdkStripe, type StripeApi } from "@/server/billing/stripe";
 import { paymentStatus, balanceDue, canPayOnline } from "@/server/core/billing";
 import { fromLocal } from "@/server/core/time";
 
@@ -15,9 +16,9 @@ let db: Db;
 let base: Awaited<ReturnType<typeof seedBasics>>;
 
 class FakeStripe implements StripeApi {
-  sessions: { id: string; params: Record<string, string>; key: string }[] = [];
+  sessions: { id: string; params: Stripe.Checkout.SessionCreateParams; key: string }[] = [];
   expired: string[] = [];
-  async createCheckoutSession(params: Record<string, string>, key: string) {
+  async createCheckoutSession(params: Stripe.Checkout.SessionCreateParams, key: string) {
     const prior = this.sessions.find((x) => x.key === key);
     if (prior) return { id: prior.id, url: `https://checkout.test/${prior.id}`, expires_at: Math.floor(Date.now() / 1000) + 3600 };
     const id = `cs_test_${this.sessions.length + 1}`;
@@ -27,7 +28,7 @@ class FakeStripe implements StripeApi {
   async expireCheckoutSession(id: string) {
     this.expired.push(id);
   }
-  async createRefund(params: Record<string, string>) {
+  async createRefund(params: Stripe.RefundCreateParams) {
     return { id: `re_${params.amount}`, status: "succeeded", amount: Number(params.amount) };
   }
   async retrievePaymentFee() {
@@ -206,10 +207,42 @@ describe("external payments", () => {
 });
 
 describe("Stripe checkout and webhooks", () => {
+  it("asks Stripe for a one-time payment by card or ACH only, with no Stripe invoice, subscription or tax", async () => {
+    const inv = await issuedFor([await workedBlock("2027-01-04", "09:00", "13:00")]);
+    await startCheckout(db, { familyId: base.family.id, invoiceId: inv.id, userId: base.user.id, email: "family@example.com" });
+    const { params, key } = stripe.sessions[0];
+    expect(params.mode).toBe("payment");
+    expect(params.allowed_payment_method_types).toEqual(["card", "us_bank_account"]);
+    expect(params.automatic_tax).toEqual({ enabled: false });
+    expect(params).not.toHaveProperty("invoice_creation");
+    expect(params).not.toHaveProperty("subscription_data");
+    expect(params.customer_email).toBe("family@example.com");
+    expect(key).toMatch(/^checkout-/);
+  });
+
+  it("refuses live keys, restricted ones included, unless live payments are allowed", () => {
+    expect(usableKey("sk_test_x", {})).toBe("sk_test_x");
+    expect(usableKey("rk_test_x", {})).toBe("rk_test_x");
+    expect(usableKey("sk_live_x", {})).toBeNull();
+    expect(usableKey("rk_live_x", {})).toBeNull();
+    expect(usableKey("pk_test_x", {})).toBeNull();
+    expect(usableKey("rk_live_x", { STRIPE_ALLOW_LIVE: "true" })).toBe("rk_live_x");
+    expect(stripeConfigured({ STRIPE_SECRET_KEY: "rk_live_x", STRIPE_WEBHOOK_SECRET: "whsec_x" })).toBe(false);
+    expect(stripeConfigured({ STRIPE_SECRET_KEY: "rk_test_x", STRIPE_WEBHOOK_SECRET: "whsec_x" })).toBe(true);
+  });
+
+  it("won't start a payment with a live restricted key", async () => {
+    const inv = await issuedFor([await workedBlock("2027-01-04", "09:00", "13:00")]);
+    setStripeApi(sdkStripe);
+    process.env.STRIPE_SECRET_KEY = "rk_live_not_real";
+    delete process.env.STRIPE_ALLOW_LIVE;
+    await expect(startCheckout(db, { familyId: base.family.id, invoiceId: inv.id, userId: base.user.id, email: null })).rejects.toThrow(/aren't enabled|unavailable/);
+  });
+
   it("is paid only by a verified webhook, never the return URL, and dedupes events", async () => {
     const inv = await issuedFor([await workedBlock("2027-01-04", "09:00", "13:00")]);
     await startCheckout(db, { familyId: base.family.id, invoiceId: inv.id, userId: base.user.id, email: null });
-    expect(stripe.sessions[0].params["line_items[0][price_data][unit_amount]"]).toBe("22000");
+    expect(stripe.sessions[0].params.line_items?.[0].price_data?.unit_amount).toBe(22000);
     expect(JSON.stringify(stripe.sessions[0].params)).not.toMatch(/Avery|gate/);
     expect(paymentStatus(await money(inv.id))).toBe("unpaid");
     const e = completed(stripe.sessions[0].id, 22000, "paid");
