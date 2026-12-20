@@ -231,52 +231,75 @@
   }
 }
 
-/* ── Good to know ──────────────────────────────────────────── */
+/* ── A Note from Ellie (DESIGN.md §7.10) ────────────────────────
+   A letter on the warm band: a small label, a sentence-case heading, the paragraphs at
+   lead size in a reading width, and her name. Beside it on desktop, the portrait
+   (about 55% letter, 45% photograph). No card, rule, button or quotation mark. */
 
-.snotes__grid {
+.pnote__grid {
   display: grid;
-  gap: var(--s-6) var(--gutter);
+  gap: var(--s-8) var(--gutter);
+  align-items: center;
 }
-.snotes__list {
-  display: grid;
-  gap: var(--s-6) var(--gutter);
-}
-.snote {
+.pnote__letter {
   display: flex;
   flex-direction: column;
-  gap: var(--s-2);
-  padding-top: var(--s-4);
-  border-top: 1px solid var(--line);
+  max-width: 36em;
 }
-.snote dt {
-  font-weight: 600;
-}
-.snote dd {
-  font-size: var(--t-small);
+.pnote__label {
+  font-size: var(--t-label);
+  font-weight: 560;
   color: var(--muted);
-  max-width: 34em;
+}
+.pnote__heading {
+  margin-top: var(--s-4);
+  text-wrap: balance;
+}
+.pnote__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  margin-top: var(--s-7);
+  font-size: var(--t-lead-sm);
+  line-height: 1.6;
+}
+.pnote__sign {
+  margin-top: var(--s-7);
+  font-size: var(--t-lead-sm);
+  font-weight: 560;
+}
+/* On phones the letter stands alone: the portrait beneath a long letter would only add
+   height. */
+.pnote__media {
+  display: none;
 }
 @media (min-width: 768px) {
-  .snotes__list--2,
-  .snotes__list--3 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .pnote__media {
+    display: block;
+  }
+  .pnote__grid--photo {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    align-items: start;
+  }
+  .pnote__grid--photo .pnote__letter {
+    grid-column: 1 / span 5;
+  }
+  .pnote__grid--photo .pnote__media {
+    grid-column: 6 / -1;
+    max-width: none;
+    position: sticky;
+    top: var(--s-8);
   }
 }
 @media (min-width: 1024px) {
-  .snotes__grid {
+  .pnote__grid--photo {
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
-  .snotes__grid > h2 {
-    grid-column: 1 / span 4;
+  .pnote__grid--photo .pnote__letter {
+    grid-column: 1 / span 6;
   }
-  .snotes__list {
-    grid-column: 5 / -1;
-  }
-  .snotes__list--1 {
-    grid-column: 5 / span 5;
-  }
-  .snotes__list--3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .pnote__grid--photo .pnote__media {
+    grid-column: 8 / -1;
   }
 }
 
@@ -405,4 +428,13 @@
 .service > .section.service-photos[class] > .wrap {
   padding-top: 0;
   border-top: 0;
+}
+
+/* After a warm feature band, the note takes the stone tone so the two bands stay
+   distinct rather than merging into one long warm block. */
+.tone-warm + .section.tone-warm.pnote {
+  background: var(--stone);
+}
+.tone-warm + .section.tone-warm.pnote .pnote__label {
+  color: #575953; /* 5.8:1 on stone, as .tone-stone .muted */
 }

@@ -58,8 +58,6 @@ export interface Service {
   /** The opening paragraphs of the service page. Plain, specific, first person. */
   intro: string[];
   sections: ServiceSection[];
-  /** Scope notes ("Good to know"). */
-  notes?: { title: string; text: string }[];
   /** Photography slot ids from photography.ts. */
   photos: { card?: string; opening?: string };
   faqGroup?: string;

@@ -247,3 +247,28 @@ signature with "San Diego, California". Notification labels aligned with the for
       you're…", "a little underwater", "the little things", "we'll create" (now "I'll"),
       "preferred rates" (now "preferential pricing", §13), "Get in touch" (now "Contact
       Ellie", §8), and "companionship" in End-of-Life support (withheld service).
+12. **A Note from Ellie (2026-12-20).** Replaces "Scope of Service" on all eight
+    service pages. Please review:
+    - **Drafted by me** (no note of yours covered them): Infancy & Childhood ("Your
+      routines, kept the way you keep them."), Kitchen & Pantry ("Dinner, already taken
+      care of.") and Family Concierge ("One less list to keep in your head.").
+    - Your "Family and Household Support" note is on **Housekeeping**, the closest page.
+    - Your **Overnight Care** note isn't used, as you asked, because overnight care is
+      part of Postpartum. **Photography** has no page. Both are stored unpublished.
+    - The label reads "A Note from Ellie" in small Title Case rather than an uppercase
+      eyebrow, as on /investment; say if you want the uppercase version instead.
+    - Your Organization and Consultation notes mention your children in general terms.
+      Until now, family details appeared only on /about; published as written.
+    - **Where the scope notes went** (all now questions on the same page): Postpartum,
+      "Do you provide medical care?" (your wording plus the nonclinical line) and "Will
+      you support my feeding choices?" (your wording); Housekeeping, "Is there anything
+      you don't clean?"; Organization, already answered ("Can you help me decide what to
+      keep?", "Are organizing supplies included?"); Kitchen & Pantry, already answered
+      (preferences and dietitian, groceries, where meals are made), plus "Nothing is
+      discarded without your approval" on the pantry answer; Family Concierge, "Will you
+      make purchases or contact people on my behalf?"; Consultation, "Are consultations a
+      form of therapy or medical care?" (your scope statement), "Do you offer sleep
+      consultations?" and "Can you help us choose a childcare program or school?";
+      End-of-Life, "Do you provide medical or hospice care?" (your scope statement), the
+      belongings answer, and "Can you help preserve a loved one's stories?". The Terms
+      page is unchanged.

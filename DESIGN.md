@@ -139,10 +139,33 @@ secondary pages (§7.6–§7.8, §7.5, /inquire).
   `groups` (categories in up to three columns, each with an optional description and
   list), `feature` (a warm band with text and optional list or photograph, e.g. Deep
   Cleaning), `approach` (short titled examples), `list` (one list in columns).
-- Then "Scope of Service" notes, the service's Questions, the stone band with
+- Then "A Note from Ellie" (§7.10), the service's Questions, the stone band with
   Investment (the service's own rate labels, e.g. "Daytime Postpartum Care") and
   "Availability and Inquiries", and "Related Services".
 - A heading never sits alone in an empty column.
+
+## 7.10 A Note from Ellie (service pages)
+
+Added 2026-12-20 at Ellie's request, replacing "Scope of Service" (which read as
+clinical and made the services seem narrower than they are). A personal letter between
+the service's sections and its Questions, a pause from the structured content.
+
+- **Composition:** the `--warm` band (or `--stone` when a warm feature band comes just
+  before it, so the two don't merge). From 1024px the letter takes cols 1–6 and Ellie's
+  approved portrait (4:5, sticky) cols 8–12, about 55/45; from 768px cols 1–5 and 6–8
+  of 8. Below 768px the letter stands alone, with no photograph, to keep the section
+  short. Without the portrait the letter stands alone at 36em on every width.
+- **Letter:** "A Note from Ellie" (label size, weight 560, muted, Title Case: a label,
+  not an uppercase eyebrow, §14), the heading (section size, sentence case with its full
+  stop, as Ellie wrote it), two to four paragraphs at `--t-lead-sm` with 1.6 line
+  height, then "Ellie" in weight 560. No handwritten signature exists; don't imitate one.
+- **Never:** cards, boxes, rules, bullets, icons, buttons, quotation marks, italics,
+  cursive or a second typeface (the serif stays the wordmark's), animation.
+- **Almost works:** the homepage About band (§6.3) has the portrait-and-text
+  composition, but its text is a biography excerpt with a link; this is a letter with a
+  sign-off and no action.
+- **Reference:** `design-references/oura.md` (photography-led storytelling, natural
+  section transitions).
 
 ## 7.9 Service page photograph rows (preview only)
 

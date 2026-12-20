@@ -177,8 +177,16 @@ paragraphs.
 - Consultations do not include medical diagnosis, psychological assessment,
   psychotherapy or clinical treatment. End-of-life support includes no hospice care,
   clinical treatment, grief counseling or legal services. Ellie's two scope statements
-  (services.ts) are stated once each, in the service's "Scope of Service".
-- Put boundaries in the "Scope of Service" notes, FAQ and Terms, not in every paragraph.
+  are stated once each, as answers in the service's questions (faq.ts).
+- Put boundaries in the service questions (FAQ) and Terms, not in every paragraph, and
+  never in "A Note from Ellie". The "Scope of Service" sections were removed at Ellie's
+  request (2026-12-20) as too clinical and misleadingly restrictive.
+
+**A Note from Ellie (service pages, 2026-12-20).** A personal letter in her voice on
+each service page (`src/content/notes.ts`): what working with her is like, specific
+moments from family life, no disclaimers. Her own notes are published as written,
+including the general mention that she has children (her words; still no names, ages
+or detail beyond /about). Notes she hasn't written herself are drafts for her review.
 
 ## 8. Calls to action
 

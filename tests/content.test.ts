@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { publishedServices, services } from "@/content/services";
-import { faqGroups, publishedFaqGroups } from "@/content/faq";
+import { faqGroup, faqGroups, publishedFaqGroups } from "@/content/faq";
 import {
   prepaidProposal,
   publishedRates,
@@ -27,8 +27,10 @@ describe("content guardrails", () => {
     const e = publishedServices.find((s) => s.slug === "end-of-life-bereavement")!;
     expect([c.name, c.title, c.ctaLabel]).toEqual(["Consultation", "Private Family Consultation & Parent Education", "Inquire About a Consultation"]);
     expect([e.navName, e.name, e.ctaLabel]).toEqual(["End of Life", "End-of-Life & Bereavement Support", "Inquire About Support"]);
-    expect(c.notes?.[0].text).toMatch(/^My consultations are educational and informational in nature\./);
-    expect(e.notes?.[0].text).toMatch(/^My services are practical, educational, and nonmedical\./);
+    // Ellie's two scope statements now answer a question on each service page.
+    const answers = (g: string) => (faqGroup(g)?.items ?? []).map((i) => i.answer).join(" ");
+    expect(answers(c.faqGroup!)).toMatch(/My consultations are educational and informational in nature\./);
+    expect(answers(e.faqGroup!)).toMatch(/My services are practical, educational, and nonmedical\./);
     // Consultation has a per-session starting rate (Ellie, 2026-12-20); end-of-life
     // support is estimated individually.
     expect(ratesForService("consultation").map((r) => [r.rate, r.minimum])).toEqual([["Starting at $125 per session", null]]);
@@ -70,7 +72,7 @@ describe("content guardrails", () => {
 
   it("keeps headings plain: no italic markers or chapter numbers in service copy", () => {
     for (const s of publishedServices) {
-      const text = JSON.stringify([s.name, s.summary, s.intro, s.sections, s.notes]);
+      const text = JSON.stringify([s.name, s.summary, s.intro, s.sections]);
       expect(text).not.toMatch(/\*[^*]+\*/);
     }
   });
@@ -150,6 +152,20 @@ describe("content guardrails", () => {
       "End-of-Life & Bereavement Support Arranged individually",
     ]);
     expect(JSON.stringify(cards)).not.toMatch(/photograph|\$650/i);
+  });
+
+  it("gives every published service page its own note from Ellie, and no Scope of Service", async () => {
+    const { serviceNote, unpublishedNotes } = await import("@/content/notes");
+    const headings = new Set<string>();
+    for (const s of publishedServices) {
+      const n = serviceNote(s.slug);
+      expect(n, s.slug).not.toBeNull();
+      expect(n!.paragraphs.length).toBeGreaterThanOrEqual(2);
+      headings.add(n!.heading);
+      expect(JSON.stringify(n)).not.toMatch(/holding space|your village|little ones|mama|journey/i);
+    }
+    expect(headings.size).toBe(publishedServices.length);
+    for (const n of Object.values(unpublishedNotes)) expect(n.published).toBe(false);
   });
 
   it("shows no photograph without approval and alt text", () => {

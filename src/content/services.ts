@@ -85,16 +85,6 @@ export const services: Service[] = [
         ],
       },
     ],
-    notes: [
-      {
-        title: "Nonclinical Care",
-        text: "Postpartum doula care is practical, emotional, and educational support, not medical care. Questions about your recovery or your baby's health belong with your healthcare providers.",
-      },
-      {
-        title: "Feeding",
-        text: "I follow the feeding plan you choose. For feeding difficulties, I'll recommend contacting a lactation consultant or your pediatrician.",
-      },
-    ],
     photos: { card: "postpartum-card", opening: "postpartum-opening" },
     faqGroup: "postpartum",
     ctaLabel: "Inquire About Postpartum Care",
@@ -262,16 +252,6 @@ export const services: Service[] = [
         ],
       },
     ],
-    notes: [
-      {
-        title: "Scope and Time",
-        text: "Each visit covers the scope we agree in advance, within the time booked.",
-      },
-      {
-        title: "Outside My Scope",
-        text: "Hazardous waste, mold remediation, pest control, and biohazard cleanup require specialist services.",
-      },
-    ],
     photos: { card: "housekeeping-card", opening: "housekeeping-opening" },
     faqGroup: "housekeeping",
     ctaLabel: "Inquire About Housekeeping",
@@ -323,16 +303,6 @@ export const services: Service[] = [
             items: ["Packing assistance", "Unpacking", "Unpacking after travel", "Establishing household systems", "Preparing for a new family member"],
           },
         ],
-      },
-    ],
-    notes: [
-      {
-        title: "Your Approval",
-        text: "Nothing is discarded, donated, or purchased without your approval.",
-      },
-      {
-        title: "Products and Containers",
-        text: "Organizing products are not included in my rate. If a purchase would be useful, we'll agree on it and on a budget beforehand.",
       },
     ],
     photos: { card: "organization-card", opening: "organization-opening" },
@@ -403,20 +373,6 @@ export const services: Service[] = [
         ],
       },
     ],
-    notes: [
-      {
-        title: "Prepared in Your Kitchen",
-        text: "Meals are prepared in your home, with your equipment, and stored according to your preferences.",
-      },
-      {
-        title: "Groceries and Supplies",
-        text: "Groceries, containers, and organizing products are household expenses, separate from my service fee. We'll agree in advance on what's purchased and how. Nothing is discarded without your approval.",
-      },
-      {
-        title: "Dietary Scope",
-        text: "I cook to your household's preferences. I'm not a dietitian, I don't prepare medical or therapeutic diets, and I can't guarantee allergen-free preparation.",
-      },
-    ],
     photos: { card: "nourishment-card", opening: "nourishment-opening" },
     faqGroup: "kitchen-pantry",
     ctaLabel: "Inquire About Meal Preparation",
@@ -481,12 +437,6 @@ export const services: Service[] = [
             ],
           },
         ],
-      },
-    ],
-    notes: [
-      {
-        title: "Arranged in Advance",
-        text: "Responsibilities, purchasing, and travel arrangements are agreed with each family beforehand. I don't access private accounts, make purchases, sign agreements, transport children, or contact anyone on your behalf unless we've arranged it together.",
       },
     ],
     photos: { card: "concierge-card", opening: "concierge-opening" },
@@ -722,21 +672,6 @@ export const services: Service[] = [
         note: "Written materials are educational, and are prepared when they're part of the consultation we arrange.",
       },
     ],
-    notes: [
-      {
-        title: "Educational Consultation",
-        // Ellie's scope statement (2026-12-19). State it once, here.
-        text: "My consultations are educational and informational in nature. They do not include medical diagnosis, psychological assessment, psychotherapy, or clinical treatment. When a concern falls outside my professional scope, I encourage families to seek guidance from an appropriately qualified professional.",
-      },
-      {
-        title: "Sleep and Routines",
-        text: "Sleep consultations are educational. I don't assess or treat sleep problems, prescribe schedules or feeding changes, or guarantee results. Safe sleep education follows the American Academy of Pediatrics' published guidance, and questions about your baby's health belong with your pediatrician.",
-      },
-      {
-        title: "Program Research",
-        text: "Program research draws on publicly available information and what programs share with families. It isn't an inspection, and I can't guarantee admission, availability, licensing status, or quality. I don't provide legal or special education advice.",
-      },
-    ],
     photos: { card: "consultation-card", opening: "consultation-opening" },
     faqGroup: "consultation",
     ctaLabel: "Inquire About a Consultation",
@@ -925,21 +860,6 @@ export const services: Service[] = [
             ],
           },
         ],
-      },
-    ],
-    notes: [
-      {
-        title: "Practical and Nonmedical",
-        // Ellie's scope statement (2026-12-19). State it once, here.
-        text: "My services are practical, educational, and nonmedical. I do not provide hospice care, clinical treatment, grief counseling, or legal services. Families should continue to direct medical and clinical concerns to their established healthcare providers.",
-      },
-      {
-        title: "Personal Belongings",
-        text: "Belongings are handled only at the direction of the person legally authorized to make those decisions, and nothing is discarded, donated, or distributed without that direction. I don't appraise or sell property, or act in any estate, executor, or financial role.",
-      },
-      {
-        title: "Legacy Projects",
-        text: "Interviews, recordings, and letters are undertaken only with the consent of the person whose story is being preserved. I don't prepare wills, directives, or other legal documents.",
       },
     ],
     photos: { card: "end-of-life-card", opening: "end-of-life-opening" },

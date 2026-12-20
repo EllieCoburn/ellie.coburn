@@ -176,6 +176,14 @@ export const faqGroups: FaqGroup[] = [
         published: true,
       },
       {
+        id: "medical-care",
+        question: "Do you provide medical care?",
+        // Ellie's wording (2026-12-20), with the nonclinical statement from the former Scope of Service.
+        answer:
+          "No. My work as a postpartum doula focuses on the practical, emotional, and educational needs of your growing family; questions about your recovery or your baby's health belong with your healthcare providers. I work alongside your existing healthcare team and am always happy to help you connect with additional professionals, including lactation consultants, pelvic floor therapists, and perinatal mental health providers, should you need them.",
+        published: true,
+      },
+      {
         id: "overnight-shift",
         question: "What does an overnight shift involve?",
         answer:
@@ -184,9 +192,9 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         id: "feeding",
-        question: "Can you support different feeding methods?",
+        question: "Will you support my feeding choices?",
         answer:
-          "Yes. Whether you nurse, pump, use formula, or combine methods, I follow the plan you've chosen and manage bottles and pump parts. For feeding difficulties, I'll recommend contacting a lactation consultant or your pediatrician.",
+          "Absolutely. Whether you're breastfeeding, pumping, formula feeding, combination feeding, or still figuring out what works best for your family, you can expect my full support without judgment. If challenges arise that would benefit from specialized care, I'm happy to help you find that support.",
         published: true,
       },
       {
@@ -270,6 +278,13 @@ export const faqGroups: FaqGroup[] = [
         published: true,
       },
       {
+        id: "not-cleaned",
+        question: "Is there anything you don't clean?",
+        answer:
+          "Hazardous waste, mold remediation, pest control, and biohazard cleanup require specialist services. Otherwise, each visit covers the scope we agree in advance, within the time booked.",
+        published: true,
+      },
+      {
         id: "recurring-housekeeping",
         question: "Do you offer recurring housekeeping?",
         answer:
@@ -341,7 +356,7 @@ export const faqGroups: FaqGroup[] = [
         id: "pantry",
         question: "Do you organize pantries and refrigerators?",
         answer:
-          "Yes. Pantry, refrigerator, and cabinet organization is part of Kitchen & Pantry, and it can be combined with grocery shopping or meal preparation in the same visit.",
+          "Yes. Pantry, refrigerator, and cabinet organization is part of Kitchen & Pantry, and it can be combined with grocery shopping or meal preparation in the same visit. Nothing is discarded without your approval.",
         published: true,
       },
       {
@@ -385,6 +400,13 @@ export const faqGroups: FaqGroup[] = [
           "Yes. Describe the project in your inquiry and we'll discuss its scope and timing.",
         published: true,
       },
+      {
+        id: "on-my-behalf",
+        question: "Will you make purchases or contact people on my behalf?",
+        answer:
+          "Only when we've arranged it together. Responsibilities and purchasing are agreed with each family beforehand, and I don't access private accounts, make purchases, sign agreements, transport children, or contact anyone on your behalf unless we've agreed on it.",
+        published: true,
+      },
     ],
   },
   {
@@ -397,6 +419,14 @@ export const faqGroups: FaqGroup[] = [
         question: "What types of consultations do you offer?",
         answer:
           "My consultations cover infant care, early childhood development, parent education, childcare selection, household organization, and practical preparation for family transitions.",
+        published: true,
+      },
+      {
+        id: "consultation-clinical",
+        question: "Are consultations a form of therapy or medical care?",
+        // Ellie's scope statement (2026-12-19). State it once, here.
+        answer:
+          "No. My consultations are educational and informational in nature. They do not include medical diagnosis, psychological assessment, psychotherapy, or clinical treatment. When a concern falls outside my professional scope, I encourage families to seek guidance from an appropriately qualified professional.",
         published: true,
       },
       {
@@ -420,6 +450,20 @@ export const faqGroups: FaqGroup[] = [
         published: true,
       },
       {
+        id: "consultation-sleep",
+        question: "Do you offer sleep consultations?",
+        answer:
+          "Yes, as education. I don't assess or treat sleep problems, prescribe schedules or feeding changes, or guarantee results. Safe sleep education follows the American Academy of Pediatrics' published guidance, and questions about your baby's health belong with your pediatrician.",
+        published: true,
+      },
+      {
+        id: "consultation-programs",
+        question: "Can you help us choose a childcare program or school?",
+        answer:
+          "Yes. Program research draws on publicly available information and what programs share with families. It isn't an inspection, and I can't guarantee admission, availability, licensing status, or quality. I don't provide legal or special education advice.",
+        published: true,
+      },
+      {
         // Confirmed by Ellie on 2026-12-19: both formats, and virtual consultations for
         // families outside San Diego.
         id: "consultation-format",
@@ -436,10 +480,11 @@ export const faqGroups: FaqGroup[] = [
     // Ellie's wording (2026-12-19).
     items: [
       {
+        // Ellie's scope statement (2026-12-19). State it once, here.
         id: "hospice",
-        question: "Do you provide hospice care?",
+        question: "Do you provide medical or hospice care?",
         answer:
-          "No. I provide practical, educational, and household assistance for families experiencing serious illness and loss. Medical and hospice services remain the responsibility of the family's licensed providers.",
+          "No. My services are practical, educational, and nonmedical. I do not provide hospice care, clinical treatment, grief counseling, or legal services. Families should continue to direct medical and clinical concerns to their established healthcare providers.",
         published: true,
       },
       {
@@ -467,7 +512,14 @@ export const faqGroups: FaqGroup[] = [
         id: "belongings",
         question: "Can I request assistance with personal belongings?",
         answer:
-          "Yes. I can assist with organizing, documenting, and preserving belongings under the direction of an appropriately authorized individual.",
+          "Yes. Belongings are handled only at the direction of the person legally authorized to make those decisions, and nothing is discarded, donated, or distributed without that direction. I can assist with organizing, documenting, and preserving them. I don't appraise or sell property, or act in any estate, executor, or financial role.",
+        published: true,
+      },
+      {
+        id: "legacy",
+        question: "Can you help preserve a loved one's stories?",
+        answer:
+          "Yes, with their consent. Interviews, recordings, and letters are undertaken only with the consent of the person whose story is being preserved. I don't prepare wills, directives, or other legal documents.",
         published: true,
       },
     ],

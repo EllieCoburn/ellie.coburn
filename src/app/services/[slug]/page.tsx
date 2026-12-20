@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { anchorId, getService, publishedServices, serviceHref } from "@/content/services";
 import { ratesForService, investmentSummary } from "@/content/pricing";
 import { InvestmentSummary } from "@/components/InvestmentSummary";
+import { PersonalNote } from "@/components/service/PersonalNote";
+import { serviceNote } from "@/content/notes";
 import { faqGroup } from "@/content/faq";
 import { seo } from "@/content/seo";
 import { Photo, getPhoto } from "@/components/Photo";
@@ -39,7 +41,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 /**
  * Service page (DESIGN.md §7): introduction with an index of what's included, the
- * service's sections, scope notes, questions, Investment with the inquiry action, and
+ * service's sections, "A Note from Ellie", questions, Investment with the inquiry action, and
  * related services.
  */
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -51,6 +53,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     .map((r) => publishedServices.find((s) => s.slug === r))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
   const faq = service.faqGroup ? faqGroup(service.faqGroup) : undefined;
+  const note = serviceNote(service.slug);
   const opening = getPhoto(service.photos.opening) ? service.photos.opening : null;
   const notice = getActiveAnnouncement({ service: service.slug });
   const inquireHref = `/inquire?service=${service.slug}`;
@@ -125,23 +128,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       <Sections service={service} />
 
-      {service.notes && service.notes.length > 0 && (
-        <section className="section snotes" aria-labelledby="notes-title">
-          <div className="wrap snotes__grid">
-            <h2 id="notes-title" className="t-subsection">
-              Scope of Service
-            </h2>
-            <dl className={`snotes__list snotes__list--${Math.min(service.notes.length, 3)}`}>
-              {service.notes.map((n) => (
-                <div key={n.title} className="snote">
-                  <dt>{n.title}</dt>
-                  <dd>{n.text}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
-      )}
+      {note && <PersonalNote note={note} />}
 
       {faq && faq.items.length > 0 && (
         <section id="questions" className="section squestions" aria-labelledby="questions-title">

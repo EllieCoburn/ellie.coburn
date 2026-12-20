@@ -62,7 +62,7 @@ See EDITORIAL_GUIDELINES.md §5. In short: family care professional · postpartu
 early childhood educator · newborn care · infant care · private childcare · housekeeping
 · deep cleaning · home organization · meal preparation · family concierge services ·
 household management · prepaid arrangements · extended care · "an arrangement" (not "a package" or "a plan").
-Doula care is nonclinical; say so in scope notes, FAQ and Terms, not in the biography.
+Doula care is nonclinical; say so in the service questions (FAQ) and Terms, not in the biography or the personal notes.
 
 ## Standing rules for Claude
 

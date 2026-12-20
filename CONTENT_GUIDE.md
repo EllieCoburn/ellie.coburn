@@ -43,10 +43,13 @@ Eight services in fixed order. Fields:
   In-Home Preparation").
 - `summary` (one sentence, used in the collection, menus and related links) and
   `highlights` (three or four short examples).
-- `seo`, `intro` (opening paragraphs), `sections`, `notes` ("Scope of Service"),
+- `seo`, `intro` (opening paragraphs), `sections`,
   `photos.card` / `photos.opening`, `faqGroup`, `ctaLabel` ("Inquire About …") and
-  `related`, and optional `investmentText` (the Investment paragraph for a service priced
-  by estimate rather than by the hourly rates: Consultation, End-of-Life).
+  `related`, and optional `investmentText` (the Investment paragraph: for a service with
+  no rate, End-of-Life, it replaces the rates; for Consultation it follows the rate).
+- "A Note from Ellie" (2026-12-20) is in `src/content/notes.ts`, one per service:
+  heading, two to four paragraphs, sign-off. Ellie's own notes are kept as written.
+  The "Scope of Service" notes are gone; their boundaries are answers in `faq.ts`.
 
 `sections` are rendered in order. Types: `groups` (categories, each with optional
 `description` and `items`), `feature` (a band with paragraphs and optional list or
