@@ -34,6 +34,17 @@ const approvedCards: Partial<Record<string, Partial<PhotoSlot>>> = {
     alt: "A parent nursing a newborn on a sofa while an older child in a sun hat listens with a stethoscope",
     focal: "60% 50%",
   },
+  // Supplied by Ellie on 2026-12-20: Ellie with her own child (not a foster placement),
+  // photographer's permission confirmed by Ellie. Used as supplied, resized and stripped
+  // of metadata only. Never name or describe the child.
+  childhood: {
+    src: "/images/childhood/childhood-card.jpg",
+    permission: "approved",
+    width: 1333,
+    height: 2000,
+    alt: "Ellie in a rocking chair in a sunlit nursery, reading a board book with a toddler on her lap",
+    focal: "50% 68%",
+  },
 };
 
 export const photos: PhotoSlot[] = [
@@ -42,9 +53,17 @@ export const photos: PhotoSlot[] = [
     id: "hero",
     placement: "Homepage hero, right 55% of the first screen. Until supplied, the hero shows a short text introduction instead (the portrait is reserved for About)",
     subject: "Ellie at work in a real family home, in natural light: at a kitchen counter, folding laundry, or with a child, face visible",
-    orientation: "landscape", ratio: "5:4 (desktop crop) and 4:5 (mobile crop); supply 3:2 or larger", width: 3000, height: 2000,
+    orientation: "landscape", ratio: "5:4 (desktop crop) and 4:5 (mobile crop); supply 3:2 or larger",
     recommendedFile: "/images/hero/ellie-at-home.jpg",
-    alt: "",
+    // Ellie with her own child, chosen by Ellie for the homepage on 2026-12-20 (the same
+    // photograph as family-2 on /about). Cropped at her request to remove the wall sign and
+    // come closer to the bath; crop only, nothing else changed.
+    src: "/images/hero/ellie-at-home.jpg",
+    permission: "approved",
+    width: 1253,
+    height: 920,
+    alt: "Ellie leaning over a kitchen sink, playing with soap bubbles with a laughing baby in the bath",
+    focal: "20% 40%",
   }),
   slot({
     id: "ellie-portrait",
@@ -63,19 +82,25 @@ export const photos: PhotoSlot[] = [
   // 2026-12-19, who confirmed that the children are her own (no foster placements),
   // that the other adult in the beach photograph agreed to appear, and that she has the
   // photographer's permission for commercial use. Resized and stripped of metadata only.
-  // Never name the people in them, and never reuse these outside /about.
+  // Never name the people in them, and never reuse these outside /about, except the
+  // homepage hero crop of family-2, which Ellie chose (2026-12-20).
   ...([
     ["family-1", "Ellie kneeling beside a toddler choosing pumpkins at a pumpkin patch in afternoon sun", 1333, 2000, "35% 62%"],
     ["family-2", "Ellie in a sunlit kitchen, holding up a handful of bubbles to a baby bathing in the sink", 1333, 2000, "55% 62%"],
     ["family-3", "Ellie holding a small child among desert boulders while another child hugs her leg", 1440, 1440, "50% 45%"],
     ["family-4", "Ellie, another adult and two smiling children standing barefoot on a beach at sunset", 1333, 2000, "50% 58%"],
+    // Added 2026-12-20; Ellie confirmed again that the children are her own (no foster
+    // placements) and that she has the photographers' permission.
+    ["family-5", "Ellie in a white dress on sea-washed rocks at sunset, holding a baby and the hand of a toddler", 1600, 1067, "50% 50%"],
+    ["family-6", "Ellie smiling beside a laughing toddler riding a white rabbit on a carousel", 1067, 1600, "50% 40%"],
+    ["family-7", "Ellie kissing a grinning child on the cheek beside a canvas tent at dusk", 1500, 2000, "50% 60%"],
   ] as const).map(([id, alt, width, height, focal]) =>
     slot({
       id,
       placement: "About page, family photographs row (shown whole, never cropped)",
       subject: "Ellie with family, as supplied",
-      orientation: width === height ? "square" : "portrait",
-      ratio: width === height ? "1:1" : "2:3",
+      orientation: width === height ? "square" : width > height ? "landscape" : "portrait",
+      ratio: width === height ? "1:1" : `${width}:${height}`,
       width, height,
       recommendedFile: `/images/ellie/${id}.jpg`,
       src: `/images/ellie/${id}.jpg`,

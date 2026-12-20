@@ -88,6 +88,6 @@ export const about = {
   photos: {
     portrait: "ellie-portrait",
     /** /about only, in this order (photography.ts). */
-    family: ["family-1", "family-2", "family-3", "family-4"],
+    family: ["family-1", "family-2", "family-3", "family-4", "family-5", "family-6", "family-7"],
   },
 };
