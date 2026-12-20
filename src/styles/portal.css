@@ -466,9 +466,9 @@
 .tone-0 { --tone: var(--ink); }
 .tone-1 { --tone: var(--green); }
 .tone-2 { --tone: var(--field-line); }
-.tone-3 { --tone: #8a7a62; }
-.tone-4 { --tone: #5d6b78; }
-.tone-5 { --tone: #a39a8a; }
+.tone-3 { --tone: var(--muted); }
+.tone-4 { --tone: var(--green-ink); }
+.tone-5 { --tone: var(--line); }
 
 /* Details: label and value pairs. */
 .details {

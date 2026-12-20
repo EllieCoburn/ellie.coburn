@@ -56,6 +56,12 @@ export function SiteFooter() {
             <li>
               <Link href="/questions" className="footer__link">Questions</Link>
             </li>
+            {/* Shown once the portal has its database and secret (PORTAL.md, Setup). */}
+            {process.env.DATABASE_URL && process.env.AUTH_SECRET ? (
+              <li>
+                <Link href="/portal" className="footer__link" prefetch={false}>Family Portal</Link>
+              </li>
+            ) : null}
           </ul>
         </nav>
 

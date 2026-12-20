@@ -6,7 +6,13 @@ import { todayLocal } from "@/server/core/time";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-/** Hourly job (Vercel Cron or any scheduler), authorized with CRON_SECRET as a bearer token. */
+/**
+ * Reminder job, authorized with CRON_SECRET as a bearer token. vercel.json runs it once a
+ * day at 02:00 UTC (6 PM Pacific in winter, 7 PM in summer). With the default 24-hour
+ * window, support the next day is reminded the evening before; support starting later
+ * that same evening is reminded a few hours ahead. Each reminder is sent once
+ * (deduplicated), so running it more often on a plan that allows it is safe.
+ */
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET;
   const auth = req.headers.get("authorization") ?? "";

@@ -1,7 +1,7 @@
 import "server-only";
 import { cookies, headers } from "next/headers";
 import { redirect, notFound } from "next/navigation";
-import { getDb } from "../db";
+import { getDb, isDatabaseConfigured } from "../db";
 import { canSeeBilling, canSeeCalendar, deleteSession, membershipsFor, resolveSession, type Access } from "./core";
 
 /**
@@ -30,7 +30,7 @@ export async function clearSession(kind: "family" | "admin") {
   const jar = await cookies();
   const name = kind === "admin" ? ADMIN_COOKIE : FAMILY_COOKIE;
   const token = jar.get(name)?.value;
-  if (token) await deleteSession(getDb(), token);
+  if (token && isDatabaseConfigured()) await deleteSession(getDb(), token);
   jar.set(name, "", { httpOnly: true, secure: secure(), sameSite: "lax", path: kind === "admin" ? "/admin" : "/portal", maxAge: 0 });
 }
 
@@ -54,6 +54,8 @@ export interface PortalContext {
 }
 
 export async function getPortalContext(): Promise<PortalContext | null> {
+  // Without a database (the public site deployed before the portal is set up), nobody is signed in.
+  if (!isDatabaseConfigured()) return null;
   const jar = await cookies();
   const db = getDb();
   const s = await resolveSession(db, jar.get(FAMILY_COOKIE)?.value);
@@ -94,6 +96,7 @@ export interface AdminContext {
 }
 
 export async function getAdminSession() {
+  if (!isDatabaseConfigured()) return null;
   const s = await resolveSession(getDb(), (await cookies()).get(ADMIN_COOKIE)?.value);
   if (!s || s.user.role !== "admin") return null;
   return s;

@@ -86,7 +86,7 @@ await block(nakamura.id, "Postpartum Care", addDays(today, 2), "13:00", "17:00")
 await block(nakamura.id, "Home Organization", addDays(today, 9), "10:00", "14:00", { status: "tentative" });
 
 // 3. Overnight family with a rest period at a different rate; invoice now overdue.
-const okafor = await family("Okafor", { paymentTermsDays: 7, terms: { minimumMinutes: 480, restPeriod: "Midnight to 5 AM at $30/hour when the baby sleeps", cancellation: "48 hours' notice" } }, [{ name: "Chidi Okafor", email: "chidi.okafor@example.test", access: "full", primary: true }]);
+const okafor = await family("Okafor", { paymentTermsDays: 7, terms: { minimumMinutes: 480, restPeriod: "Midnight to 5 AM at a rest rate (fictional example)", cancellation: "48 hours' notice" } }, [{ name: "Chidi Okafor", email: "chidi.okafor@example.test", access: "full", primary: true }]);
 const ov = await block(okafor.id, "Overnight Newborn Care", addDays(twoWeeksAgo, -4), "21:00", "07:00", { complete: true });
 const d0 = addDays(twoWeeksAgo, -4), d1 = addDays(d0, 1);
 await saveSegments(
@@ -94,7 +94,7 @@ await saveSegments(
   ov.id,
   [
     { kind: "active", description: "Overnight Newborn Care", startsAt: fromLocal(d0, "21:00"), endsAt: fromLocal(d1, "00:00"), rateCents: 6200, amountCents: null, billable: true },
-    { kind: "rest", description: "Rest period", startsAt: fromLocal(d1, "00:00"), endsAt: fromLocal(d1, "05:00"), rateCents: 3000, amountCents: null, billable: true },
+    { kind: "rest", description: "Rest period (example rate)", startsAt: fromLocal(d1, "00:00"), endsAt: fromLocal(d1, "05:00"), rateCents: 3000, amountCents: null, billable: true },
     { kind: "active", description: "Overnight Newborn Care", startsAt: fromLocal(d1, "05:00"), endsAt: fromLocal(d1, "07:00"), rateCents: 6200, amountCents: null, billable: true },
   ],
   null,

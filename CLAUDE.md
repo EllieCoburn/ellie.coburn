@@ -128,7 +128,8 @@ Doula care is nonclinical; say so in the service questions (FAQ) and Terms, not 
 
 Develop and test freely in this repository. **Do not** deploy, publish, purchase
 domains or subscriptions, send live emails or texts, or contact anyone without Ellie's
-explicit authorization.
+explicit authorization. That includes setting `EMAIL_DELIVERY=live`, using live Stripe keys
+(`STRIPE_ALLOW_LIVE`), and running migrations or scripts against a production database.
 
 ## Architecture
 
@@ -136,11 +137,25 @@ explicit authorization.
 - `src/content/*.ts`: all editable content and configuration (see CONTENT_GUIDE.md).
 - `src/components/*`: presentational components named after DESIGN.md patterns.
 - `src/lib/*`: availability, inquiry schema/validation, email templates, rate limiting.
-- `src/app/api/inquiry/route.ts`: the only server endpoint. Resend via `fetch`, no SDK.
+- `src/app/api/inquiry/route.ts`: the inquiry form. Resend via `fetch`, no SDK.
+- **Family Portal and administration** (2026-12-20; setup and operations in
+  [PORTAL.md](PORTAL.md)): `src/app/portal/*` (families), `src/app/admin/*` (Ellie,
+  with authenticator MFA), `src/app/api/stripe/webhook` and `src/app/api/cron/reminders`.
+  Server code is in `src/server/*` (Postgres via Drizzle, migrations in `drizzle/`,
+  integer cents, America/Los_Angeles). Every query a family can reach is scoped to their
+  family and selects only family-visible columns (`src/server/portal/data.ts`); private
+  notes and rates never leave the admin. Invoices freeze a snapshot when issued. A
+  payment is "paid" only when Stripe's webhook confirms it. Email defaults to
+  `EMAIL_DELIVERY=log` (nothing is sent). Never point this at Yalla's database, Stripe
+  account or email, and never use the Stripe key this cloud environment injects (it
+  belongs to Yalla).
 - `src/styles/`: `tokens.css` (mirrors DESIGN.md), `base.css`, `chrome.css` (header,
-  menus, footer), `home.css`, `service.css`, `investment.css`, `form.css`.
+  menus, footer), `home.css`, `service.css`, `investment.css`, `form.css`, `portal.css`
+  (portal and admin, DESIGN.md §17).
 - Routes: `/`, `/about`, `/services`, `/services/[slug]` (eight), `/investment`
-  (Investment), `/questions`, `/inquire`, `/thank-you`, `/privacy`, `/terms`.
+  (Investment), `/questions`, `/inquire`, `/thank-you`, `/privacy`, `/terms` (all in the
+  `src/app/(site)` route group, which adds the header and footer); `/portal/*` and
+  `/admin/*` (private, noindex).
 - Placeholder photographs: `SHOW_PHOTO_PLACEHOLDERS` in `src/content/photography.ts`
   (temporary, at Ellie's request). Replace them or switch it off before launch.
   Stock photographs (`stockPreview`, Pexels) fill slots without an approved photograph
@@ -157,6 +172,9 @@ explicit authorization.
 npm install
 npm run dev          # http://localhost:3000
 npm run check        # typecheck + lint + unit tests + production build
+npm run db:migrate   # apply migrations to DATABASE_URL
+npm run db:seed:dev  # fictional families, localhost databases only
+npm run admin:create -- <email> "<name>"   # Ellie's admin account and a sign-in link
 node scripts/screenshots.mjs   # responsive screenshots (needs `npm run build && npm start`)
 ```
 

@@ -63,7 +63,14 @@ her go-ahead.
 Until step 3 is done, the form says honestly that online inquiries aren't connected yet
 and offers any published contact options. It never shows success without delivery.
 
-## 6. Before going public
+## 6. Family Portal (needs authorization)
+
+Setup, in order, is in [PORTAL.md](PORTAL.md) ("Setup"). The portal can launch after
+the public site. Until `DATABASE_URL` and `AUTH_SECRET` are set, the footer has no
+"Family Portal" link, and /portal and /admin show only a sign-in page that explains
+sign-in isn't available yet.
+
+## 7. Before going public
 
 - [ ] `npm run check` passes.
 - [ ] `node scripts/screenshots.mjs` reviewed at all widths.
@@ -72,4 +79,4 @@ and offers any published contact options. It never shows success without deliver
 - [ ] Consider a shared rate-limit store if the form attracts abuse (the built-in limiter
       is per server instance).
 
-*Last revised: 2026-12-19.*
+*Last revised: 2026-12-20.*

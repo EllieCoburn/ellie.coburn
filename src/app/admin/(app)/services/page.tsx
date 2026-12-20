@@ -21,9 +21,9 @@ const TONES = [
   { value: "0", label: "Graphite" },
   { value: "1", label: "Green" },
   { value: "2", label: "Gray" },
-  { value: "3", label: "Clay" },
-  { value: "4", label: "Slate" },
-  { value: "5", label: "Stone" },
+  { value: "3", label: "Dark gray" },
+  { value: "4", label: "Dark green" },
+  { value: "5", label: "Light gray" },
 ];
 const unitWord = (u: string) => (u === "hour" ? "/hour" : u === "flat" ? " flat" : ` per ${u === "package" ? "arrangement" : u === "quantity" ? "item" : u}`);
 

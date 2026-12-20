@@ -316,8 +316,9 @@ section only.
   Investment, then "Inquire" at the bottom. Focus moves in and returns;
   scroll locks only while open.
 - **Footer:** charcoal. Wordmark with descriptor and "San Diego, California"; Services,
-  Information (About Ellie, Investment, Questions)
-  and Contact columns (Title Case links); Privacy and Terms.
+  Information (About Ellie, Investment, Questions, Family Portal)
+  and Contact columns (Title Case links); Privacy and Terms. "Family Portal" is the
+  only way into /portal from the public site; it stays out of the header (§17).
 
 ## 10. Forms
 
@@ -415,4 +416,46 @@ Write down which existing pattern almost works and why it doesn't, which referen
 supports the change, that it breaks nothing in §14, and its mobile composition. Then add
 it here in the same change.
 
-*Last revised: 2026-12-19 (homepage rebuilt as an editorial introduction: photographic gallery, serif wordmark, no loop line or announcement bar; /about, /services and /questions added; temporary placeholder photographs).*
+## 17. Family Portal and administration (`/portal`, `/admin`)
+
+Added 2026-12-20 for Ellie's portal brief. Private, signed-in tools, not marketing
+pages: same tokens, same sans, the wordmark in the header, no photographs. Styles live
+in `src/styles/portal.css`; nothing there introduces a color, typeface or radius that
+isn't in §3–§8.
+
+- **Entry:** a "Family Portal" link in the footer's Information column only. The public
+  header keeps §9's four items. /portal and /admin are `noindex` and disallowed in
+  robots.txt. Ellie's own entry is /admin directly (bookmark it).
+- **Shell:** wordmark plus a small area label ("Family Portal" / "Administration") and
+  Sign Out; a single row of text tabs beneath (the current one underlined, scrolling
+  sideways on phones); content in the site grid; a quiet footer line. Families see
+  Overview · Calendar · Invoices · Account, filtered by their access.
+- **Figures:** label (small, muted) over a value (card size, weight 560, tabular),
+  divided by hairlines. Never boxed, never colored, except "Overdue" in `--error`.
+- **Rows:** the list pattern for blocks, invoices and payments: title and muted meta on
+  the left, amount and status on the right, a hairline beneath, actions in a line below.
+- **Status:** always words ("Paid", "Overdue", "Processing") with a small dot beside
+  them. The dot never carries meaning alone (§3).
+- **Calendar:** agenda (the default on phones), day (admin), week and month. Weeks
+  start on Monday, as recurrence does. Each block has a 3px edge in its service's tone:
+  `--ink`, `--green`, `--field-line`, `--muted`, `--green-ink` or `--line`, chosen per
+  service in /admin/services. The service name is always written beside it.
+- **Forms:** §10 fields in denser grids (two or four columns from 768px); destructive
+  actions use a red outline button (`--error`), are inside a closed disclosure, and ask
+  for a reason the family will see.
+- **Disclosures:** native `<details>` panels with hairlines (§8) for secondary actions
+  such as Record a Payment or Void or Replace.
+- **Invoices:** the issued invoice is shown from its frozen snapshot, in the same order
+  as its PDF. PDFs use Newsreader for the wordmark and Instrument Sans for the rest,
+  US Letter, no color but `--muted` text.
+- **Email preview:** the plain-text message on a `--warm` panel, exactly as sent.
+- **Mobile:** Ellie uses an iPhone. Every admin task works at 390px: tabs scroll,
+  grids collapse to one column, and the invoice builder stacks each line.
+- **Almost works:** the public site's patterns (§6–§8) carry the visual language, but
+  none of them is a list of records with status and actions; rows, figures and the
+  calendar are the only new patterns.
+- **Reference:** `design-references/apple.md` (restraint; information set as text).
+- **§14:** no cards with shadows, no badges or pill labels (status is words), no icon
+  containers, no new colors.
+
+*Last revised: 2026-12-20 (§17 Family Portal and administration). Before that, 2026-12-19 (homepage rebuilt as an editorial introduction: photographic gallery, serif wordmark, no loop line or announcement bar; /about, /services and /questions added; temporary placeholder photographs).*
