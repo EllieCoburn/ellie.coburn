@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { publishedServices } from "@/content/services";
-import { publishedOfferings } from "@/content/signature-offerings";
 import {
   HONEYPOT_FIELD,
   MAX_FILL_MS,
@@ -62,7 +61,6 @@ export async function POST(request: Request) {
   const input = normalizeInquiry(raw);
   const errors = validateInquiry(input, {
     allowedServices: publishedServices.map((s) => s.slug),
-    allowedOfferings: publishedOfferings.map((o) => o.id),
   });
   if (Object.keys(errors).length > 0) return reply(400, "invalid", { errors });
 
@@ -73,8 +71,7 @@ export async function POST(request: Request) {
   const config = getEmailConfig();
   if (!config) return reply(503, "unconfigured");
 
-  const offeringName = publishedOfferings.find((o) => o.id === input.signatureOffering)?.name;
-  const notification = notificationEmail(input, offeringName);
+  const notification = notificationEmail(input);
 
   try {
     await sendEmail(config, { to: config.to, replyTo: input.text.email, ...notification });

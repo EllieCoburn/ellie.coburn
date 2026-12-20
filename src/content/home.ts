@@ -29,13 +29,6 @@ export const homeInquiry = {
   investmentLabel: "View Investment Details",
 };
 
-export const arrangementsIntro = {
-  heading: "Ways to Work Together",
-  intro: "Frequently requested combinations of services. Each is adapted to the size of your home, your schedule, and your priorities.",
-  moreLabel: "More arrangements",
-  ctaLabel: "Inquire",
-};
-
 /** "How it works": the three steps after an inquiry (consistent with the FAQ answer). */
 export const howItWorks = {
   heading: "How It Works",

@@ -3,7 +3,6 @@ import { Suspense } from "react";
 import { seo } from "@/content/seo";
 import { howItWorks, inquiryCopy } from "@/content/home";
 import { publishedServices } from "@/content/services";
-import { publishedOfferings } from "@/content/signature-offerings";
 import { publicContact } from "@/content/contact";
 import { getActiveAnnouncement } from "@/lib/availability";
 import { ExpiryGuard } from "@/components/ExpiryGuard";
@@ -23,7 +22,6 @@ export default function InquirePage() {
   // Only published names and ids reach the browser.
   const formProps = {
     services: publishedServices.map((s) => ({ slug: s.slug, name: s.name })),
-    offerings: publishedOfferings.map((o) => ({ id: o.id, name: o.name })),
     contact,
     submitLabel: inquiryCopy.submit,
     reservationNote: inquiryCopy.reservationNote,

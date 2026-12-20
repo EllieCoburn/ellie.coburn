@@ -75,7 +75,6 @@ today.
 | `postpartum-feature` | Postpartum "Planning Overnight Care" band | 4:5 · 1600×2000 | Text only |
 | `housekeeping-feature` | Housekeeping "Deep Cleaning" band | 4:5 · 1600×2000 | Text and list |
 | `nourishment-feature` | Kitchen & Pantry "Postpartum Meals" band | 4:5 · 1600×2000 | Text only |
-| `signature-*` ×4 | Featured arrangements | 3:2 · 1800×1200 | Text only |
 
 Service ids in slot names: `postpartum`, `childhood`, `housekeeping`, `organization`,
 `nourishment`, `concierge`. The same photograph must never appear twice on one page.

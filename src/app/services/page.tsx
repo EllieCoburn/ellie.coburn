@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { seo } from "@/content/seo";
 import { servicesIntro } from "@/content/home";
 import { ServiceGallery } from "@/components/home/ServiceGallery";
-import { Arrangements } from "@/components/home/Arrangements";
 import { jsonLd, servicesListSchema } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
@@ -13,8 +12,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * All services (DESIGN.md §7.7): the photographic gallery, then Ways to Work Together
- * (frequently requested combinations, each linking to the inquiry form).
+ * All services (DESIGN.md §7.7): the page title, one line and the photographic gallery.
  */
 export default function ServicesPage() {
   return (
@@ -30,7 +28,6 @@ export default function ServicesPage() {
           <ServiceGallery headingLevel={2} />
         </div>
       </section>
-      <Arrangements />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(servicesListSchema())} />
     </>
   );

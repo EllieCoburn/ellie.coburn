@@ -175,22 +175,6 @@ export const photos: PhotoSlot[] = [
     recommendedFile: "/images/nourishment/prepared-meals.jpg",
     alt: "",
   }),
-
-  // Signature offerings
-  ...(["sunday-reset", "homecoming", "night", "return-home"] as const).map((id) =>
-    slot({
-      id: `signature-${id}`,
-      placement: `Homepage "Ways to Work Together" (${id})`,
-      subject:
-        id === "sunday-reset" ? "Lunches packed for Monday and a reset kitchen"
-        : id === "homecoming" ? "A prepared nursery: changing station, folded infant clothes"
-        : id === "night" ? "A nightlight and a bassinet in a quiet room"
-        : "Suitcases being unpacked beside a basket of fresh laundry",
-      orientation: "landscape", ratio: "3:2", width: 1800, height: 1200,
-      recommendedFile: `/images/signature/${id}.jpg`,
-      alt: "",
-    }),
-  ),
 ];
 
 /**

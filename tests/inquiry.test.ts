@@ -3,7 +3,6 @@ import { inquiryFingerprint, normalizeInquiry, validateInquiry } from "@/lib/inq
 
 const opts = {
   allowedServices: ["postpartum", "infancy-childhood", "housekeeping", "organization", "kitchen-pantry", "family-concierge", "consultation", "end-of-life-bereavement"],
-  allowedOfferings: ["sunday-reset"],
 };
 
 describe("normalizeInquiry", () => {
@@ -37,10 +36,6 @@ describe("normalizeInquiry", () => {
     expect(normalizeInquiry({ firstName: "Sa\u0007m" }).text.firstName).toBe("Sam");
   });
 
-  it("ignores the offering unless a signature offering was chosen", () => {
-    expect(normalizeInquiry({ services: ["housekeeping"], signatureOffering: "sunday-reset" }).signatureOffering).toBeUndefined();
-    expect(normalizeInquiry({ services: ["signature"], signatureOffering: "sunday-reset" }).signatureOffering).toBe("sunday-reset");
-  });
 });
 
 describe("validateInquiry", () => {
@@ -73,10 +68,6 @@ describe("validateInquiry", () => {
     expect(e.hkBedrooms).toBeDefined();
   });
 
-  it("rejects an unknown signature offering", () => {
-    const e = validateInquiry(normalizeInquiry({ ...ok, services: ["signature"], signatureOffering: "made-up" }), opts);
-    expect(e.signatureOffering).toBeDefined();
-  });
 });
 
 describe("inquiryFingerprint", () => {

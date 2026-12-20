@@ -244,9 +244,6 @@ export function SiteHeader({
             ))}
           </ul>
           <div className="submenu__more">
-            <Link href="/services#arrangements" className="link" onClick={closeAll}>
-              Ways to Work Together
-            </Link>
             <Link href="/services" className="link" onClick={closeAll}>
               All Services
             </Link>
@@ -285,11 +282,6 @@ export function SiteHeader({
                 <li>
                   <Link href="/services" onClick={closeAll}>
                     All Services
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/services#arrangements" onClick={closeAll}>
-                    Ways to Work Together
                   </Link>
                 </li>
               </ul>

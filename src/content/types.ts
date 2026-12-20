@@ -72,19 +72,6 @@ export interface Service {
   related: ServiceSlug[];
 }
 
-export interface SignatureOffering {
-  id: string;
-  /** Sort key only. Never displayed. */
-  number: string;
-  name: string;
-  summary: string;
-  inclusions: string[];
-  services: ServiceSlug[];
-  featured: boolean;
-  published: boolean;
-  photo?: string;
-}
-
 export interface FaqItem {
   id: string;
   question: string;

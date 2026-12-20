@@ -45,7 +45,7 @@ const CLEAN: Record<string, string> = { deep: "Deep cleaning", routine: "Routine
 const RECUR: Record<string, string> = { recurring: "Recurring", occasional: "Occasional", unsure: "Not sure yet" };
 const METHOD: Record<string, string> = { email: "Email", text: "Text message", phone: "Phone call" };
 
-export function buildSections(input: InquiryInput, offeringName?: string): Section[] {
+export function buildSections(input: InquiryInput): Section[] {
   const t = (k: TextField) => input.text[k];
   const has = (s: string) => input.services.includes(s as never);
   const sections: Section[] = [
@@ -63,7 +63,6 @@ export function buildSections(input: InquiryInput, offeringName?: string): Secti
       title: "Requested services",
       rows: [
         ["Services", input.services.map((s) => CHOICE_LABELS[s]).join(", ")],
-        ["Arrangement", offeringName],
       ],
     },
     {
@@ -135,7 +134,6 @@ export function buildSections(input: InquiryInput, offeringName?: string): Secti
       ["End-of-life support: time to connect", t("elConnect")],
       ["End-of-life support: notes", t("elMessage")],
     );
-  if (has("signature")) details.push(["Arrangement: priorities", t("sigPriorities")]);
   sections.push({ title: "Service-specific details", rows: details });
 
   sections.push({
@@ -156,10 +154,10 @@ export function buildSections(input: InquiryInput, offeringName?: string): Secti
  * body, so nothing sensitive (an end-of-life inquiry, for example) shows in an inbox
  * list or a phone notification.
  */
-export function notificationEmail(input: InquiryInput, offeringName?: string) {
+export function notificationEmail(input: InquiryInput) {
   const first = input.text.firstName || "Someone";
   const subject = headerSafe(`New website inquiry from ${first}`);
-  const sections = buildSections(input, offeringName);
+  const sections = buildSections(input);
 
   const text = sections
     .map((s) => `${s.title.toUpperCase()}\n${s.rows.map(([l, v]) => `${l}: ${v}`).join("\n")}`)

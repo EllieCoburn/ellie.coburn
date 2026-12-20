@@ -16,7 +16,6 @@ export const SERVICE_CHOICES = [
   "family-concierge",
   "consultation",
   "end-of-life-bereavement",
-  "signature",
   "combination",
   "unsure",
 ] as const;
@@ -116,7 +115,6 @@ export const CHOICE_LABELS: Record<ServiceChoice, string> = {
   "family-concierge": "Family Concierge",
   consultation: "Consultation",
   "end-of-life-bereavement": "End-of-Life & Bereavement Support",
-  signature: "A signature arrangement",
   combination: "A combination of services",
   unsure: "Not sure yet",
 };
@@ -165,8 +163,6 @@ export const LIMITS = {
   elTiming: 120,
   elConnect: 120,
   elMessage: 2000,
-  // signature
-  sigPriorities: 800,
   // closing
   message: 4000,
   heardAbout: 200,
@@ -176,7 +172,6 @@ export type TextField = keyof typeof LIMITS;
 
 export interface InquiryInput {
   services: ServiceChoice[];
-  signatureOffering?: string;
   contactMethod?: (typeof CONTACT_METHODS)[number];
   support?: (typeof SUPPORT_TYPES)[number];
   ppTiming?: (typeof POSTPARTUM_TIMING)[number];
@@ -192,9 +187,8 @@ export interface InquiryInput {
 export type InquiryErrors = Partial<Record<string, string>>;
 
 export interface ValidationOptions {
-  /** Published service slugs and signature offering ids that may be selected. */
+  /** Published service slugs that may be selected. */
   allowedServices: readonly string[];
-  allowedOfferings: readonly string[];
 }
 
 /** Which conditional text fields belong to which service. */
@@ -207,7 +201,6 @@ const CONDITIONAL: Record<string, TextField[]> = {
   "family-concierge": ["coType", "coProject"],
   consultation: ["csDate", "csAges", "csMessage"],
   "end-of-life-bereavement": ["elTiming", "elConnect", "elMessage"],
-  signature: ["sigPriorities"],
 };
 const ALL_CONDITIONAL = new Set(Object.values(CONDITIONAL).flat());
 
@@ -245,7 +238,6 @@ export function normalizeInquiry(raw: unknown): InquiryInput {
 
   return {
     services,
-    signatureOffering: services.includes("signature") ? clean(r.signatureOffering) || undefined : undefined,
     contactMethod: oneOf(CONTACT_METHODS, r.contactMethod),
     support: oneOf(SUPPORT_TYPES, r.support),
     ppTiming: services.includes("postpartum") ? oneOf(POSTPARTUM_TIMING, r.ppTiming) : undefined,
@@ -266,7 +258,7 @@ export function validateInquiry(input: InquiryInput, options: ValidationOptions)
   if (input.services.length === 0) {
     errors.services = "Please select at least one service. If you're not sure, choose \u201cNot sure yet.\u201d";
   } else {
-    const allowed = new Set<string>([...options.allowedServices, "signature", "combination", "unsure"]);
+    const allowed = new Set<string>([...options.allowedServices, "combination", "unsure"]);
     if (input.services.some((s) => !allowed.has(s))) {
       errors.services = "One of the selected services isn't available. Please choose again.";
     }
@@ -279,10 +271,6 @@ export function validateInquiry(input: InquiryInput, options: ValidationOptions)
   if (t.phone && !PHONE_RE.test(t.phone)) errors.phone = "Please use digits only, for example 619 555 0123.";
   if ((input.contactMethod === "text" || input.contactMethod === "phone") && !t.phone) {
     errors.phone = "Please add a phone number, or choose email as your preferred contact method.";
-  }
-
-  if (input.signatureOffering && !options.allowedOfferings.includes(input.signatureOffering)) {
-    errors.signatureOffering = "Please choose one of the arrangements.";
   }
 
   for (const key of ["ccChildren", "hkBedrooms", "hkBathrooms", "nuHousehold"] as const) {

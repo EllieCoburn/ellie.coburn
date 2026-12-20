@@ -14,7 +14,6 @@ components (listed in §2). There is no CMS and no other copy source.
 | `home.ts` | Hero, homepage section introductions, How It Works, inquiry page, confirmation page |
 | `about.ts` | About heading, biography, Education & Professional Experience |
 | `services.ts` | All six service pages: titles, summaries, highlights, introductions, sections, scope notes, CTAs, SEO |
-| `signature-offerings.ts` | Ten arrangements |
 | `faq.ts` | All questions and answers (homepage and service pages) |
 | `pricing.ts` | Investment summaries and Investment page copy |
 | `availability.ts` | Availability line |
@@ -42,7 +41,7 @@ components (listed in §2). There is no CMS and no other copy source.
 **Labels hardcoded in components (reviewed and revised):**
 - Service page: "Scope of Service", "Questions", "Availability and Inquiries",
   "Related Services", "All Services", "View Details", "What's Included".
-- Header and mobile menu: About, Services, Investment, "Inquire"; submenu "Ways to Work Together", "All Services".
+- Header and mobile menu: About, Services, Investment, "Inquire"; submenu "All Services" ("Ways to Work Together" removed, 2026-12-20).
 - Footer column links.
 - Form step titles, field labels and status messages.
 

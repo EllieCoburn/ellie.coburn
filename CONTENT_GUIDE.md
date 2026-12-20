@@ -29,7 +29,7 @@ service copy). Headings and buttons use Title Case; body text and lists use sent
   ZIP code or map.
 - `home.ts`: the hero (statement, supporting line, one button), the About introduction
   link, the services intro (shown on /services only), the homepage "Inquiries &
-  Availability" copy, the arrangements introduction (on /services), How It Works steps
+  Availability" copy, How It Works steps
   (on /inquire), and the inquiry and thank-you copy. The homepage About section uses the
   first paragraph of `about.bio`; /about uses all of it.
 
@@ -86,13 +86,12 @@ credentials listed in EDITORIAL_GUIDELINES.md §2, and remove a certification if
 lapses. Nothing that identifies a foster placement, Ellie's children, former clients or
 family members; never name or link the early childhood programs she owns.
 
-## 6. Signature Offerings (`signature-offerings.ts`)
+## 6. Named arrangements (removed)
 
-Ten named arrangements with Ellie's approved descriptions. `featuredOrder` picks the
-four shown on the homepage; the rest sit under "More arrangements". Each "Inquire" link
-preselects the arrangement in the form. Explain customization once, in the section
-introduction (`home.ts`), not under each offering. Don't imply fixed inclusions, times
-or prices.
+The named arrangements ("Ways to Work Together", `signature-offerings.ts`) and the
+form's "A signature arrangement" option were removed at Ellie's instruction
+(2026-12-20). Services are combined individually through the inquiry; don't
+reintroduce named bundles.
 
 ## 7. Investment (`pricing.ts`, server-only; page `/investment`)
 

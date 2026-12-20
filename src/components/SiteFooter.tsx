@@ -44,9 +44,6 @@ export function SiteFooter() {
               <Link href="/about" className="footer__link">About Ellie</Link>
             </li>
             <li>
-              <Link href="/services#arrangements" className="footer__link">Ways to Work Together</Link>
-            </li>
-            <li>
               <Link href="/inquire#how-it-works" className="footer__link">How It Works</Link>
             </li>
             {hasPublishedRates() && (

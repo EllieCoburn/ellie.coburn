@@ -56,7 +56,7 @@ environment's network policy and have **not** been reviewed.
 | `--ink` | `#292A28` | Soft graphite. Text (14:1). |
 | `--charcoal` | `#20211F` | Deep charcoal. Primary buttons, footer. |
 | `--muted` | `#5F615B` | Secondary text (6.1:1; 5.2:1 on stone). |
-| `--green` | `#596253` | Muted natural green. One band per page at most ("Ways to Work Together"). |
+| `--green` | `#596253` | Muted natural green. Unused since "Ways to Work Together" was removed (Ellie, 2026-12-20); kept for a future band. |
 | `--green-ink` | `#4E5648` | Green as small text. |
 | `--error` | `#9A2E1A` | Errors (7.3:1). |
 
@@ -185,10 +185,10 @@ accordion that showed partial photographs, 2026-12-20.)
 ## 7.7 Services page (`/services`)
 
 The h1 "Services", one line ("Each service can be booked on its own or combined…"),
-the same photographic gallery as the homepage, then "Ways to Work Together" on the
-green band: four featured arrangements, the rest behind "More arrangements", each
-linking to the inquiry form with the arrangement preselected. The service-page crumb
-and "All Services" links point here.
+and the same photographic gallery as the homepage. The service-page crumb and "All
+Services" links point here. "Ways to Work Together" (named arrangements on a green band)
+was removed at Ellie's instruction (2026-12-20); don't reintroduce named arrangements
+or bundles.
 
 ## 7.8 Questions page (`/questions`) and How It Works
 
@@ -262,15 +262,14 @@ section only.
   published rates) · Inquire (small secondary button). Nothing else in primary
   navigation. Hides on scroll down, returns on scroll up.
 - **Services submenu:** the eight services (menu names, so "End of Life") with summaries
-  in four columns, then "Ways to Work Together" (/services#arrangements) and "All
-  Services" (/services). Click/Enter/Space to open, Esc and outside click to
+  in four columns, then "All Services" (/services). Click/Enter/Space to open, Esc and outside click to
   close.
 - **Mobile menu (<1024):** "Menu"/"Close" toggle; full-height panel below the header,
-  About, Services as a disclosure (with All Services and Ways to Work Together),
+  About, Services as a disclosure (with All Services),
   Investment, then "Inquire" at the bottom. Focus moves in and returns;
   scroll locks only while open.
 - **Footer:** charcoal. Wordmark with descriptor and "San Diego, California"; Services,
-  Information (About Ellie, Ways to Work Together, How It Works, Investment, Questions)
+  Information (About Ellie, How It Works, Investment, Questions)
   and Contact columns (Title Case links); Privacy and Terms.
 
 ## 10. Forms
@@ -286,7 +285,7 @@ top with links, inline text prefixed "Error:" for screen readers, `aria-invalid`
   Never alter a person, apply filters, overlays or generative fill. Crop with
   `object-position` only.
 - Ratios: hero ~55% width at native height; service cards 4:5; service openings 4:3;
-  features 4:5; arrangements 3:2; portrait 4:5. Square corners.
+  features 4:5; portrait 4:5. Square corners.
 - The same photograph never appears twice on one page.
 - **Placeholders (temporary, Ellie's instruction, 2026-12-19: "I will add photos
   later, just put placeholder photos").** While `SHOW_PHOTO_PLACEHOLDERS` is true in

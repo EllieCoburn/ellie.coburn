@@ -32,7 +32,6 @@ type Status = "idle" | "sending" | "unconfigured" | "failed" | "rate_limited" | 
 
 export interface InquiryFormProps {
   services: { slug: string; name: string }[];
-  offerings: { id: string; name: string }[];
   contact: PublicContact;
   submitLabel: string;
   reservationNote: string;
@@ -41,7 +40,6 @@ export interface InquiryFormProps {
   /** Says the form isn't watched for urgent needs. */
   urgentNote: string;
   initialService?: string;
-  initialOffering?: string;
 }
 
 const TIMING_LABELS: Record<(typeof POSTPARTUM_TIMING)[number], string> = {
@@ -68,7 +66,6 @@ const FIELD_LABELS: Record<string, string> = {
   firstName: "First name",
   email: "Email address",
   phone: "Phone number",
-  signatureOffering: "Arrangement",
   ccChildren: "Number of children",
   hkBedrooms: "Bedrooms",
   hkBathrooms: "Bathrooms",
@@ -81,24 +78,20 @@ const FIELD_LABELS: Record<string, string> = {
  * after the server confirms delivery; otherwise the family's answers stay in place.
  */
 export function InquiryForm(props: InquiryFormProps) {
-  const { services, offerings, contact } = props;
+  const { services, contact } = props;
   const router = useRouter();
   const allowedServices = services.map((s) => s.slug);
   const choices = SERVICE_CHOICES.filter(
-    (c) => allowedServices.includes(c) || ["signature", "combination", "unsure"].includes(c),
-  ).filter((c) => c !== "signature" || offerings.length > 0);
+    (c) => allowedServices.includes(c) || ["combination", "unsure"].includes(c),
+  );
 
   const initialServices: ServiceChoice[] = [];
   if (props.initialService && allowedServices.includes(props.initialService)) {
     initialServices.push(props.initialService as ServiceChoice);
   }
-  const offeringOk = props.initialOffering && offerings.some((o) => o.id === props.initialOffering);
-  if (offeringOk) initialServices.push("signature");
 
   const [selected, setSelected] = useState<ServiceChoice[]>(initialServices);
-  const [values, setValues] = useState<Record<string, string>>(
-    offeringOk ? { signatureOffering: props.initialOffering! } : {},
-  );
+  const [values, setValues] = useState<Record<string, string>>({});
   const [errors, setErrors] = useState<InquiryErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const startedAt = useRef(0);
@@ -124,10 +117,7 @@ export function InquiryForm(props: InquiryFormProps) {
     if (status === "sending") return;
 
     const body = payload();
-    const clientErrors = validateInquiry(normalizeInquiry(body), {
-      allowedServices,
-      allowedOfferings: offerings.map((o) => o.id),
-    });
+    const clientErrors = validateInquiry(normalizeInquiry(body), { allowedServices });
     if (Object.keys(clientErrors).length > 0) {
       setErrors(clientErrors);
       setShowSummary(true);
@@ -228,33 +218,6 @@ export function InquiryForm(props: InquiryFormProps) {
             </label>
           ))}
         </div>
-
-        {has("signature") && (
-          <Conditional title="Arrangement">
-            <div className="field" id="f-signatureOffering">
-              <label htmlFor="i-signatureOffering" className="field__label">
-                Which arrangement?
-              </label>
-              <select
-                id="i-signatureOffering"
-                className="field__input"
-                value={values.signatureOffering ?? ""}
-                onChange={(e) => set("signatureOffering", e.target.value)}
-                aria-invalid={errors.signatureOffering ? true : undefined}
-                aria-describedby={errors.signatureOffering ? "e-signatureOffering" : undefined}
-              >
-                <option value="">I&rsquo;m not sure yet</option>
-                {offerings.map((o) => (
-                  <option key={o.id} value={o.id}>
-                    {o.name}
-                  </option>
-                ))}
-              </select>
-              {errors.signatureOffering && <ErrorText id="e-signatureOffering">{errors.signatureOffering}</ErrorText>}
-            </div>
-            {text("sigPriorities", "Priorities", { long: true, hint: "The parts of the arrangement you\u2019d like to focus on." })}
-          </Conditional>
-        )}
       </fieldset>
 
       {/* Step two */}
