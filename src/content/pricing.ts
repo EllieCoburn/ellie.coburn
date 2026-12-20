@@ -4,7 +4,7 @@
  * browser except what a server component deliberately renders.
  *
  * Starting rates approved by Ellie on 2026-12-20 (they replace the 2026-12-19 rates):
- * postpartum doula care $55/hour, overnight newborn care $60/hour,
+ * postpartum doula care $55/hour, overnight newborn care $62/hour (corrected by Ellie 2026-12-20),
  * housekeeping, kitchen & pantry and family concierge $50/hour, home organization
  * $65/hour, parent consultation $125/session. Minimums (2026-12-19): 90 minutes by day,
  * 4 hours overnight. Prepaid arrangements: 5% off for 20 hours, 10% off for 40 hours,
@@ -98,7 +98,7 @@ export interface Rate {
 
 export const rates: Rate[] = [
   { id: "postpartum", service: "postpartum", label: "Daytime Postpartum Care", amount: 55, unit: "hour", block: "daytime", published: true },
-  { id: "overnight", service: "postpartum", label: "Overnight Newborn Care", amount: 60, unit: "hour", block: "overnight", published: true },
+  { id: "overnight", service: "postpartum", label: "Overnight Newborn Care", amount: 62, unit: "hour", block: "overnight", published: true },
   { id: "housekeeping", service: "housekeeping", label: "Housekeeping", amount: 50, unit: "hour", block: "daytime", published: true },
   { id: "organization", service: "organization", label: "Home Organization", amount: 65, unit: "hour", block: "daytime", published: true },
   { id: "kitchen-pantry", service: "kitchen-pantry", label: "Kitchen & Pantry", amount: 50, unit: "hour", block: "daytime", published: true },

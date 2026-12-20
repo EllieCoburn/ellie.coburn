@@ -94,7 +94,7 @@ describe("content guardrails", () => {
   it("publishes Ellie's approved starting rates, with their minimums", () => {
     expect(publishedRates().map((r) => [r.id, r.amount, r.unit])).toEqual([
       ["postpartum", 55, "hour"],
-      ["overnight", 60, "hour"],
+      ["overnight", 62, "hour"],
       ["housekeeping", 50, "hour"],
       ["organization", 65, "hour"],
       ["kitchen-pantry", 50, "hour"],
@@ -103,7 +103,7 @@ describe("content guardrails", () => {
     ]);
     expect(ratesForService("postpartum").map((r) => [r.rate, r.minimum])).toEqual([
       ["Starting at $55 per hour", "90-minute minimum"],
-      ["Starting at $60 per hour", "4-hour minimum"],
+      ["Starting at $62 per hour", "4-hour minimum"],
     ]);
     for (const b of supportBlocks) expect(b.published).toBe(true);
     expect(formatMinimum(240)).toBe("4-hour minimum");
@@ -117,9 +117,9 @@ describe("content guardrails", () => {
       [65, "15% off"],
     ]);
     expect(rows.map((r) => r.cells.slice(0, 2).map((c) => [c.total, c.hourly]))).toEqual([
-      [["$1,045", "$52.25 per hour"], ["$1,140", "$57 per hour"]],
-      [["$1,980", "$49.50 per hour"], ["$2,160", "$54 per hour"]],
-      [["$3,038.75", "$46.75 per hour"], ["$3,315", "$51 per hour"]],
+      [["$1,045", "$52.25 per hour"], ["$1,178", "$58.90 per hour"]],
+      [["$1,980", "$49.50 per hour"], ["$2,232", "$55.80 per hour"]],
+      [["$3,038.75", "$46.75 per hour"], ["$3,425.50", "$52.70 per hour"]],
     ]);
   });
 
@@ -135,14 +135,14 @@ describe("content guardrails", () => {
     const publicText = [JSON.stringify(investmentCopy), JSON.stringify(investmentSummary), JSON.stringify(publicInvestmentCards()), ...estimated, ...faqText].join(" ");
     expect(publicText).not.toMatch(/%|\bsave|saving|discount|\boff\b/i);
     // Only the approved starting rates may appear as dollar figures.
-    for (const m of publicText.match(/\$[\d,.]+/g) ?? []) expect(["$50", "$55", "$60", "$65", "$125"]).toContain(m);
+    for (const m of publicText.match(/\$[\d,.]+/g) ?? []) expect(["$50", "$55", "$62", "$65", "$125"]).toContain(m);
   });
 
   it("shows one card per approved rate, and never the withheld photography offering", () => {
     const cards = publicInvestmentCards();
     expect(cards.map((c) => (c.price ? `${c.title} ${c.price.amount}/${c.price.unit}` : `${c.title} ${c.priceText}`))).toEqual([
       "Postpartum Doula Care $55/hour",
-      "Overnight Newborn Care $60/hour",
+      "Overnight Newborn Care $62/hour",
       "Housekeeping $50/hour",
       "Home Organization $65/hour",
       "Kitchen & Pantry $50/hour",

@@ -227,7 +227,7 @@ signature with "San Diego, California". Notification labels aligned with the for
       (PROFESSIONAL_SCOPE_OF_PRACTICE.md §4) before offering anything directly to an
       adult who is ill.
 11. **Investment page redesign (2026-12-20).** Resolved 2026-12-20: you approved the
-    starting rates ($55 postpartum, $60 overnight newborn care, $50 childcare,
+    starting rates ($55 postpartum, $62 overnight newborn care (corrected from $60 by Ellie, 2026-12-20), $50 childcare,
     housekeeping, kitchen & pantry and family concierge, $65 organization, $125 per
     consultation session). They are live on /investment and the service pages. Still
     open:

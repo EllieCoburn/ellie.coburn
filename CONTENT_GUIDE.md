@@ -104,7 +104,7 @@ Starting rates (approved by Ellie 2026-12-20, replacing the 2026-12-19 rates), p
 | Rate | Starting at | Minimum |
 |---|---|---|
 | Postpartum Doula Care (daytime) | $55 per hour | 90 minutes |
-| Overnight Newborn Care | $60 per hour | 4 hours |
+| Overnight Newborn Care | $62 per hour | 4 hours |
 | Housekeeping | $50 per hour | 90 minutes |
 | Home Organization | $65 per hour | 90 minutes |
 | Kitchen & Pantry | $50 per hour | 90 minutes |
