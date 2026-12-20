@@ -148,17 +148,18 @@ secondary pages (§7.6–§7.8, §7.5, /inquire).
 
 The approved portrait (4:5, sticky on desktop, cols 1–5) beside the h1 "Ellie Coburn,
 M.Ed., PCD(DONA)" and the full approved biography (EDITORIAL_GUIDELINES.md §10), the
-first paragraph at lead size. Then Ellie's four family photographs (approved
+first paragraph at lead size. Then, on the warm band, "Education & Professional
+Qualifications" (heading cols 1–4) and the four lists in two columns (cols 5–12).
+Then Ellie's four family photographs (approved
 2026-12-19, /about only) as a **row of whole photographs**: each shown in full, never
 cropped, at one shared height. From 1200px the height is set from the row's width so
 all four fit; below that the row is 400px (480px from 768px) tall and scrolls sideways
 with snap points, bleeding to the screen edge so the next photograph shows. The row is a
 focusable, labelled region for keyboard scrolling. Square corners, no captions, no
 motion. Beneath the row, Ellie's three-paragraph personal note in body size, aligned
-with the biography column (cols 7–12) on desktop. (Ellie rejected a hover accordion that showed partial photographs, 2026-12-20.)
-Then, on the warm band, "Education & Professional
-Qualifications" (heading cols 1–4) and the four lists in two columns (cols 5–12),
-followed by "Inquire About Services".
+with the biography column (cols 7–12) on desktop, followed by "Inquire About Services"
+(Ellie placed the qualifications above the note, 2026-12-20). (Ellie rejected a hover
+accordion that showed partial photographs, 2026-12-20.)
 
 ## 7.7 Services page (`/services`)
 

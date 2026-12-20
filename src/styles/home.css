@@ -260,8 +260,7 @@
   .about-quals__title {
     grid-column: 1 / span 4;
   }
-  .about-quals__groups,
-  .about-quals__actions {
+  .about-quals__groups {
     grid-column: 5 / -1;
   }
 }
@@ -505,11 +504,16 @@
   }
 }
 /* Ellie's personal note beneath the photographs, aligned with the biography column. */
+.about-personal__actions {
+  margin-top: var(--s-4);
+}
 .about-personal {
   display: flex;
   flex-direction: column;
   gap: var(--s-4);
   max-width: 40em;
+}
+.photo-strip + .about-personal {
   margin-top: var(--s-7);
 }
 @media (min-width: 1024px) {

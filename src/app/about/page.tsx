@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 /**
  * About (DESIGN.md §7.6): Ellie's portrait, her full approved biography in her own
  * words (EDITORIAL_GUIDELINES.md §10), and her Education & Professional
- * Qualifications in four lists.
+ * Qualifications in four lists, then her family photographs and personal note.
  */
 export default function AboutPage() {
   const portrait = hasPicture(about.photos.portrait) ? about.photos.portrait : null;
@@ -46,19 +46,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {family.length > 0 && (
-        <section className="section about-photos">
-          <div className="wrap">
-            <PhotoStrip photos={family} label="Photographs of Ellie with family" />
-            <div className="about-personal">
-              {about.personal.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
       <section className="section tone-warm" aria-labelledby="qualifications-title">
         <div className="wrap about-quals">
           <h2 id="qualifications-title" className="t-subsection about-quals__title">
@@ -76,10 +63,21 @@ export default function AboutPage() {
               </div>
             ))}
           </div>
-          <div className="actions about-quals__actions">
-            <Link href="/inquire" className="btn btn--primary">
-              Inquire About Services
-            </Link>
+        </div>
+      </section>
+
+      <section className="section about-photos">
+        <div className="wrap">
+          {family.length > 0 && <PhotoStrip photos={family} label="Photographs of Ellie with family" />}
+          <div className="about-personal">
+            {about.personal.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+            <div className="actions about-personal__actions">
+              <Link href="/inquire" className="btn btn--primary">
+                Inquire About Services
+              </Link>
+            </div>
           </div>
         </div>
       </section>
