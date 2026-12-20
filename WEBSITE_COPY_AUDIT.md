@@ -272,3 +272,6 @@ signature with "San Diego, California". Notification labels aligned with the for
       End-of-Life, "Do you provide medical or hospice care?" (your scope statement), the
       belongings answer, and "Can you help preserve a loved one's stories?". The Terms
       page is unchanged.
+    - **Photographs (2026-12-20):** your portrait was replaced beside every note, at
+      your request, by a preview-only stock photograph. On the live site the notes are
+      text-only until you supply photographs for them.

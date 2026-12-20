@@ -227,6 +227,30 @@ export const stockPreview: Record<string, StockPhoto> = Object.fromEntries([
   stock("end-of-life-card", 9107394, 1400, 1050, "An old sepia photograph resting on handwritten letters", "62% 50%"),
 ]);
 
+/**
+ * Preview-only photographs for "A Note from Ellie" on each service page (Ellie,
+ * 2026-12-20: "replace all of those images with stock photos", in place of her
+ * portrait). Slot ids `note-{service slug}`. Like every stock photograph, they render
+ * only where STOCK_PREVIEW_ENABLED is true; on production the note is text-only.
+ */
+const noteStock = (slug: string, id: number, height: number, alt: string, focal?: string): [string, StockPhoto] => [
+  `note-${slug}`,
+  { src: `/images/stock/notes/${slug}-pexels-${id}.jpg`, width: 1400, height, alt, focal, source: `https://www.pexels.com/photo/${id}/` },
+];
+Object.assign(
+  stockPreview,
+  Object.fromEntries([
+    noteStock("postpartum", 4045539, 2100, "Rumpled white bed sheets in soft morning light"),
+    noteStock("infancy-childhood", 3661336, 2100, "A toddler sitting on a pale floor, playing with small toys", "50% 45%"),
+    noteStock("housekeeping", 18207383, 2108, "A small round table with a vase of white flowers beside a sunlit window"),
+    noteStock("organization", 5864282, 2100, "A tidy wardrobe nook with hanging clothes and books on a shelf"),
+    noteStock("kitchen-pantry", 5903446, 2100, "Hands kneading dough on a white kitchen counter"),
+    noteStock("family-concierge", 3927238, 2100, "Hands tying a black ribbon around a gift wrapped in brown paper"),
+    noteStock("consultation", 12078902, 2100, "A book beside a cup of tea and trailing green leaves on a white table"),
+    noteStock("end-of-life-bereavement", 9566058, 2100, "A single stem in a stone vase on a quiet windowsill"),
+  ]),
+);
+
 const serviceStock = (slug: string, id: number, width: number, height: number, alt: string): StockPhoto => ({
   src: `/images/stock/services/${slug}-pexels-${id}.jpg`,
   width,

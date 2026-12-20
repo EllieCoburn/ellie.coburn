@@ -1,15 +1,18 @@
-import { about } from "@/content/about";
 import { noteLabel, type ServiceNote } from "@/content/notes";
+import type { ServiceSlug } from "@/content/types";
 import { Photo, hasPicture } from "@/components/Photo";
 
 /**
  * "A Note from Ellie" (DESIGN.md §7.10): a personal letter on a service page. Warm
- * band; on desktop the letter takes about 55% and Ellie's portrait about 45%. Without
- * the portrait the letter stands alone at a reading width. No card, rule, button,
+ * band; on desktop the letter takes about 55% and a photograph about 45%. Without a
+ * photograph the letter stands alone at a reading width. No card, rule, button,
  * quotation mark or icon.
  */
-export function PersonalNote({ note }: { note: ServiceNote }) {
-  const portrait = hasPicture(about.photos.portrait) ? about.photos.portrait : null;
+export function PersonalNote({ note, service }: { note: ServiceNote; service: ServiceSlug }) {
+  // A photograph chosen for the note's subject (preview-only stock today), never
+  // Ellie's portrait (Ellie, 2026-12-20).
+  const photoId = `note-${service}`;
+  const portrait = hasPicture(photoId) ? photoId : null;
   return (
     <section className="section tone-warm pnote" aria-labelledby="pnote-title">
       <div className={`wrap pnote__grid${portrait ? " pnote__grid--photo" : ""}`}>

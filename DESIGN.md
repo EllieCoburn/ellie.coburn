@@ -151,10 +151,14 @@ clinical and made the services seem narrower than they are). A personal letter b
 the service's sections and its Questions, a pause from the structured content.
 
 - **Composition:** the `--warm` band (or `--stone` when a warm feature band comes just
-  before it, so the two don't merge). From 1024px the letter takes cols 1–6 and Ellie's
-  approved portrait (4:5, sticky) cols 8–12, about 55/45; from 768px cols 1–5 and 6–8
-  of 8. Below 768px the letter stands alone, with no photograph, to keep the section
-  short. Without the portrait the letter stands alone at 36em on every width.
+  before it, so the two don't merge). From 1024px the letter takes cols 1–6 and a
+  photograph chosen for the note's subject (4:5, sticky) cols 8–12, about 55/45; from
+  768px cols 1–5 and 6–8 of 8. Below 768px the letter stands alone, with no photograph,
+  to keep the section short. Without a photograph the letter stands alone at 36em on
+  every width.
+- **Photographs:** never Ellie's portrait (Ellie, 2026-12-20). Today each note has a
+  preview-only Pexels photograph (slot `note-{service}`, §11), so on production the
+  notes are text-only until Ellie supplies her own.
 - **Letter:** "A Note from Ellie" (label size, weight 560, muted, Title Case: a label,
   not an uppercase eyebrow, §14), the heading (section size, sentence case with its full
   stop, as Ellie wrote it), two to four paragraphs at `--t-lead-sm` with 1.6 line
@@ -343,6 +347,11 @@ top with links, inline text prefixed "Error:" for screen readers, `aria-invalid`
   production or any other build, so §14's ban on stock photography still holds for the
   launched site. Each gives way to an approved photograph in its slot. No people in them
   are presented as Ellie or her clients.
+- **Note photographs (preview only, Ellie, 2026-12-20).** Eight more Pexels
+  photographs, one beside each service page's "A Note from Ellie" (`note-{service}` in
+  `stockPreview`, files in `public/images/stock/notes/`): bedsheets, a toddler at play,
+  a window table, a wardrobe nook, kneading dough, a wrapped gift, a book and tea, a
+  vase on a windowsill. Consultation's is object-only, like its row.
 - **Service page rows (preview only, Ellie, 2026-12-20).** Forty-seven more Pexels
   photographs, five or six per service page (`serviceStockRows` in `photography.ts`,
   files in `public/images/stock/services/`), under the same preview-only rule (§7.9).

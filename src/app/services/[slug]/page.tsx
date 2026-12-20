@@ -128,7 +128,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       <Sections service={service} />
 
-      {note && <PersonalNote note={note} />}
+      {note && <PersonalNote note={note} service={service.slug} />}
 
       {faq && faq.items.length > 0 && (
         <section id="questions" className="section squestions" aria-labelledby="questions-title">
