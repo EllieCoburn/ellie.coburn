@@ -155,7 +155,8 @@ explicit authorization. That includes setting `EMAIL_DELIVERY=live`, using live 
   Server code is in `src/server/*` (Postgres via Drizzle, migrations in `drizzle/`,
   integer cents, America/Los_Angeles). Every query a family can reach is scoped to their
   family and selects only family-visible columns (`src/server/portal/data.ts`); private
-  notes and rates never leave the admin. Invoices freeze a snapshot when issued. A
+  notes never leave the admin; a family's own agreed rates appear only on its Account
+  page, to its billing adults (`familyRateList`). Invoices freeze a snapshot when issued. A
   payment is "paid" only when Stripe's webhook confirms it. Email defaults to
   `EMAIL_DELIVERY=log` (nothing is sent). Never point this at Yalla's database, Stripe
   account or email, and never use the Stripe key this cloud environment injects (it

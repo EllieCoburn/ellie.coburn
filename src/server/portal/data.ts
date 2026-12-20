@@ -1,15 +1,16 @@
 import "server-only";
 import { and, asc, desc, eq, inArray, lt, ne, gt } from "drizzle-orm";
 import type { DbOrTx } from "../db";
-import { invoices, paymentAllocations, payments, refunds, services, supportBlocks } from "../db/schema";
+import { familyRates, invoices, paymentAllocations, payments, refunds, services, supportBlocks } from "../db/schema";
 import { invoiceMoney } from "../billing/invoices";
 import { creditBalance, ledgerHistory } from "../billing/ledger";
 import { balanceDue, canPayOnline, isOverdue, paymentStatus, type PaymentStatus } from "../core/billing";
 
 /**
  * Everything a family can see, always filtered by the family id from their session.
- * Columns are listed explicitly so private notes, rates, overrides and billing
- * configuration can never reach a portal page, even by accident.
+ * Columns are listed explicitly so private notes, overrides and billing configuration
+ * can never reach a portal page, even by accident. The one deliberate exception is
+ * `familyRateList`: a family's own agreed rates (Ellie, 2026-12-20, CLAUDE.md).
  */
 
 const visibleBlock = {
@@ -181,3 +182,27 @@ export async function familyCredit(db: DbOrTx, familyId: string) {
   };
 }
 
+
+/**
+ * The family's own agreed rates, for billing adults only. Ellie's note on each rate
+ * stays private; archived services are left out. Preferential pricing is shown only
+ * where the family's rate is below the service's standard rate.
+ */
+export async function familyRateList(db: DbOrTx, familyId: string) {
+  const rows = await db
+    .select({ id: familyRates.id, service: services.name, unit: services.unit, rateCents: familyRates.rateCents, standardCents: services.defaultRateCents, archivedAt: services.archivedAt })
+    .from(familyRates)
+    .innerJoin(services, eq(services.id, familyRates.serviceId))
+    .where(eq(familyRates.familyId, familyId))
+    .orderBy(asc(services.sortOrder), asc(services.name));
+  return rows
+    .filter((r) => !r.archivedAt)
+    .map((r) => ({
+      id: r.id,
+      service: r.service,
+      unit: r.unit,
+      rateCents: r.rateCents,
+      standardCents: r.standardCents,
+      discountPercent: r.standardCents > 0 && r.rateCents < r.standardCents ? Math.round(((r.standardCents - r.rateCents) / r.standardCents) * 1000) / 10 : null,
+    }));
+}

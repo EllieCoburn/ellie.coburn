@@ -14,8 +14,10 @@ Internal guide to the private Family Portal (`/portal`) and Ellie's administrati
   only; changes go to Ellie by email.
 - Invoices: every issued invoice as issued, PDF downloads, online payment through Stripe
   Checkout, payments and receipts, prepaid credit history, and a yearly payment summary.
-- Account: who can sign in for the household. Email preferences are set by Ellie on
-  the family's profile.
+- Account: who can sign in for the household and, for adults with billing access,
+  "Your Rates": the family's own agreed rate per service, with the standard rate and
+  the preferential pricing percentage where it's lower (Ellie, 2026-12-20). Email
+  preferences are set by Ellie on the family's profile.
 - Each adult has Full, Calendar-only or Billing-only access.
 
 **Ellie** (`/admin`, sign-in link plus a code from an authenticator app):
@@ -59,9 +61,10 @@ Internal guide to the private Family Portal (`/portal`) and Ellie's administrati
   payment mode, limited in code to cards (with Apple Pay and Google Pay) and ACH Direct
   Debit, whatever else the dashboard allows. No Stripe Invoicing, Billing,
   subscriptions, `invoice_creation`, Adaptive Pricing or Stripe Tax.
-- **Privacy:** families can only reach their own records (tested); private notes,
-  family rates and internal references never reach the portal, PDFs, calendar files or
-  emails; Stripe metadata holds only internal ids; URLs hold only random ids; no family
+- **Privacy:** families can only reach their own records (tested); private notes
+  (including the note on each family rate) and internal references never reach the
+  portal, PDFs, calendar files or emails. A family's own rates appear only on its
+  Account page, to its billing adults; Stripe metadata holds only internal ids; URLs hold only random ids; no family
   details are logged.
 - **Records are kept.** Issued invoices are frozen (snapshot and original PDF) and are
   voided or replaced, never edited. Payments are reversed or refunded, never deleted.

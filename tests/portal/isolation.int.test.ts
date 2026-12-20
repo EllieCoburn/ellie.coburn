@@ -6,7 +6,7 @@ import { freshDb, seedBasics, TODAY } from "./harness";
 import { createBlocks, completeBlock } from "@/server/billing/blocks";
 import { draftFromBlocks, issueInvoice } from "@/server/billing/invoices";
 import { recordExternalPayment } from "@/server/billing/payments";
-import { familyBlock, familyBlocks, familyInvoice, familyInvoiceList, familyPayment, familyPayments, pastBlocks } from "@/server/portal/data";
+import { familyBlock, familyBlocks, familyInvoice, familyInvoiceList, familyPayment, familyPayments, familyRateList, pastBlocks } from "@/server/portal/data";
 import { recipientEmails } from "@/server/email/notify";
 import { calendarState } from "@/components/portal/calendar";
 import { weekdayOf } from "@/server/core/time";
@@ -32,6 +32,19 @@ beforeEach(async () => {
 });
 
 describe("family data isolation", () => {
+  it("shows a family only its own agreed rates, without Ellie's notes", async () => {
+    await db.insert(s.familyRates).values([
+      { familyId: base.family.id, serviceId: base.svc.id, rateCents: 4950, note: "Private: agreed at consultation" },
+      { familyId: other.id, serviceId: base.svc.id, rateCents: 4000, note: "Other family's note" },
+    ]);
+    const rates = await familyRateList(db, base.family.id);
+    expect(rates).toHaveLength(1);
+    expect(rates[0]).toMatchObject({ rateCents: 4950, standardCents: 5500, discountPercent: 10, unit: "hour" });
+    expect(JSON.stringify(rates)).not.toMatch(/Private|note/);
+    expect(await familyRateList(db, (await db.insert(s.families).values({ displayName: "Empty" }).returning())[0].id)).toEqual([]);
+  });
+
+
   it("never returns another family's blocks, invoices or payments, even by id", async () => {
     const mine = await worked(base.family.id, "2027-01-11");
     const theirs = await worked(other.id, "2027-01-12");
