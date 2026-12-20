@@ -1,68 +1,99 @@
 import "server-only";
-import { createHmac } from "node:crypto";
+import Stripe from "stripe";
 import { and, eq, inArray } from "drizzle-orm";
 import type { Db } from "../db";
 import { invoices, paymentAttempts, payments, refunds, stripeEvents } from "../db/schema";
-import { safeEqual } from "../auth/crypto";
 import { canPayOnline } from "../core/billing";
 import { portalUrl } from "../settings";
 import { invoiceMoney, isUniqueViolation } from "./invoices";
 import { markAttemptExpired, markDisputed, recordRefund, settleCheckout } from "./payments";
 
 /**
- * Stripe Checkout in one-time payment mode, called over HTTPS (no SDK). The app owns
- * invoices, numbering, receipts and balances; Stripe only takes the payment. Nothing
- * here uses Stripe Invoicing, Billing or post-payment invoice creation.
+ * Stripe Checkout in one-time payment mode, through the official Stripe SDK. The app
+ * owns invoices, numbering, receipts and balances; Stripe only takes the payment.
+ * Nothing here uses Stripe Invoicing, Billing, subscriptions, `invoice_creation` or
+ * Stripe Tax. Payment methods are limited to cards (with Apple Pay and Google Pay) and
+ * ACH Direct Debit, whatever else is switched on in the Dashboard.
  *
- * Use this practice's own Stripe account (never Yalla's), in test mode until Ellie
- * authorizes live payments. Metadata carries opaque identifiers only.
+ * Use this practice's own Stripe account (never Yalla's), in a sandbox until Ellie
+ * authorizes live payments. Live keys (sk_live_ and rk_live_) and live-mode events are
+ * refused unless STRIPE_ALLOW_LIVE=true. Metadata carries opaque identifiers only.
  */
+
+export const STRIPE_API_VERSION = "2026-12-16.endive" as const;
 
 export class CheckoutError extends Error {}
 
 export interface StripeApi {
-  createCheckoutSession(params: Record<string, string>, idempotencyKey: string): Promise<{ id: string; url: string; expires_at: number }>;
+  createCheckoutSession(params: Stripe.Checkout.SessionCreateParams, idempotencyKey: string): Promise<{ id: string; url: string; expires_at: number }>;
   expireCheckoutSession(id: string): Promise<void>;
-  createRefund(params: Record<string, string>, idempotencyKey: string): Promise<{ id: string; status: string; amount: number }>;
+  createRefund(params: Stripe.RefundCreateParams, idempotencyKey: string): Promise<{ id: string; status: string; amount: number }>;
   retrievePaymentFee(paymentIntentId: string): Promise<number | null>;
 }
 
-export function stripeConfigured(env = process.env) {
-  return Boolean(env.STRIPE_SECRET_KEY && env.STRIPE_WEBHOOK_SECRET);
+type Env = Record<string, string | undefined>;
+export const liveAllowed = (env: Env = process.env) => env.STRIPE_ALLOW_LIVE === "true";
+
+/** Returns the key if it may be used: any sandbox key, or a live key only when allowed. */
+export function usableKey(key: string | undefined, env: Env = process.env): string | null {
+  const k = key?.trim();
+  if (!k) return null;
+  if (/^(sk|rk)_test_/.test(k)) return k;
+  if (/^(sk|rk)_live_/.test(k)) return liveAllowed(env) ? k : null;
+  return null;
 }
 
-async function call<T>(method: "GET" | "POST", path: string, params?: Record<string, string>, idempotencyKey?: string): Promise<T> {
-  const key = process.env.STRIPE_SECRET_KEY;
-  if (!key) throw new CheckoutError("Online payments aren't set up yet.");
-  if (key.startsWith("sk_live_") && process.env.STRIPE_ALLOW_LIVE !== "true") throw new CheckoutError("Live payments aren't enabled.");
-  const res = await fetch(`https://api.stripe.com/v1/${path}${method === "GET" && params ? `?${new URLSearchParams(params)}` : ""}`, {
-    method,
-    headers: {
-      Authorization: `Bearer ${key}`,
-      "Content-Type": "application/x-www-form-urlencoded",
-      "Stripe-Version": "2025-03-31.basil",
-      ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
-    },
-    body: method === "POST" && params ? new URLSearchParams(params).toString() : undefined,
-  });
-  const body = (await res.json().catch(() => ({}))) as T & { error?: { message?: string } };
-  if (!res.ok) throw new CheckoutError(body.error?.message ? `Stripe: ${body.error.message}` : `Stripe responded ${res.status}`);
-  return body;
+/** Online payment shows only with a usable key and a webhook secret. */
+export function stripeConfigured(env: Env = process.env) {
+  return Boolean(usableKey(env.STRIPE_SECRET_KEY, env) && env.STRIPE_WEBHOOK_SECRET?.trim());
 }
 
-export const httpStripe: StripeApi = {
-  createCheckoutSession: (params, key) => call("POST", "checkout/sessions", params, key),
-  async expireCheckoutSession(id) {
-    await call("POST", `checkout/sessions/${encodeURIComponent(id)}/expire`).catch(() => undefined);
+let client: { key: string; stripe: Stripe } | null = null;
+function sdk() {
+  const raw = process.env.STRIPE_SECRET_KEY;
+  if (!raw?.trim()) throw new CheckoutError("Online payments aren't set up yet.");
+  const key = usableKey(raw);
+  if (!key) throw new CheckoutError("Live payments aren't enabled.");
+  if (client?.key !== key) {
+    client = {
+      key,
+      stripe: new Stripe(key, { apiVersion: STRIPE_API_VERSION, maxNetworkRetries: 2, timeout: 20_000, appInfo: { name: "elliecoburn-portal" } }),
+    };
+  }
+  return client.stripe;
+}
+
+async function stripeCall<T>(fn: () => Promise<T>): Promise<T> {
+  try {
+    return await fn();
+  } catch (e) {
+    if (e instanceof CheckoutError) throw e;
+    throw new CheckoutError(e instanceof Stripe.errors.StripeError ? `Stripe: ${e.message}` : "Stripe couldn't be reached.");
+  }
+}
+
+export const sdkStripe: StripeApi = {
+  async createCheckoutSession(params, idempotencyKey) {
+    const s = await stripeCall(() => sdk().checkout.sessions.create(params, { idempotencyKey }));
+    if (!s.url) throw new CheckoutError("Stripe returned no payment page.");
+    return { id: s.id, url: s.url, expires_at: s.expires_at };
   },
-  createRefund: (params, key) => call("POST", "refunds", params, key),
+  async expireCheckoutSession(id) {
+    await stripeCall(() => sdk().checkout.sessions.expire(id)).catch(() => undefined);
+  },
+  async createRefund(params, idempotencyKey) {
+    const r = await stripeCall(() => sdk().refunds.create(params, { idempotencyKey }));
+    return { id: r.id, status: r.status ?? "pending", amount: r.amount };
+  },
   async retrievePaymentFee(pi) {
-    const r = await call<{ latest_charge?: { balance_transaction?: { fee?: number } } }>("GET", `payment_intents/${encodeURIComponent(pi)}`, { "expand[]": "latest_charge.balance_transaction" });
-    return r.latest_charge?.balance_transaction?.fee ?? null;
+    const intent = await stripeCall(() => sdk().paymentIntents.retrieve(pi, { expand: ["latest_charge.balance_transaction"] }));
+    const charge = intent.latest_charge;
+    const bt = charge && typeof charge !== "string" ? charge.balance_transaction : null;
+    return bt && typeof bt !== "string" ? bt.fee : null;
   },
 };
 
-let api: StripeApi = httpStripe;
+let api: StripeApi = sdkStripe;
 export function setStripeApi(a: StripeApi) {
   api = a;
 }
@@ -106,21 +137,22 @@ export async function startCheckout(db: Db, opts: { familyId: string; invoiceId:
 
   const { attempt, number } = prep;
   const expiresAt = Math.floor(now / 1000) + 60 * 60;
-  const params: Record<string, string> = {
+  const metadata = { attempt_id: attempt.id, invoice_id: attempt.invoiceId };
+  const params: Stripe.Checkout.SessionCreateParams = {
     mode: "payment",
-    "line_items[0][quantity]": "1",
-    "line_items[0][price_data][currency]": "usd",
-    "line_items[0][price_data][unit_amount]": String(attempt.amountCents),
-    "line_items[0][price_data][product_data][name]": `Invoice ${number}`,
+    line_items: [{ quantity: 1, price_data: { currency: "usd", unit_amount: attempt.amountCents, product_data: { name: `Invoice ${number}` } } }],
+    // Cards (with Apple Pay and Google Pay) and ACH Direct Debit only. Higher-fee
+    // methods stay off even if they're switched on in the Dashboard.
+    allowed_payment_method_types: ["card", "us_bank_account"],
+    payment_method_options: { us_bank_account: { verification_method: "automatic" } },
+    automatic_tax: { enabled: false },
+    adaptive_pricing: { enabled: false },
     client_reference_id: attempt.id,
-    "metadata[attempt_id]": attempt.id,
-    "metadata[invoice_id]": attempt.invoiceId,
-    "payment_intent_data[metadata][attempt_id]": attempt.id,
-    "payment_intent_data[metadata][invoice_id]": attempt.invoiceId,
-    "payment_intent_data[description]": `Invoice ${number}`,
+    metadata,
+    payment_intent_data: { metadata, description: `Invoice ${number}` },
     success_url: portalUrl(`/portal/invoices/${attempt.invoiceId}?checkout=returned`),
     cancel_url: portalUrl(`/portal/invoices/${attempt.invoiceId}`),
-    expires_at: String(expiresAt),
+    expires_at: expiresAt,
   };
   if (opts.email) params.customer_email = opts.email;
   try {
@@ -149,27 +181,27 @@ export async function expireOpenCheckouts(db: Db, invoiceId: string) {
 export async function refundStripePayment(db: Db, paymentId: string, amountCents: number, reason: string, actor: string | null, today: string) {
   const [p] = await db.select().from(payments).where(eq(payments.id, paymentId));
   if (!p || p.method !== "stripe" || !p.stripePaymentIntentId || p.status !== "succeeded") throw new CheckoutError("This payment can't be refunded through Stripe.");
-  const r = await api.createRefund({ payment_intent: p.stripePaymentIntentId, amount: String(amountCents), "metadata[payment_id]": p.id }, `refund-${p.id}-${amountCents}-${today}`);
+  const r = await api.createRefund({ payment_intent: p.stripePaymentIntentId, amount: amountCents, metadata: { payment_id: p.id } }, `refund-${p.id}-${amountCents}-${today}`);
   return recordRefund(db, { paymentId, amountCents: r.amount, reason, refundedOn: today, stripeRefundId: r.id, status: r.status === "failed" ? "failed" : r.status === "succeeded" ? "succeeded" : "pending" }, actor);
 }
 
 // ---------------------------------------------------------------------------
 // Webhooks
 
-/** Verifies a Stripe-Signature header (HMAC-SHA256 over "t.body"), with a 5-minute tolerance. */
+/** Verifies a Stripe-Signature header with the SDK (HMAC-SHA256, 5-minute tolerance). */
 export function verifyStripeSignature(rawBody: string, header: string | null, secret: string, now = Date.now()): boolean {
   if (!header || !secret) return false;
-  const parts = Object.fromEntries(header.split(",").map((kv) => kv.split("=") as [string, string]).filter((p) => p.length === 2)) as Record<string, string>;
-  const t = Number(parts.t);
-  if (!Number.isFinite(t) || Math.abs(now / 1000 - t) > 300) return false;
-  const expected = createHmac("sha256", secret).update(`${t}.${rawBody}`).digest("hex");
-  const sigs = header.split(",").filter((p) => p.startsWith("v1=")).map((p) => p.slice(3));
-  return sigs.some((s) => safeEqual(s, expected));
+  try {
+    Stripe.webhooks.constructEvent(rawBody, header, secret, 300, undefined, now);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
+/** Tests: a valid Stripe-Signature header for a payload. */
 export function signStripePayload(rawBody: string, secret: string, now = Date.now()) {
-  const t = Math.floor(now / 1000);
-  return `t=${t},v1=${createHmac("sha256", secret).update(`${t}.${rawBody}`).digest("hex")}`;
+  return Stripe.webhooks.generateTestHeaderString({ payload: rawBody, secret, timestamp: Math.floor(now / 1000) });
 }
 
 interface StripeEvent {

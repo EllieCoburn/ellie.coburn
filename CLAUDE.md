@@ -118,6 +118,17 @@ Doula care is nonclinical; say so in the service questions (FAQ) and Terms, not 
   described publicly only as "20 hours or more" at "preferential pricing". The public
   heading is "Investment", never "Rates". No subscription-style pricing or promotional
   financial comparisons.
+- **The family portal exception (Ellie, 2026-12-20).** A signed-in family may see its
+  own negotiated rates, discounts, prepaid balance, remaining credit and transaction
+  history, in `/portal` only, rendered on the server for that family alone, never on
+  public pages, in metadata, structured data or the sitemap. No family ever sees
+  another family's records.
+- **Payments (Ellie, 2026-12-20).** Stripe processes payments only, through the
+  official `stripe` SDK: Checkout in one-time payment mode, limited in code to cards
+  (with Apple Pay and Google Pay) and ACH Direct Debit. Never enable Stripe Invoicing,
+  Billing or subscriptions, Checkout's `invoice_creation`, or Stripe Tax (off until
+  Ellie decides otherwise). Live keys (`sk_live_` and `rk_live_`) and live-mode events
+  are refused unless `STRIPE_ALLOW_LIVE=true`.
 - Never use a client photograph without documented public-use permission
   (`permission: 'approved'` in `src/content/photography.ts`). Never alter people in
   photographs, apply color filters, or use generative fill.

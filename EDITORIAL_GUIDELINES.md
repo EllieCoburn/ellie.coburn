@@ -340,6 +340,11 @@ continuity of care, never through discounts.
   totals, effective hourly rates, dollar savings, and comparisons between arrangements.
   They stay in `src/content/pricing.ts` (server-only) and are never rendered anywhere,
   including disclosures, modals, tooltips, metadata and structured data.
+- **Exception: the family portal (Ellie, 2026-12-20).** A signed-in family sees its own
+  agreed rates, discounts, prepaid credit and history, only its own, only in `/portal`.
+  Portal copy follows this guide: first person, "arrangement" (never "package" or
+  "plan"), Title Case headings and buttons, no savings language ("you saved", "best
+  value").
 - **Prepaid arrangements** are described as "prepaid arrangements of 20 hours or more"
   with "preferential pricing". Don't list fixed sizes or set an upper limit (Ellie:
   "don't set a limit"). Don't make the saving the selling point; the value is

@@ -1,5 +1,5 @@
 import { getDb, isDatabaseConfigured } from "@/server/db";
-import { handleStripeEvent, recordFee, verifyStripeSignature } from "@/server/billing/stripe";
+import { handleStripeEvent, liveAllowed, recordFee, verifyStripeSignature } from "@/server/billing/stripe";
 import { sendPaymentConfirmation } from "@/server/email/notify";
 import { todayLocal } from "@/server/core/time";
 
@@ -23,7 +23,7 @@ export async function POST(req: Request) {
   } catch {
     return new Response("Invalid payload", { status: 400 });
   }
-  if (event.livemode && process.env.STRIPE_ALLOW_LIVE !== "true") return new Response("Live events are not enabled", { status: 200 });
+  if (event.livemode && !liveAllowed()) return new Response("Live events are not enabled", { status: 200 });
   const db = getDb();
   try {
     const r = await handleStripeEvent(db, event, todayLocal());

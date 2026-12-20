@@ -342,7 +342,8 @@
   display: flex;
   gap: var(--s-2);
 }
-.cal-bar__nav {
+.cal-bar__nav,
+.seg {
   flex-wrap: wrap;
 }
 .seg a {

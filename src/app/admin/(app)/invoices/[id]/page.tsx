@@ -253,7 +253,7 @@ export default async function AdminInvoice({ params, searchParams }: { params: P
         <div className="block__head">
           <h2>Invoice</h2>
         </div>
-        <InvoiceView s={s} />
+        <InvoiceView s={s} live={{ netPaidCents: money.paidCents - money.refundedCents, dueCents: balanceDue(money) }} />
       </section>
 
       {d.allocations.length ? (
