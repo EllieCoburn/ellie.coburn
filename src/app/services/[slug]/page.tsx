@@ -13,6 +13,8 @@ import { ExpiryGuard } from "@/components/ExpiryGuard";
 import { Sections } from "@/components/service/Sections";
 import { jsonLd, serviceSchema } from "@/lib/structured-data";
 import { getActiveAnnouncement } from "@/lib/availability";
+import { getServiceStockRow } from "@/content/photography";
+import { PhotoStrip } from "@/components/about/PhotoStrip";
 
 /** Only published services are generated; anything else is a 404. */
 export const dynamicParams = false;
@@ -53,6 +55,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const notice = getActiveAnnouncement({ service: service.slug });
   const inquireHref = `/inquire?service=${service.slug}`;
   const [lead, ...rest] = service.intro;
+  // Preview-only photograph row (DESIGN.md §7.9); empty on production.
+  const row = getServiceStockRow(service.slug);
 
   // The "What's included" index: every category and feature on the page, as anchors.
   const index = service.sections.flatMap((sec) =>
@@ -110,6 +114,14 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           )}
         </div>
       </header>
+
+      {row.length > 0 && (
+        <section className="section service-photos">
+          <div className="wrap">
+            <PhotoStrip photos={row} label={`Photographs: ${service.name}`} />
+          </div>
+        </section>
+      )}
 
       <Sections service={service} />
 

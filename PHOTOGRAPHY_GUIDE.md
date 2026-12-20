@@ -37,6 +37,11 @@ judged with real images. They never appear on production. Source pages are recor
 in `stockPreview` in `src/content/photography.ts`. They also show the kind of
 photograph each slot wants (the shot list below still applies to Ellie's own).
 
+The same rule covers the photograph rows on the eight service pages (Ellie,
+2026-12-20): five or six Pexels photographs each, listed in `serviceStockRows`. If
+Ellie wants rows on the launched site, they need her own photographs with documented
+permission, added as approved photographs.
+
 ## How to add one
 
 1. Export a JPEG (sRGB, quality ~82) at the size in the table below. Next.js creates

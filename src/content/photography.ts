@@ -199,6 +199,92 @@ export const stockPreview: Record<string, StockPhoto> = Object.fromEntries([
   stock("end-of-life-card", 9107394, 1400, 1050, "An old sepia photograph resting on handwritten letters", "62% 50%"),
 ]);
 
+const serviceStock = (slug: string, id: number, width: number, height: number, alt: string): StockPhoto => ({
+  src: `/images/stock/services/${slug}-pexels-${id}.jpg`,
+  width,
+  height,
+  alt,
+  source: `https://www.pexels.com/photo/${id}/`,
+});
+
+/**
+ * Preview-only photograph rows for the service pages (Ellie's request, 2026-12-20: five or
+ * six photographs per service page, preview only). Free Pexels photographs, resized only.
+ * They render only where STOCK_PREVIEW_ENABLED is true, never on production. No person in
+ * them is presented as Ellie or a client.
+ */
+const serviceStockRows: Record<string, StockPhoto[]> = {
+  "postpartum": [
+    serviceStock("postpartum", 33321451, 933, 1400, "A parent holding a baby close in a softly lit bedroom"),
+    serviceStock("postpartum", 3398675, 993, 1400, "A parent looking down at a sleeping newborn wrapped in a blanket by a window"),
+    serviceStock("postpartum", 32447390, 933, 1400, "Two parents gazing at their newborn in warm window light"),
+    serviceStock("postpartum", 18070132, 933, 1400, "Two parents holding their newborn between them, cheek to cheek"),
+    serviceStock("postpartum", 34566655, 933, 1400, "A parent holding a newborn by a softly lit window, in silhouette"),
+    serviceStock("postpartum", 30631449, 1400, 935, "Hands resting gently on either side of a swaddled newborn, in black and white"),
+  ],
+  "infancy-childhood": [
+    serviceStock("infancy-childhood", 6743217, 933, 1400, "An adult reading a picture book with a toddler on her lap on a white floor"),
+    serviceStock("infancy-childhood", 4609073, 933, 1400, "An adult and two young children reading a book together on a cushion"),
+    serviceStock("infancy-childhood", 12887057, 933, 1400, "An adult and a child laughing together on a park bench with a ball"),
+    serviceStock("infancy-childhood", 5239934, 1400, 935, "An adult dancing hand in hand with a girl in a red dress outdoors"),
+    serviceStock("infancy-childhood", 1741230, 1400, 933, "An adult and a child turning the pages of an illustrated storybook"),
+    serviceStock("infancy-childhood", 16145654, 1400, 933, "A baby sitting among wooden toys in a bright playroom"),
+  ],
+  "housekeeping": [
+    serviceStock("housekeeping", 7219911, 933, 1400, "Hands holding a neat stack of freshly folded linens"),
+    serviceStock("housekeeping", 7310204, 1400, 933, "Hands smoothing a stack of folded white shirts"),
+    serviceStock("housekeeping", 6461392, 935, 1400, "Folded linens stacked on a wooden table beside dried grasses"),
+    serviceStock("housekeeping", 31594912, 933, 1400, "A tidy, sunlit living room with a folded throw on the sofa"),
+    serviceStock("housekeeping", 11755926, 787, 1400, "White pillows and bedding in morning light"),
+    serviceStock("housekeeping", 7703662, 1400, 933, "Hands folding laundry beside a drying rack"),
+  ],
+  "organization": [
+    serviceStock("organization", 8580730, 1400, 933, "Woven baskets holding neatly folded clothes"),
+    serviceStock("organization", 3932930, 933, 1400, "A child's room with woven storage cubes, a cot, and a shelf of wooden toys"),
+    serviceStock("organization", 6692930, 933, 1400, "A calm playroom with a wooden bed frame and a balance bike"),
+    serviceStock("organization", 41340979, 936, 1400, "An open wardrobe with hanging clothes and woven baskets"),
+    serviceStock("organization", 8924163, 933, 1400, "Wooden learning toys arranged on low open shelves"),
+  ],
+  "kitchen-pantry": [
+    serviceStock("kitchen-pantry", 5119837, 1400, 935, "An adult and a child kneading dough together on a floured table"),
+    serviceStock("kitchen-pantry", 38774927, 1400, 933, "An older adult and a child shaping dough at a kitchen table"),
+    serviceStock("kitchen-pantry", 7469438, 933, 1400, "Two parents cooking together while one holds their baby"),
+    serviceStock("kitchen-pantry", 12788324, 933, 1400, "A family eating breakfast together at a sunlit kitchen table"),
+    serviceStock("kitchen-pantry", 19472143, 933, 1400, "Hands shaping a ball of dough in low sunlight"),
+    serviceStock("kitchen-pantry", 8581021, 1400, 933, "A hand reaching for a glass jar on organized pantry shelves"),
+  ],
+  "family-concierge": [
+    serviceStock("family-concierge", 7034454, 933, 1400, "A person writing in a planner beside a cup of coffee"),
+    serviceStock("family-concierge", 18176512, 1400, 1025, "Hands writing a weekly plan in a notebook beside a coffee"),
+    serviceStock("family-concierge", 4865722, 933, 1400, "Hands tying twine around a gift wrapped in brown paper"),
+    serviceStock("family-concierge", 4270155, 1400, 933, "Hands placing dried flowers in a glass vase"),
+    serviceStock("family-concierge", 5566912, 1400, 933, "A person sorting fresh flowers on a table before arranging them"),
+    serviceStock("family-concierge", 7328580, 933, 1400, "A birthday cake and tulips on a table set for a family celebration"),
+  ],
+  "consultation": [
+    serviceStock("consultation", 5585289, 1400, 933, "An older woman and a younger woman talking over tea at a table"),
+    serviceStock("consultation", 6209631, 1400, 933, "An adult listening closely as a young boy speaks at a table"),
+    serviceStock("consultation", 4039184, 1400, 933, "An adult and a child drawing together at a table"),
+    serviceStock("consultation", 4473985, 1400, 933, "An adult and a child coloring with crayons on a wooden table"),
+    serviceStock("consultation", 6135156, 1400, 933, "Two women in conversation on a sofa with cups of tea"),
+    serviceStock("consultation", 7622890, 1400, 933, "A hand writing notes in a notebook beside a cup of tea"),
+  ],
+  "end-of-life-bereavement": [
+    serviceStock("end-of-life-bereavement", 8172814, 1400, 1050, "An older person's hand resting over a younger person's hand"),
+    serviceStock("end-of-life-bereavement", 8307722, 933, 1400, "An older woman and a child looking at photographs together"),
+    serviceStock("end-of-life-bereavement", 34384402, 1400, 933, "A hand holding an old family photograph above a box of pictures"),
+    serviceStock("end-of-life-bereavement", 5494180, 933, 1400, "An adult daughter resting her head on her older mother's shoulder"),
+    serviceStock("end-of-life-bereavement", 32583293, 933, 1400, "White peonies in a vase on a sunlit windowsill"),
+    serviceStock("end-of-life-bereavement", 5207627, 1400, 788, "A bundle of handwritten letters tied with string beside an old photograph"),
+  ],
+};
+
+/** The preview-only photograph row for a service page; empty unless previews are enabled. */
+export function getServiceStockRow(slug: string): (StockPhoto & { id: string })[] {
+  if (!STOCK_PREVIEW_ENABLED) return [];
+  return (serviceStockRows[slug] ?? []).map((p) => ({ ...p, id: p.src }));
+}
+
 /** A stock preview photograph for an empty slot, only where previews are enabled. */
 export function getStockPreview(id: string | undefined): StockPhoto | null {
   if (!id || !STOCK_PREVIEW_ENABLED || getPhoto(id)) return null;

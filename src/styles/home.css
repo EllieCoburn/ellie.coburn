@@ -510,24 +510,21 @@
   gap: var(--s-4);
   max-width: 40em;
 }
-.photo-strip + .about-personal {
+.photo-strip-frame + .about-personal {
   margin-top: var(--s-7);
 }
 
-/* Wide screens: the height is set from the row's own width so all four photographs
-   fit whole (three 2:3 photographs and one square = 3 heights, plus three gaps). */
+/* Wide screens: the height is set from the row's own width so every photograph fits
+   whole: (width - gaps) / sum of the photographs' aspect ratios. */
 @media (min-width: 1200px) {
-  .about-photos .wrap {
+  .photo-strip-frame {
     container-type: inline-size;
   }
   .photo-strip {
-    --strip-h: min(40rem, calc((100cqw - 3 * var(--strip-gap)) / 3 - 1px));
-    overflow-x: visible;
+    /* Never shorter than 300px: a row of mostly landscape photographs scrolls instead. */
+    --strip-h: clamp(300px, calc((100cqw - (var(--strip-n) - 1) * var(--strip-gap)) / var(--strip-ratio) - 1px), 40rem);
     margin-inline: 0;
     padding-inline: 0;
-  }
-  .photo-strip__list {
-    padding-bottom: 0;
   }
 }
 

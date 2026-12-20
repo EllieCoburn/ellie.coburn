@@ -144,6 +144,25 @@ secondary pages (§7.6–§7.8, §7.5, /inquire).
   "Availability and Inquiries", and "Related Services".
 - A heading never sits alone in an empty column.
 
+## 7.9 Service page photograph rows (preview only)
+
+Added 2026-12-20 at Ellie's request ("5–6 stock photos … on each of the stand alone
+pages", preview only). Directly beneath each service page's introduction, a row of five
+or six whole photographs in the §7.6 photo-row pattern (`PhotoStrip`): one shared height,
+never cropped, square corners, no captions. From 1200px the height is set from the row's
+width so every photograph fits, but never below 300px; a row of mostly landscape
+photographs scrolls sideways instead, as it does below 1200px. The row continues the
+introduction, so no hairline sits above it.
+
+Today these rows hold only stock preview photographs (§11), so on production the row
+does not exist and the page keeps its typographic composition.
+
+- **Almost works:** the opening photograph slot (§7) holds one image; Ellie asked for
+  several per page.
+- **Reference:** `design-references/oura.md` (photography-led storytelling).
+- **§14:** whole photographs, no text over them, no rounded corners, no stock on the
+  launched site.
+
 ## 7.6 About page (`/about`)
 
 The approved portrait (4:5, sticky on desktop, cols 1–5) beside the h1 "Ellie Coburn,
@@ -284,6 +303,9 @@ top with links, inline text prefixed "Error:" for screen readers, `aria-invalid`
   production or any other build, so §14's ban on stock photography still holds for the
   launched site. Each gives way to an approved photograph in its slot. No people in them
   are presented as Ellie or her clients.
+- **Service page rows (preview only, Ellie, 2026-12-20).** Forty-seven more Pexels
+  photographs, five or six per service page (`serviceStockRows` in `photography.ts`,
+  files in `public/images/stock/services/`), under the same preview-only rule (§7.9).
 - With placeholders off, a missing photograph changes the composition; nothing is
   drawn in its place, and no paragraphs are added to compensate.
 - Approved photographs today: Ellie's portrait (homepage About and /about) and four

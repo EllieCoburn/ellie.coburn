@@ -393,3 +393,16 @@
   gap: var(--s-5);
   max-width: 40em;
 }
+
+/* Preview-only photograph row beneath the introduction (DESIGN.md §7.9). It continues
+   the introduction, so it takes no hairline or extra interval above it. */
+.service > .section.service-intro[class]:has(+ .service-photos) {
+  padding-bottom: var(--s-8);
+}
+.service > .section.service-photos {
+  padding-top: 0;
+}
+.service > .section.service-photos[class] > .wrap {
+  padding-top: 0;
+  border-top: 0;
+}
