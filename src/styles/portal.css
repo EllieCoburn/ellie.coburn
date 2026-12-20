@@ -342,13 +342,15 @@
   display: flex;
   gap: var(--s-2);
 }
-.cal-bar__nav {
+.cal-bar__nav,
+.seg {
   flex-wrap: wrap;
 }
 .seg a {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  justify-content: center;
+  min-height: 44px;
   padding: 0 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -358,6 +360,12 @@
 .seg a[aria-current="page"] {
   border-color: var(--ink);
   font-weight: 560;
+}
+
+@media (max-width: 399px) {
+  .seg a {
+    padding: 0 10px;
+  }
 }
 
 /* Month grid. Below 768px the month view becomes a list of days with appointments. */

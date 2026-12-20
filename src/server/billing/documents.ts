@@ -1,10 +1,11 @@
 import "server-only";
-import { and, asc, eq, gte, inArray, lte } from "drizzle-orm";
+import { and, asc, eq, gte, inArray, isNull, lte } from "drizzle-orm";
 import type { DbOrTx } from "../db";
-import { documents, families, invoices, paymentAllocations, payments, refunds } from "../db/schema";
+import { creditLedger, documents, families, invoices, paymentAllocations, payments, refunds } from "../db/schema";
 import { sha256 } from "../auth/crypto";
 import { getSettings } from "../settings";
 import { formatDate } from "../core/time";
+import { formatUsd } from "../core/money";
 import { invoiceFilename, receiptFilename, renderInvoicePdf, renderReceiptPdf, renderStatementPdf, type StatementRow } from "../pdf/documents";
 
 /**
@@ -75,6 +76,24 @@ export async function receiptPdf(db: DbOrTx, paymentId: string) {
 export async function statementPdf(db: DbOrTx, familyId: string, from: string, to: string, kind: "statement" | "annual") {
   const [fam] = await db.select().from(families).where(eq(families.id, familyId));
   if (!fam) return null;
+  const { rows, summary } = await statementData(db, familyId, from, to);
+  const settings = await getSettings(db);
+  const year = from.slice(0, 4);
+  const title = kind === "annual" ? `${year} Payment Summary` : "Account Statement";
+  const bytes = await renderStatementPdf({
+    business: settings.business,
+    title,
+    familyName: fam.displayName,
+    rangeLabel: `${formatDate(from)} – ${formatDate(to)}`,
+    rows,
+    summary,
+  });
+  const slug = kind === "annual" ? `Payment-Summary-${year}` : `Statement-${from}-to-${to}`;
+  return { bytes, filename: `Ellie-Coburn-${slug}.pdf` };
+}
+
+/** The statement's rows and totals, without rendering. */
+export async function statementData(db: DbOrTx, familyId: string, from: string, to: string) {
   const invs = await db
     .select()
     .from(invoices)
@@ -91,26 +110,40 @@ export async function statementPdf(db: DbOrTx, familyId: string, from: string, t
         .from(refunds)
         .where(and(inArray(refunds.paymentId, pays.map((p) => p.id)), eq(refunds.status, "succeeded")))
     : [];
+  // Credit Ellie added by hand (an opening balance or an adjustment), not backed by a
+  // payment. Credit bought with a payment is already counted as that payment.
+  const adjustments = await db
+    .select()
+    .from(creditLedger)
+    .where(
+      and(
+        eq(creditLedger.familyId, familyId),
+        inArray(creditLedger.entryType, ["opening", "adjustment"]),
+        isNull(creditLedger.invoiceId),
+        isNull(creditLedger.paymentId),
+        gte(creditLedger.effectiveDate, from),
+        lte(creditLedger.effectiveDate, to),
+      ),
+    );
+  // Service invoices count at their full total: prepaid credit used on them was paid for
+  // by a payment (listed) or added by hand (listed), so subtracting it here too would
+  // count it twice. An advance request is a request for prepayment, not a charge.
+  const services = invs.filter((i) => i.kind !== "advance");
   const rows: StatementRow[] = [
-    ...invs.map((i) => ({ date: i.issueDate!, description: `Invoice ${i.number}${i.creditAppliedCents ? " (prepaid credit applied)" : ""}`, chargeCents: i.totalCents - i.creditAppliedCents, paymentCents: null })),
+    ...invs.map((i) =>
+      i.kind === "advance"
+        ? { date: i.issueDate!, description: `Advance payment request ${i.number} (${formatUsd(i.totalCents)})`, chargeCents: null, paymentCents: null }
+        : { date: i.issueDate!, description: `Invoice ${i.number}${i.creditAppliedCents ? `, ${formatUsd(i.creditAppliedCents)} paid from prepaid credit` : ""}`, chargeCents: i.totalCents, paymentCents: null },
+    ),
     ...pays.map((p) => ({ date: p.receivedOn, description: `Payment received, ${METHOD_LABEL[p.method] ?? p.method}${p.receiptNumber ? `, receipt ${p.receiptNumber}` : ""}`, chargeCents: null, paymentCents: p.amountCents })),
     ...refs.map((r) => ({ date: r.refundedOn, description: "Refund", chargeCents: null, paymentCents: -r.amountCents })),
+    ...adjustments.map((a) => ({ date: a.effectiveDate, description: `Prepaid credit ${a.entryType === "opening" ? "opening balance" : "adjustment"}: ${a.description}`, chargeCents: null, paymentCents: a.amountCents })),
   ].sort((a, b) => a.date.localeCompare(b.date));
   const paid = pays.reduce((n, p) => n + p.amountCents, 0) - refs.reduce((n, r) => n + r.amountCents, 0);
-  const settings = await getSettings(db);
-  const year = from.slice(0, 4);
-  const title = kind === "annual" ? `${year} Payment Summary` : "Account Statement";
-  const bytes = await renderStatementPdf({
-    business: settings.business,
-    title,
-    familyName: fam.displayName,
-    rangeLabel: `${formatDate(from)} – ${formatDate(to)}`,
-    rows,
-    summary: [
-      { label: "Invoiced (after prepaid credit)", cents: invs.reduce((n, i) => n + i.totalCents - i.creditAppliedCents, 0) },
-      { label: "Payments received, less refunds", cents: paid },
-    ],
-  });
-  const slug = kind === "annual" ? `Payment-Summary-${year}` : `Statement-${from}-to-${to}`;
-  return { bytes, filename: `Ellie-Coburn-${slug}.pdf` };
+  const summary = [
+    { label: "Invoiced for services", cents: services.reduce((n, i) => n + i.totalCents, 0) },
+    { label: "Payments received, less refunds", cents: paid },
+    ...(adjustments.length ? [{ label: "Prepaid credit adjustments", cents: adjustments.reduce((n, a) => n + a.amountCents, 0) }] : []),
+  ];
+  return { rows, summary };
 }

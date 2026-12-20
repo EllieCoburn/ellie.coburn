@@ -54,9 +54,11 @@ export async function sendEmail(db: DbOrTx, msg: OutgoingEmail, env = process.en
   let deliveryId = inserted[0]?.id;
   if (!deliveryId) {
     const [existing] = await db.select().from(emailDeliveries).where(eq(emailDeliveries.dedupeKey, msg.dedupeKey));
-    if (!existing || existing.status === "sent" || existing.status === "suppressed" || existing.attempts >= MAX_ATTEMPTS)
-      return { status: "duplicate" };
-    deliveryId = existing.id; // a failed earlier attempt: retry
+    // A message recorded while email was off (log mode) never left the server, so it
+    // doesn't block a real send once email is on.
+    const blocked = existing && (existing.status === "sent" || (existing.status === "suppressed" && mode === "log") || existing.attempts >= MAX_ATTEMPTS);
+    if (!existing || blocked) return { status: "duplicate" };
+    deliveryId = existing.id; // a failed earlier attempt, or one recorded in log mode: send it now
   }
 
   if (mode === "log") {

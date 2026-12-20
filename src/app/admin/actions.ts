@@ -27,10 +27,10 @@ import { addCreditEntry, reverseEntry } from "@/server/billing/ledger";
 import { unbilledBlocks } from "@/server/billing/blocks";
 import { loadStarterCatalog } from "@/server/catalog";
 import { getSettings, portalUrl, saveSettings as saveSettingsCore, type PortalSettings } from "@/server/settings";
-import { sendEmail } from "@/server/email/deliver";
+import { deliveryMode, sendEmail } from "@/server/email/deliver";
 import { invitationEmail } from "@/server/email/templates";
 import { notifyBlock, sendInvoice as sendInvoiceCore, sendPaymentConfirmation, sendPrepaidUpdate } from "@/server/email/notify";
-import { parseUsd, parseQuantity } from "@/server/core/money";
+import { formatUsd, parseUsd, parseQuantity } from "@/server/core/money";
 import { fromLocal, isValidDate, isValidTime, todayLocal } from "@/server/core/time";
 import { BILLING_UNITS, PAYMENT_METHODS, SEGMENT_KINDS } from "@/server/db/schema";
 import { isUuid } from "@/server/portal/data";
@@ -52,6 +52,21 @@ const date = (f: FormData, k: string) => {
   return isValidDate(v) ? v : null;
 };
 const cents = (f: FormData, k: string) => parseUsd(str(f, k));
+
+/**
+ * A typo in an amount must never be saved as $0 or as "no amount" (which would, for
+ * example, silently remove a family's rate). Empty fields are fine; anything else must
+ * read as dollars.
+ */
+const AMOUNT_ERROR = "Enter amounts in dollars, like 55 or 55.00. Nothing was saved.";
+const HOURS_ERROR = "Enter hours as a number, like 3 or 1.5. Nothing was saved.";
+function badAmount(f: FormData, ...keys: string[]) {
+  return keys.some((k) => str(f, k) !== "" && cents(f, k) == null);
+}
+function badHours(f: FormData, k: string) {
+  const v = str(f, k);
+  return v !== "" && !(Number.isFinite(Number(v)) && Number(v) > 0);
+}
 
 function go(path: string, kind: "notice" | "error", msg: string): never {
   redirect(`${path}${path.includes("?") ? "&" : "?"}${kind}=${encodeURIComponent(msg)}`);
@@ -101,6 +116,7 @@ function familyFields(f: FormData) {
 
 export async function createFamily(f: FormData) {
   const admin = await requireAdmin();
+  if (badHours(f, "termsMinimumHours")) go("/admin/families/new", "error", HOURS_ERROR);
   const fields = familyFields(f);
   if (!fields.displayName) go("/admin/families/new", "error", "Enter the family's name.");
   const name = str(f, "adultName");
@@ -120,6 +136,7 @@ export async function updateFamily(f: FormData) {
   const admin = await requireAdmin();
   const familyId = id(f, "familyId");
   if (!familyId) redirect("/admin/families");
+  if (badHours(f, "termsMinimumHours")) go(`/admin/families/${familyId}`, "error", HOURS_ERROR);
   const fields = familyFields(f);
   if (!fields.displayName) go(`/admin/families/${familyId}`, "error", "Enter the family's name.");
   const db = getDb();
@@ -159,6 +176,7 @@ export async function saveFamilyRate(f: FormData) {
   const familyId = id(f, "familyId"), serviceId = id(f, "serviceId");
   const back = `/admin/families/${familyId}?tab=rates`;
   if (!familyId || !serviceId) go(back, "error", "Choose a service.");
+  if (badAmount(f, "rate")) go(back, "error", AMOUNT_ERROR);
   const rate = cents(f, "rate");
   const db = getDb();
   if (rate == null || str(f, "rate") === "") {
@@ -254,6 +272,7 @@ export async function createBlock(f: FormData) {
   const back = `/admin/calendar/new?date=${d ?? ""}${familyId ? `&family=${familyId}` : ""}`;
   if (!familyId) go(back, "error", "Choose a family.");
   if (!d || !isValidTime(st) || !isValidTime(et)) go(back, "error", "Enter a date, start time and end time.");
+  if (badAmount(f, "rateOverride", "flatFee")) go(back, "error", AMOUNT_ERROR);
   const repeat = bool(f, "repeat");
   const weekdays = f.getAll("weekdays").map(Number).filter((n) => n >= 1 && n <= 7);
   const recurrence = repeat ? { interval: Math.max(1, Number(str(f, "interval")) || 1), weekdays, until: str(f, "until") } : null;
@@ -273,6 +292,7 @@ export async function updateBlock(f: FormData) {
   const back = `/admin/calendar/${blockId}`;
   const d = date(f, "date"), st = str(f, "startTime"), et = str(f, "endTime");
   if (!d || !isValidTime(st) || !isValidTime(et)) go(back, "error", "Enter a date, start time and end time.");
+  if (badAmount(f, "rateOverride", "flatFee")) go(back, "error", AMOUNT_ERROR);
   const scope = (["this", "future", "all"].includes(str(f, "scope")) ? str(f, "scope") : "this") as EditScope;
   const db = getDb();
   const r = await attempt(() => editBlock(db, blockId, scope, { ...blockFields(f), date: d, startTime: st, endTime: et, allowOverlap: bool(f, "allowOverlap") }, admin.userId));
@@ -306,6 +326,7 @@ export async function completeBlock(f: FormData) {
   const startsAt = fromLocal(sd, st, b.tz);
   let endsAt = fromLocal(sd, et, b.tz);
   if (endsAt <= startsAt) endsAt = fromLocal(new Date(Date.parse(`${sd}T12:00:00Z`) + 86400000).toISOString().slice(0, 10), et, b.tz);
+  if (startsAt.getTime() > new Date().getTime()) go(back, "error", "Support can be marked complete once it has started. Check the actual date and start time.");
   const r = await attempt(() => completeBlockCore(db, blockId, { startsAt, endsAt }, admin.userId));
   if (!r.ok) go(back, "error", r.error);
   go(back, "notice", "Marked complete and ready to bill. Review the billing below.");
@@ -325,6 +346,7 @@ export async function saveSegments(f: FormData) {
     if (bool(f, `remove_${i}`)) continue;
     const kind = str(f, `kind_${i}`) as SegmentRow["kind"];
     if (!(SEGMENT_KINDS as readonly string[]).includes(kind)) continue;
+    if (badAmount(f, `rate_${i}`, `amount_${i}`)) go(back, "error", AMOUNT_ERROR);
     const sd = str(f, `start_${i}`), ed = str(f, `end_${i}`);
     const at = (v: string) => (v && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(v) ? fromLocal(v.slice(0, 10), v.slice(11), b.timezone) : null);
     rows.push({
@@ -383,6 +405,7 @@ export async function createInvoice(f: FormData) {
     redirect(`/admin/invoices/${r.value.id}`);
   }
   const kind = mode === "advance" ? "advance" : "services";
+  if (kind === "advance" && badAmount(f, "advanceAmount")) go(back, "error", AMOUNT_ERROR);
   const lines: LineDraft[] =
     kind === "advance"
       ? [{ kind: "advance", serviceDate: null, description: "Advance payment toward prepaid support", detail: null, quantityMilli: null, unitLabel: null, rateCents: null, amountCents: cents(f, "advanceAmount") ?? 0 }]
@@ -406,6 +429,13 @@ export async function saveInvoiceDraft(f: FormData) {
     go(back, "error", "The lines couldn't be read. Nothing was saved.");
   }
   if (!Array.isArray(raw) || raw.length > 300) go(back, "error", "The lines couldn't be read. Nothing was saved.");
+  const filled = (v: unknown) => v != null && String(v).trim() !== "";
+  for (const [n, l] of (raw as Record<string, unknown>[]).entries()) {
+    if ((filled(l.rate) && parseUsd(String(l.rate)) == null) || (filled(l.amount) && parseUsd(String(l.amount)) == null))
+      go(back, "error", `Line ${n + 1}: ${AMOUNT_ERROR}`);
+    if (filled(l.quantity) && parseQuantity(String(l.quantity)) == null) go(back, "error", `Line ${n + 1}: enter the quantity as a number, like 3 or 1.5. Nothing was saved.`);
+  }
+  if (badAmount(f, "plannedCredit")) go(back, "error", AMOUNT_ERROR);
   const lines: LineDraft[] = (raw as Record<string, unknown>[]).map((l) => ({
     kind: (["service", "fee", "discount", "adjustment", "advance"].includes(String(l.kind)) ? l.kind : "service") as LineDraft["kind"],
     serviceDate: isValidDate(l.serviceDate) ? (l.serviceDate as string) : null,
@@ -440,8 +470,10 @@ export async function saveInvoiceDraft(f: FormData) {
     if (next === "issue_send") {
       const sent = await attempt(() => sendInvoiceCore(db, invoiceId));
       if (!sent.ok) go(back, "error", `Issued as ${issued.value.number}, but the email failed: ${sent.error}`);
+      const o = emailOutcome(sent.value);
+      go(back, o.failed ? "error" : "notice", `Issued as ${issued.value.number}. ${o.text}`);
     }
-    go(back, "notice", `Issued as ${issued.value.number}${next === "issue_send" ? " and sent" : ""}.`);
+    go(back, "notice", `Issued as ${issued.value.number}. Not emailed yet.`);
   }
   go(back, "notice", "Draft saved.");
 }
@@ -452,7 +484,17 @@ export async function deleteDraft(f: FormData) {
   if (!invoiceId) redirect("/admin/invoices");
   const r = await attempt(() => deleteDraftCore(getDb(), invoiceId, admin.userId));
   if (!r.ok) go(`/admin/invoices/${invoiceId}`, "error", r.error);
-  go("/admin/invoices", "notice", "Draft deleted. Its support is unbilled again.");
+  go("/admin/invoices", "notice", "Draft deleted. Any support on it is ready to bill again.");
+}
+
+/** What happened to an email, in words Ellie can rely on: never "sent" unless it was. */
+function emailOutcome(results: { status: "sent" | "suppressed" | "duplicate" | "failed" }[]): { failed: boolean; text: string } {
+  const st = results.map((x) => x.status);
+  if (!st.length) return { failed: true, text: "No adult with billing access has an email address, so nothing was sent." };
+  if (st.includes("failed")) return { failed: true, text: "The email couldn't be sent. Try again in a moment." };
+  if (st.includes("sent")) return { failed: false, text: "Emailed to the family." };
+  if (st.includes("suppressed") || deliveryMode() === "log") return { failed: false, text: "Email is off (log mode), so nothing was sent." };
+  return { failed: false, text: "This was already emailed." };
 }
 
 export async function sendInvoice(f: FormData) {
@@ -461,9 +503,8 @@ export async function sendInvoice(f: FormData) {
   if (!invoiceId) redirect("/admin/invoices");
   const r = await attempt(() => sendInvoiceCore(getDb(), invoiceId));
   if (!r.ok) go(`/admin/invoices/${invoiceId}`, "error", r.error);
-  const st = r.value.map((x) => x.status);
-  if (!st.length) go(`/admin/invoices/${invoiceId}`, "error", "No adult with billing access has an email address.");
-  go(`/admin/invoices/${invoiceId}`, st.includes("failed") ? "error" : "notice", st.includes("failed") ? "The email couldn't be sent. Try again in a moment." : st.every((x) => x === "duplicate") ? "This invoice was already sent." : st.includes("suppressed") ? "Recorded as sent. Email is in log mode, so nothing left this server." : "Invoice sent.");
+  const o = emailOutcome(r.value);
+  go(`/admin/invoices/${invoiceId}`, o.failed ? "error" : "notice", o.text);
 }
 
 export async function voidInvoice(f: FormData) {
@@ -503,7 +544,9 @@ export async function applyCredit(f: FormData) {
   const r = await attempt(() => applyCreditCore(db, invoiceId, amount ?? 0, admin.userId, todayLocal()));
   if (!r.ok) go(`/admin/invoices/${invoiceId}`, "error", r.error);
   await expireOpenCheckouts(db, invoiceId).catch(() => undefined);
-  go(`/admin/invoices/${invoiceId}`, "notice", "Credit applied.");
+  const applied = formatUsd(r.value);
+  const capped = amount != null && amount > r.value ? ` That's all the balance or credit available, not the ${formatUsd(amount)} entered.` : "";
+  go(`/admin/invoices/${invoiceId}`, "notice", `Applied ${applied} of prepaid credit.${capped}`);
 }
 
 /** Friday review: one draft per family from the selected completed blocks. */
@@ -537,7 +580,7 @@ export async function issueDrafts(f: FormData) {
   const send = bool(f, "send");
   const db = getDb();
   const today = todayLocal();
-  let issued = 0;
+  let issued = 0, emailed = 0, logged = 0;
   const problems: string[] = [];
   for (const invoiceId of ids) {
     const r = await attempt(() => issueInvoice(db, invoiceId, admin.userId, today));
@@ -548,10 +591,18 @@ export async function issueDrafts(f: FormData) {
     issued++;
     if (send) {
       const e = await attempt(() => sendInvoiceCore(db, invoiceId));
-      if (!e.ok) problems.push(`${r.value.number}: ${e.error}`);
+      if (!e.ok) {
+        problems.push(`${r.value.number}: ${e.error}`);
+        continue;
+      }
+      const o = emailOutcome(e.value);
+      if (o.failed) problems.push(`${r.value.number}: ${o.text}`);
+      else if (e.value.some((x) => x.status === "sent")) emailed++;
+      else if (e.value.some((x) => x.status === "suppressed")) logged++;
     }
   }
-  go(back, problems.length ? "error" : "notice", `${issued} issued${send ? " and sent" : ""}.${problems.length ? ` ${problems[0]}` : ""}`);
+  const mail = !send ? "" : logged && !emailed ? " Email is off (log mode), so nothing was sent." : ` ${emailed} emailed.`;
+  go(back, problems.length ? "error" : "notice", `${issued} issued.${mail}${problems.length ? ` ${problems[0]}` : ""}`);
 }
 
 // ---------------------------------------------------------------------------
@@ -572,13 +623,17 @@ export async function recordPayment(f: FormData) {
   const r = await attempt(() => recordExternalPayment(db, { familyId, invoiceId, method, amountCents, receivedOn, reference: opt(f, "reference"), privateNotes: opt(f, "privateNotes") }, admin.userId, todayLocal()));
   if (!r.ok) go(back, "error", r.error);
   if (invoiceId) await expireOpenCheckouts(db, invoiceId).catch(() => undefined);
-  if (bool(f, "sendReceipt")) await sendPaymentConfirmation(db, r.value.payment.id);
-  if (!invoiceId && bool(f, "sendReceipt")) {
-    const [entry] = await db.select().from(s.creditLedger).where(eq(s.creditLedger.paymentId, r.value.payment.id));
-    if (entry) await sendPrepaidUpdate(db, familyId, entry.id, entry.amountCents, "Advance payment received");
+  let mail = "";
+  if (bool(f, "sendReceipt")) {
+    const results = await sendPaymentConfirmation(db, r.value.payment.id);
+    if (!invoiceId) {
+      const [entry] = await db.select().from(s.creditLedger).where(eq(s.creditLedger.paymentId, r.value.payment.id));
+      if (entry) results.push(...(await sendPrepaidUpdate(db, familyId, entry.id, entry.amountCents, "Advance payment received")));
+    }
+    mail = ` ${emailOutcome(results).text.replace("Emailed to the family.", "Receipt emailed to the family.")}`;
   }
   const extra = r.value.excessCents > 0 && invoiceId ? ` ${(r.value.excessCents / 100).toFixed(2)} more than the balance was kept as prepaid credit.` : "";
-  go(back, "notice", `Payment recorded (receipt ${r.value.payment.receiptNumber}).${extra}`);
+  go(back, "notice", `Payment recorded (receipt ${r.value.payment.receiptNumber}).${extra}${mail}`);
 }
 
 export async function reversePayment(f: FormData) {
@@ -658,6 +713,8 @@ function serviceFields(f: FormData) {
 export async function saveService(f: FormData) {
   const admin = await requireAdmin();
   const serviceId = id(f, "serviceId");
+  if (str(f, "rate") === "" || badAmount(f, "rate")) go("/admin/services", "error", "Enter the standard rate in dollars, like 55 or 55.00 (0 if it's arranged individually). Nothing was saved.");
+  if (badHours(f, "minimumHours")) go("/admin/services", "error", HOURS_ERROR);
   const fields = serviceFields(f);
   if (!fields.name) go("/admin/services", "error", "Enter a service name.");
   if (fields.defaultRateCents < 0) go("/admin/services", "error", "Enter a rate of $0 or more.");

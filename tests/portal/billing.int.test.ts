@@ -129,6 +129,7 @@ describe("invoicing", () => {
     expect(old.status).toBe("void");
     expect(old.snapshot!.number).toBe("EC-2027-0001");
     expect(draft.replacesInvoiceId).toBe(inv.id);
+    expect(draft.message).toBe("This invoice replaces EC-2027-0001.");
     expect(await creditBalance(db, base.family.id)).toBe(10000); // the payment became credit
     const reissued = await issueInvoice(db, draft.id, null, TODAY);
     expect(reissued.number).toBe("EC-2027-0002");

@@ -44,6 +44,7 @@ export default async function BlockPage({ params, searchParams }: { params: Prom
   const live = d.invoiceLines.filter((l) => l.status !== "void");
   const invoiced = live.length > 0;
   const open = b.scheduleStatus === "confirmed" || b.scheduleStatus === "tentative";
+  const started = b.startsAt.getTime() <= new Date().getTime();
   const series = Boolean(b.seriesId);
   const dt = (x: Date | null) => (x ? `${toLocal(x, tz).date}T${toLocal(x, tz).time}` : "");
   const rows = [...d.segments.map((g) => ({ ...g, blank: false })), ...Array.from({ length: 2 }, (_, i) => ({ id: `new-${i}`, blank: true }) as const)];
@@ -87,7 +88,7 @@ export default async function BlockPage({ params, searchParams }: { params: Prom
 
       <dl className="details">
         <div>
-          <dt>Rate</dt>
+          <dt>{b.scheduleStatus === "completed" ? "Current rate" : "Rate"}</dt>
           <dd>
             {b.flatFeeCents != null ? `Flat fee ${formatUsd(b.flatFeeCents)}` : `${formatUsd(rate.rateCents)}${rate.unit === "hour" ? "/hour" : ` per ${rate.unit}`}, from ${SOURCE[rate.source]}`}
           </dd>
@@ -143,6 +144,9 @@ export default async function BlockPage({ params, searchParams }: { params: Prom
           <div className="block__head">
             <h2>Mark Complete</h2>
           </div>
+          {!started ? (
+            <p className="block__note">You can mark this complete once it has started.</p>
+          ) : (
           <form action={completeBlock} className="form">
             <input type="hidden" name="blockId" value={id} />
             <div className="form-grid form-grid--3">
@@ -156,6 +160,7 @@ export default async function BlockPage({ params, searchParams }: { params: Prom
               </button>
             </div>
           </form>
+          )}
         </section>
       ) : null}
 

@@ -91,7 +91,8 @@ export async function sendInvoice(db: DbOrTx, invoiceId: string) {
   const x = await invoiceEmailRender(db, invoiceId);
   if (!x) throw new Error("Only issued invoices can be sent.");
   const results = await sendAll(db, x.inv.familyId, "billing", "invoice", `invoice:${invoiceId}`, x.render);
-  if (results.some((r) => r.status === "sent" || r.status === "suppressed")) await db.update(invoices).set({ sentAt: new Date() }).where(eq(invoices.id, invoiceId));
+  // Only a delivered message marks the invoice as emailed; in log mode nothing was sent.
+  if (results.some((r) => r.status === "sent")) await db.update(invoices).set({ sentAt: new Date() }).where(eq(invoices.id, invoiceId));
   return results;
 }
 

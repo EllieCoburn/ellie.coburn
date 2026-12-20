@@ -12,6 +12,7 @@ import { formatUsd } from "@/server/core/money";
 import { formatDate, todayLocal } from "@/server/core/time";
 import { getSettings } from "@/server/settings";
 import { invoiceEmailRender, previewFor, recipientEmails } from "@/server/email/notify";
+import { deliveryMode } from "@/server/email/deliver";
 import { isUuid } from "@/server/portal/data";
 import { InvoiceBuilder } from "@/components/admin/InvoiceBuilder";
 import { PaymentForm } from "@/components/admin/PaymentForm";
@@ -187,6 +188,9 @@ export default async function AdminInvoice({ params, searchParams }: { params: P
                     </div>
                   </dl>
                   <pre className="email-preview">{preview.text}</pre>
+                  {!inv.sentAt && deliveryMode() === "log" ? (
+                    <p className="block__note">Email is off (log mode). Sending records the message here, but nothing reaches the family.</p>
+                  ) : null}
                   {!inv.sentAt ? (
                     <form action={sendInvoice} className="form-actions">
                       <input type="hidden" name="invoiceId" value={inv.id} />

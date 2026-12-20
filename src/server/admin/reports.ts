@@ -7,6 +7,9 @@ import { METHOD_LABEL } from "../billing/documents";
 import { formatQuantity } from "../core/money";
 import { invoiceRows } from "./queries";
 
+const STATUS_WORD: Record<string, string> = { processing: "Processing", succeeded: "Received", failed: "Failed", reversed: "Reversed", pending: "Pending" };
+const REFUND_WORD: Record<string, string> = { pending: "Pending", succeeded: "Completed", failed: "Failed" };
+
 /**
  * Reports for the dashboard and their CSV exports. Every report reads issued records
  * only (drafts are not money); amounts are plain dollars with two decimals so a
@@ -86,7 +89,7 @@ export async function buildReport(db: DbOrTx, name: ReportName, from: string, to
       return {
         ...base,
         header: ["Date received", "Family", "Method", "Status", "Amount", "Stripe fee", "Receipt", "Reference"],
-        rows: rows.map(({ p, family }) => [p.receivedOn, family, METHOD_LABEL[p.method], p.disputed ? "disputed" : p.status, usd(p.amountCents), usd(p.feeCents), p.receiptNumber, p.reference]),
+        rows: rows.map(({ p, family }) => [p.receivedOn, family, METHOD_LABEL[p.method], p.disputed ? "Disputed" : STATUS_WORD[p.status], usd(p.amountCents), usd(p.feeCents), p.receiptNumber, p.reference]),
       };
     }
     case "billed": {
@@ -181,7 +184,7 @@ export async function buildReport(db: DbOrTx, name: ReportName, from: string, to
       return {
         ...base,
         header: ["Date", "Family", "Original payment", "Method", "Status", "Reason", "Amount"],
-        rows: rows.map(({ r, family, method, receipt }) => [r.refundedOn, family, receipt, METHOD_LABEL[method], r.status, r.reason, usd(r.amountCents)]),
+        rows: rows.map(({ r, family, method, receipt }) => [r.refundedOn, family, receipt, METHOD_LABEL[method], REFUND_WORD[r.status], r.reason, usd(r.amountCents)]),
       };
     }
   }

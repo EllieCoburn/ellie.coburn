@@ -45,7 +45,9 @@ Internal guide to the private Family Portal (`/portal`) and Ellie's administrati
   when Ellie presses the button. Payment reminders are off (0 days). Appointment
   reminders go only to families who keep them on.
 - **Email is off until authorized.** `EMAIL_DELIVERY=log` (the default) records every
-  message in Settings → Recent Email and sends nothing. `redirect` sends everything to
+  message in Settings → Recent Email and sends nothing. Every confirmation says so
+  ("Email is off (log mode), so nothing was sent"), and an invoice isn't marked
+  emailed, so it can still be sent once email is live. `redirect` sends everything to
   one test address. `live` only with Ellie's authorization, in production.
 - **Paid means confirmed.** Returning from Stripe never marks an invoice paid; only the
   signed webhook does. Amounts are computed on the server, never taken from the
@@ -60,6 +62,14 @@ Internal guide to the private Family Portal (`/portal`) and Ellie's administrati
   Prepaid credit is a ledger of entries. Changes are in an audit log.
 - **No tax advice.** Reports and summaries are records, not statements about
   deductibility or reimbursement.
+- **Figures are checked, not guessed.** An amount that doesn't read as dollars is
+  refused with a message, never saved as $0 or as a blank rate. Support can be marked
+  complete only once it has started. Asking to apply more credit than is available
+  applies what there is and says how much.
+- **Payment summaries count credit once.** Service invoices appear at their full total;
+  payments (including prepayments) and any credit Ellie added by hand are listed
+  separately, so invoiced minus payments minus credit adjustments is what's owed.
+  Advance payment requests are listed without a charge.
 
 ## Setup (in order; each step needs Ellie)
 
