@@ -22,9 +22,9 @@ export interface StripeLike {
 export class StripeNotConfigured extends Error {}
 export class LiveModeRefused extends Error {}
 
-export const liveAllowed = (env: NodeJS.ProcessEnv = process.env) => env.ALLOW_LIVE_PAYMENTS === "true";
+export const liveAllowed = (env: Record<string, string | undefined> = process.env) => env.ALLOW_LIVE_PAYMENTS === "true";
 
-export function checkKey(key: string | undefined, env: NodeJS.ProcessEnv = process.env) {
+export function checkKey(key: string | undefined, env: Record<string, string | undefined> = process.env) {
   const k = key?.trim();
   if (!k) throw new StripeNotConfigured("STRIPE_SECRET_KEY is not set");
   if (/^(sk|rk)_test_/.test(k)) return k;
