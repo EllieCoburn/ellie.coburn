@@ -226,21 +226,16 @@ signature with "San Diego, California". Notification labels aligned with the for
     - Everything in SERVICE_VERIFICATION_CHECKLIST.md, above all the home care question
       (PROFESSIONAL_SCOPE_OF_PRACTICE.md §4) before offering anything directly to an
       adult who is ill.
-11. **Investment page redesign (2026-12-20).** Your proposed starting rates are on the
-    page, but only on preview builds, marked "Preview only". The live site still shows
-    the confirmed rates ($55 daytime, $62 overnight) and "Priced individually" for
-    Consultation. To approve them, confirm each figure:
-    - Overnight Newborn Care: **$60** proposed vs **$62** confirmed.
-    - Infancy & Childhood, Housekeeping, Kitchen & Pantry, Family Concierge: **$50**
-      proposed vs **$55** confirmed. (Your brief's "Family & Household Support" card
-      was split into these four, so no service was consolidated.)
-    - Home Organization: **$65** proposed vs **$55** confirmed.
-    - Parent Consultation: **$125 per session** proposed; no confirmed rate.
+11. **Investment page redesign (2026-12-20).** Resolved 2026-12-20: you approved the
+    starting rates ($55 postpartum, $60 overnight newborn care, $50 childcare,
+    housekeeping, kitchen & pantry and family concierge, $65 organization, $125 per
+    consultation session). They are live on /investment and the service pages. Still
+    open:
+    - **Overnight childcare** had the $62 overnight rate; your list names no overnight
+      childcare rate, so the Infancy & Childhood page shows only the $50 daytime rate.
+      What is it?
     - Do the 90-minute daytime and 4-hour overnight minimums still apply to the new
-      rates? The page's FAQ states them.
-    - Once approved, the service pages, homepage and /investment lead should use the
-      same figures; today they show the confirmed rates everywhere except the preview
-      cards.
+      rates? The FAQ states them.
     - **Photography ($650 per session)** is stored unpublished: it isn't one of the
       eight services and Legacy Photography is withheld.
     - **Unanswered questions (hidden):** gifting services to another family; insurance,

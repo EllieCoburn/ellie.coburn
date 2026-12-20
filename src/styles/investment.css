@@ -126,6 +126,7 @@
 }
 .invest-card__amount--text {
   font-size: var(--t-card);
+  padding-top: 0.35em;
 }
 .invest-card__unit {
   font-size: var(--t-body);
@@ -149,43 +150,6 @@
   font-weight: 560;
 }
 
-.invest-cards__notes {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-2);
-  margin-top: var(--s-6);
-  max-width: 48em;
-}
-.invest-cards__provisional {
-  color: var(--ink);
-  font-weight: 560;
-}
-
-/* ── End-of-life and bereavement support: quieter, no figure ── */
-
-.invest-eol__grid {
-  display: grid;
-  gap: var(--s-5) var(--gutter);
-}
-.invest-eol__body {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--s-4);
-  max-width: 36em;
-}
-@media (min-width: 1024px) {
-  .invest-eol__grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: start;
-  }
-  .invest-eol__head {
-    grid-column: 1 / span 4;
-  }
-  .invest-eol__body {
-    grid-column: 6 / span 6;
-  }
-}
 
 /* ── Personal note: shares the homepage About composition ───── */
 

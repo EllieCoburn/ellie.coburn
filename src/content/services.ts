@@ -741,7 +741,7 @@ export const services: Service[] = [
     faqGroup: "consultation",
     ctaLabel: "Inquire About a Consultation",
     investmentText:
-      "Consultations are available individually, with additional research, written recommendations, and in-home services arranged according to the scope of your inquiry. I provide an estimate in advance of our appointment.",
+      "Additional research, written recommendations, and in-home services are arranged according to the scope of your inquiry, with an estimate provided in advance of our appointment.",
     related: ["infancy-childhood", "postpartum", "organization"],
   },
 

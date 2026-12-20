@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { seo } from "@/content/seo";
-import { hasPublishedRates, investmentCopy, investmentSummary, publicInvestmentCards } from "@/content/pricing";
-import { serviceHref, publishedServices } from "@/content/services";
+import { hasPublishedRates, investmentCopy, publicInvestmentCards } from "@/content/pricing";
+import { serviceHref } from "@/content/services";
 import { faqGroup } from "@/content/faq";
 import { about } from "@/content/about";
 import { publicContact } from "@/content/contact";
@@ -25,18 +25,15 @@ export const metadata: Metadata = {
 
 /**
  * Investment (DESIGN.md §7.5, redesigned 2026-12-20): a compact introduction, one
- * card per service with its starting rate, a quieter band for end-of-life and
- * bereavement support, a personal note on arrangements, questions, and one closing
- * invitation. Figures come from src/content/pricing.ts; provisional rates render only
- * on preview builds. Discounts, package totals and savings are never rendered
+ * card per service (starting rate, or "Arranged individually" for end-of-life and
+ * bereavement support), a personal note on arrangements, questions, and one closing
+ * invitation. Figures come from src/content/pricing.ts. Discounts, package totals and savings are never rendered
  * (EDITORIAL_GUIDELINES.md §13). With no published rate the page 404s.
  */
 export default function InvestmentPage() {
   if (!hasPublishedRates()) notFound();
   const c = investmentCopy;
   const cards = publicInvestmentCards();
-  const anyProvisional = cards.some((card) => card.provisional);
-  const endOfLife = publishedServices.some((s) => s.slug === "end-of-life-bereavement");
   const faq = faqGroup("investment");
   const portrait = hasPicture(about.photos.portrait) ? about.photos.portrait : null;
   const contact = publicContact();
@@ -73,42 +70,28 @@ export default function InvestmentPage() {
                   </p>
                 ) : (
                   <p className="invest-card__price">
-                    <span className="invest-card__amount invest-card__amount--text">{c.priceOnRequest}</span>
+                    <span className="invest-card__amount invest-card__amount--text">{card.priceText}</span>
                   </p>
                 )}
                 <p className="invest-card__text">{card.description}</p>
-                <Link href={serviceHref(card.service)} className="link invest-card__link">
-                  {c.cardLinkLabel}
-                  <span className="sr-only">: {card.title}</span>
-                  <Arrow />
-                </Link>
+                {card.link ? (
+                  <Link href={card.link.href} className="link invest-card__link">
+                    {card.link.label}
+                    <Arrow />
+                  </Link>
+                ) : (
+                  <Link href={serviceHref(card.service)} className="link invest-card__link">
+                    {c.cardLinkLabel}
+                    <span className="sr-only">: {card.title}</span>
+                    <Arrow />
+                  </Link>
+                )}
               </li>
             ))}
           </ul>
-          <div className="invest-cards__notes">
-            <p className="small muted">{investmentSummary.expensesNote}</p>
-            {anyProvisional && <p className="small invest-cards__provisional">{c.provisionalNote}</p>}
-          </div>
         </div>
       </section>
 
-      {endOfLife && (
-        <section className="section invest-eol" aria-labelledby="eol-title">
-          <div className="wrap invest-eol__grid">
-            <h2 id="eol-title" className="t-subsection invest-eol__head">
-              {c.endOfLife.heading}
-            </h2>
-            <div className="invest-eol__body">
-              <p className="t-lead-sm">{c.endOfLife.text}</p>
-              <p className="muted">{c.endOfLife.note}</p>
-              <Link href="/inquire?service=end-of-life-bereavement" className="link link--onward">
-                {c.endOfLife.linkLabel}
-                <Arrow />
-              </Link>
-            </div>
-          </div>
-        </section>
-      )}
 
       <section className="section tone-warm invest-note" aria-labelledby="note-title">
         <div className={`wrap about-home__grid${portrait ? " about-home__grid--photo" : ""}`}>

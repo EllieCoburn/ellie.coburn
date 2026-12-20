@@ -3,13 +3,12 @@ import { publishedServices, services } from "@/content/services";
 import { faqGroups, publishedFaqGroups } from "@/content/faq";
 import {
   prepaidProposal,
-  publicBlocks,
+  publishedRates,
   supportBlocks,
-  blocksForService,
+  ratesForService,
   formatMinimum,
   investmentCopy,
   investmentSummary,
-  investmentLead,
   publicInvestmentCards,
 } from "@/content/pricing";
 import { photos, getPhoto } from "@/content/photography";
@@ -30,9 +29,10 @@ describe("content guardrails", () => {
     expect([e.navName, e.name, e.ctaLabel]).toEqual(["End of Life", "End-of-Life & Bereavement Support", "Inquire About Support"]);
     expect(c.notes?.[0].text).toMatch(/^My consultations are educational and informational in nature\./);
     expect(e.notes?.[0].text).toMatch(/^My services are practical, educational, and nonmedical\./);
-    // Both are estimated individually: no hourly rate is shown for them.
-    expect(blocksForService("consultation")).toEqual([]);
-    expect(blocksForService("end-of-life-bereavement")).toEqual([]);
+    // Consultation has a per-session starting rate (Ellie, 2026-12-20); end-of-life
+    // support is estimated individually.
+    expect(ratesForService("consultation").map((r) => [r.rate, r.minimum])).toEqual([["Starting at $125 per session", null]]);
+    expect(ratesForService("end-of-life-bereavement")).toEqual([]);
   });
 
   it("publishes no withheld or excluded role or service (PROFESSIONAL_SCOPE_OF_PRACTICE.md)", () => {
@@ -88,12 +88,22 @@ describe("content guardrails", () => {
     for (const i of unanswered) expect(i.published).toBe(false);
   });
 
-  it("publishes only confirmed support blocks, with their minimums", () => {
-    for (const b of supportBlocks) if (!b.published) expect(publicBlocks().some((p) => p.id === b.id)).toBe(false);
-    expect(publicBlocks().map((b) => [b.rate, b.minimum])).toEqual([
-      ["$55 per hour", "90-minute minimum"],
-      ["$62 per hour", "4-hour minimum"],
+  it("publishes Ellie's approved starting rates, with their minimums", () => {
+    expect(publishedRates().map((r) => [r.id, r.amount, r.unit])).toEqual([
+      ["postpartum", 55, "hour"],
+      ["overnight", 60, "hour"],
+      ["childcare", 50, "hour"],
+      ["housekeeping", 50, "hour"],
+      ["organization", 65, "hour"],
+      ["kitchen-pantry", 50, "hour"],
+      ["family-concierge", 50, "hour"],
+      ["consultation", 125, "session"],
     ]);
+    expect(ratesForService("postpartum").map((r) => [r.rate, r.minimum])).toEqual([
+      ["Starting at $55 per hour", "90-minute minimum"],
+      ["Starting at $60 per hour", "4-hour minimum"],
+    ]);
+    for (const b of supportBlocks) expect(b.published).toBe(true);
     expect(formatMinimum(240)).toBe("4-hour minimum");
   });
 
@@ -104,42 +114,42 @@ describe("content guardrails", () => {
       [40, "10% off"],
       [65, "15% off"],
     ]);
-    expect(rows.map((r) => r.cells.map((c) => [c.total, c.hourly]))).toEqual([
-      [["$1,045", "$52.25 per hour"], ["$1,178", "$58.90 per hour"]],
-      [["$1,980", "$49.50 per hour"], ["$2,232", "$55.80 per hour"]],
-      [["$3,038.75", "$46.75 per hour"], ["$3,425.50", "$52.70 per hour"]],
+    expect(rows.map((r) => r.cells.slice(0, 2).map((c) => [c.total, c.hourly]))).toEqual([
+      [["$1,045", "$52.25 per hour"], ["$1,140", "$57 per hour"]],
+      [["$1,980", "$49.50 per hour"], ["$2,160", "$54 per hour"]],
+      [["$3,038.75", "$46.75 per hour"], ["$3,315", "$51 per hour"]],
     ]);
   });
 
   it("shows overnight rates only on services that offer overnight care", () => {
-    expect(blocksForService("postpartum").map((b) => b.id)).toEqual(["daytime", "overnight"]);
-    expect(blocksForService("housekeeping").map((b) => b.id)).toEqual(["daytime"]);
-    expect(blocksForService("postpartum").map((b) => b.name)).toEqual([
-      "Daytime Postpartum Care",
-      "Overnight Postpartum Care",
-    ]);
+    expect(ratesForService("postpartum").map((r) => r.id)).toEqual(["postpartum", "overnight"]);
+    expect(ratesForService("housekeeping").map((r) => r.id)).toEqual(["housekeeping"]);
+    expect(ratesForService("postpartum").map((r) => r.name)).toEqual(["Daytime Postpartum Care", "Overnight Newborn Care"]);
   });
 
   it("publishes no discount, package total or saving (EDITORIAL_GUIDELINES.md §13)", () => {
     const estimated = publishedServices.map((s) => s.investmentText ?? "");
     const faqText = faqGroups.flatMap((g) => g.items).filter((i) => i.published).map((i) => `${i.question} ${i.answer ?? ""}`);
-    const publicText = [JSON.stringify(investmentCopy), JSON.stringify(investmentSummary), investmentLead(), ...estimated, ...faqText].join(" ");
+    const publicText = [JSON.stringify(investmentCopy), JSON.stringify(investmentSummary), JSON.stringify(publicInvestmentCards()), ...estimated, ...faqText].join(" ");
     expect(publicText).not.toMatch(/%|\bsave|saving|discount|\boff\b/i);
-    expect(investmentLead()).toBe("Daytime support is offered at $55 per hour, with overnight care offered at $62 per hour.");
-    // Only the two standard rates may appear as dollar figures.
-    for (const m of publicText.match(/\$[\d,.]+/g) ?? []) expect(["$55", "$62"]).toContain(m);
+    // Only the approved starting rates may appear as dollar figures.
+    for (const m of publicText.match(/\$[\d,.]+/g) ?? []) expect(["$50", "$55", "$60", "$65", "$125"]).toContain(m);
   });
 
-  it("shows provisional rates only when enabled, and confirmed rates on production", () => {
-    const live = publicInvestmentCards(false);
-    expect(live.some((c) => c.provisional)).toBe(false);
-    for (const c of live) if (c.price) expect(["$55", "$62"]).toContain(c.price.amount);
-    expect(live.find((c) => c.id === "overnight")?.price?.amount).toBe("$62");
-    expect(live.find((c) => c.id === "consultation")?.price).toBeNull();
-    const preview = publicInvestmentCards(true);
-    expect(preview.find((c) => c.id === "overnight")?.price?.amount).toBe("$60");
-    expect(preview.every((c) => c.provisional)).toBe(true);
-    expect(preview.map((c) => c.title).join(" ")).not.toMatch(/photograph/i);
+  it("shows one card per approved rate, and never the withheld photography offering", () => {
+    const cards = publicInvestmentCards();
+    expect(cards.map((c) => (c.price ? `${c.title} ${c.price.amount}/${c.price.unit}` : `${c.title} ${c.priceText}`))).toEqual([
+      "Postpartum Doula Care $55/hour",
+      "Overnight Newborn Care $60/hour",
+      "Infancy & Childhood $50/hour",
+      "Housekeeping $50/hour",
+      "Home Organization $65/hour",
+      "Kitchen & Pantry $50/hour",
+      "Family Concierge $50/hour",
+      "Parent Consultation $125/session",
+      "End-of-Life & Bereavement Support Arranged individually",
+    ]);
+    expect(JSON.stringify(cards)).not.toMatch(/photograph|\$650/i);
   });
 
   it("shows no photograph without approval and alt text", () => {

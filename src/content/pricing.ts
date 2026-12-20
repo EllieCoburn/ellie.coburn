@@ -1,17 +1,20 @@
 /**
- * Investment: hourly rates, minimums and prepaid arrangements. SERVER-ONLY: importing
+ * Investment: starting rates, minimums and prepaid arrangements. SERVER-ONLY: importing
  * this file from a client component fails the build, so nothing here can reach the
  * browser except what a server component deliberately renders.
  *
- * Confirmed by Ellie on 2026-12-19: daytime support $55/hour (90-minute minimum),
- * overnight support $62/hour (4-hour minimum), and prepaid arrangements at 5% off for
- * 20 hours, 10% off for 40 hours and 15% off for 65 hours.
+ * Starting rates approved by Ellie on 2026-12-20 (they replace the 2026-12-19 rates):
+ * postpartum doula care $55/hour, overnight newborn care $60/hour, childcare,
+ * housekeeping, kitchen & pantry and family concierge $50/hour, home organization
+ * $65/hour, parent consultation $125/session. Minimums (2026-12-19): 90 minutes by day,
+ * 4 hours overnight. Prepaid arrangements: 5% off for 20 hours, 10% off for 40 hours,
+ * 15% off for 65 hours.
  *
  * PUBLIC vs PRIVATE (Ellie, 2026-12-19, EDITORIAL_GUIDELINES.md §13):
- * - Public: the standard hourly rates, their minimums, which services they apply to,
- *   the expenses note, and the fact that prepaid arrangements of 20 hours or more
- *   receive preferential pricing. Ellie, 2026-12-19: "don't set a limit"; public copy
- *   never lists fixed arrangement sizes.
+ * - Public: the starting rates, their minimums, which services they apply to, the
+ *   expenses note, and the fact that prepaid arrangements of 20 hours or more receive
+ *   preferential pricing. Ellie, 2026-12-19: "don't set a limit"; public copy never
+ *   lists fixed arrangement sizes.
  * - Private (proposals and correspondence only): discount percentages, package totals,
  *   effective hourly rates and savings. `prepaid` and `prepaidProposal()` hold them for
  *   proposals; no page or component may render them.
@@ -22,11 +25,13 @@ import type { ServiceSlug } from "./types";
 
 export type BlockId = "daytime" | "overnight";
 
+/**
+ * Daytime and overnight support: the minimum booking for each and what it covers.
+ * Rates are set per service in `rates` below.
+ */
 export interface SupportBlock {
   id: BlockId;
   name: string;
-  /** US dollars per hour. */
-  rate: number;
   /** Shortest booking, in minutes. */
   minimumMinutes: number;
   /** What the block covers, in one plain sentence. */
@@ -38,7 +43,6 @@ export const supportBlocks: SupportBlock[] = [
   {
     id: "daytime",
     name: "Daytime support",
-    rate: 55,
     minimumMinutes: 90,
     description:
       "Postpartum care, childcare, housekeeping, home organization, meal preparation, and family concierge services during the day.",
@@ -47,7 +51,6 @@ export const supportBlocks: SupportBlock[] = [
   {
     id: "overnight",
     name: "Overnight support",
-    rate: 62,
     minimumMinutes: 240,
     description: "Overnight newborn and postpartum care, and overnight childcare. Not offered for household services.",
     published: true,
@@ -72,28 +75,43 @@ export const prepaid = {
   ] satisfies PrepaidTier[],
 };
 
+export type PriceUnit = "hour" | "session";
+
 /**
- * Which rates apply to each service, and what each is called on that service's page
- * ("Daytime Postpartum Care"). Services not listed here show the estimate paragraph.
+ * Starting rates (approved by Ellie, 2026-12-20), one per line on the service pages
+ * and one per card on /investment, in service order. `label` names the rate on its
+ * service page ("Daytime Postpartum Care"); `block` gives its minimum. Services with no
+ * rate here (end-of-life and bereavement support) show their own estimate paragraph.
+ *
+ * Overnight childcare had the overnight rate until 2026-12-20; Ellie's approved list
+ * names no overnight childcare rate, so none is shown until she confirms one.
  */
-export const serviceBlocks: Record<ServiceSlug, { block: BlockId; label: string }[]> = {
-  postpartum: [
-    { block: "daytime", label: "Daytime Postpartum Care" },
-    { block: "overnight", label: "Overnight Postpartum Care" },
-  ],
-  "infancy-childhood": [
-    { block: "daytime", label: "Daytime Childcare" },
-    { block: "overnight", label: "Overnight Childcare" },
-  ],
-  housekeeping: [{ block: "daytime", label: "Housekeeping" }],
-  organization: [{ block: "daytime", label: "Home Organization" }],
-  "kitchen-pantry": [{ block: "daytime", label: "Kitchen & Pantry" }],
-  "family-concierge": [{ block: "daytime", label: "Family Concierge Services" }],
-  // Estimated individually (Ellie, 2026-12-19): the service's own `investmentText`.
-  consultation: [],
-  "end-of-life-bereavement": [],
-  "birth-support": [],
-};
+export interface Rate {
+  id: string;
+  service: ServiceSlug;
+  label: string;
+  /** US dollars per unit. */
+  amount: number;
+  unit: PriceUnit;
+  block?: BlockId;
+  published: boolean;
+}
+
+export const rates: Rate[] = [
+  { id: "postpartum", service: "postpartum", label: "Daytime Postpartum Care", amount: 55, unit: "hour", block: "daytime", published: true },
+  { id: "overnight", service: "postpartum", label: "Overnight Newborn Care", amount: 60, unit: "hour", block: "overnight", published: true },
+  { id: "childcare", service: "infancy-childhood", label: "Childcare", amount: 50, unit: "hour", block: "daytime", published: true },
+  { id: "housekeeping", service: "housekeeping", label: "Housekeeping", amount: 50, unit: "hour", block: "daytime", published: true },
+  { id: "organization", service: "organization", label: "Home Organization", amount: 65, unit: "hour", block: "daytime", published: true },
+  { id: "kitchen-pantry", service: "kitchen-pantry", label: "Kitchen & Pantry", amount: 50, unit: "hour", block: "daytime", published: true },
+  { id: "family-concierge", service: "family-concierge", label: "Family Concierge Services", amount: 50, unit: "hour", block: "daytime", published: true },
+  { id: "consultation", service: "consultation", label: "Parent Consultation", amount: 125, unit: "session", published: true },
+];
+
+/** Not a service on the site (withheld, PROFESSIONAL_SCOPE_OF_PRACTICE.md). Never rendered. */
+export const unpublishedOfferings = [
+  { id: "photography", label: "Photography", amount: 650, unit: "session" as PriceUnit, published: false },
+];
 
 /** Shared copy for the Investment summaries on the homepage and service pages. */
 export const investmentSummary = {
@@ -123,15 +141,7 @@ export const investmentCopy = {
   introNote: "All services begin with a complimentary conversation.",
   cardsHeading: "Services and Starting Rates",
   startingAt: "Starting at",
-  priceOnRequest: "Priced individually",
   cardLinkLabel: "Explore Service",
-  provisionalNote: "Preview only: provisional rates awaiting Ellie's approval. The live site shows confirmed rates.",
-  endOfLife: {
-    heading: "End-of-Life & Bereavement Support",
-    text: "Practical, nonmedical help and a familiar presence for households caring for someone at the end of life, and in the period after a loss.",
-    note: "Please reach out to discuss your family's circumstances.",
-    linkLabel: "Inquire About Support",
-  },
   note: {
     heading: "Every Family Is Different",
     paragraphs: [
@@ -149,153 +159,73 @@ export const investmentCopy = {
 };
 
 // ---------------------------------------------------------------------------
-// Investment cards (/investment). One card per published service, in the service
-// order, with Overnight Newborn Care beside Postpartum. End-of-life and bereavement
-// support is not a card: it has its own band, without a figure.
-//
-// PROVISIONAL RATES (Ellie's brief, 2026-12-20, "preliminary pricing ... pending my
-// approval"). `provisional` holds her proposed starting rate. It renders only on
-// Vercel preview deployments or with PROVISIONAL_PRICING=1, marked as provisional.
-// Production shows the confirmed rate from `supportBlocks` (`confirmed`), or "Priced
-// individually" where none exists. When Ellie approves: move the figure into
-// supportBlocks (or a confirmed field) and delete `provisional`.
-//
-// Discrepancies with the confirmed rates, for Ellie's review (WEBSITE_COPY_AUDIT.md):
-// overnight $60 vs confirmed $62; childcare, housekeeping, kitchen & pantry and family
-// concierge $50 vs confirmed $55; organization $65 vs confirmed $55; consultation
-// $125 per session (no confirmed rate). Photography ($650 per session) is not a
-// service on the site and is withheld (PROFESSIONAL_SCOPE_OF_PRACTICE.md); it is kept
-// below, unpublished.
-
-export type PriceUnit = "hour" | "session";
+// Investment cards (/investment): one per rate above, in the same order. End-of-life
+// and bereavement support is not a card: it has its own band, without a figure.
 
 export interface InvestmentCard {
-  id: string;
-  /** The service page the card links to. */
-  service: ServiceSlug;
+  /** The rate the card shows (an id in `rates`), or none for a service arranged individually. */
+  rate?: string;
+  /** Required when there is no rate. */
+  service?: ServiceSlug;
   title: string;
   description: string;
-  /** The confirmed rate this card shows on production. */
-  confirmed?: BlockId;
-  /** Ellie's proposed starting rate, awaiting approval. Preview only. */
-  provisional?: { amount: number; unit: PriceUnit };
-  published: boolean;
+  /** Shown in place of a figure when there is no rate. */
+  priceText?: string;
+  /** Replaces "Explore Service" and the service page link. */
+  link?: { label: string; href: string };
 }
 
 export const investmentCards: InvestmentCard[] = [
   {
-    id: "postpartum",
-    service: "postpartum",
+    rate: "postpartum",
     title: "Postpartum Doula Care",
     description: "Thoughtful, hands-on support as you recover, get to know your baby, and settle into life together at home.",
-    confirmed: "daytime",
-    provisional: { amount: 55, unit: "hour" },
-    published: true,
   },
   {
-    id: "overnight",
-    service: "postpartum",
+    rate: "overnight",
     title: "Overnight Newborn Care",
     description: "Experienced, consistent care for your baby through the night, so you can rest.",
-    confirmed: "overnight",
-    provisional: { amount: 60, unit: "hour" },
-    published: true,
   },
   {
-    id: "childcare",
-    service: "infancy-childhood",
+    rate: "childcare",
     title: "Infancy & Childhood",
     description: "Attentive care for infants and children, occasional or recurring, built around your family's routines.",
-    confirmed: "daytime",
-    provisional: { amount: 50, unit: "hour" },
-    published: true,
   },
   {
-    id: "housekeeping",
-    service: "housekeeping",
+    rate: "housekeeping",
     title: "Housekeeping",
     description: "The everyday work of running a home, from laundry and linens to the tasks that keep getting pushed to tomorrow.",
-    confirmed: "daytime",
-    provisional: { amount: 50, unit: "hour" },
-    published: true,
   },
   {
-    id: "organization",
-    service: "organization",
+    rate: "organization",
     title: "Home Organization",
     description: "From an overflowing playroom to a nursery waiting to be put together, I'll create spaces that make everyday life easier.",
-    confirmed: "daytime",
-    provisional: { amount: 65, unit: "hour" },
-    published: true,
   },
   {
-    id: "kitchen-pantry",
-    service: "kitchen-pantry",
+    rate: "kitchen-pantry",
     title: "Kitchen & Pantry",
     description: "Meal planning, grocery shopping, and meals prepared in your own kitchen for the days ahead.",
-    confirmed: "daytime",
-    provisional: { amount: 50, unit: "hour" },
-    published: true,
   },
   {
-    id: "family-concierge",
-    service: "family-concierge",
+    rate: "family-concierge",
     title: "Family Concierge",
     description: "Errands, appointment coordination, and the administration that keeps a busy household on schedule.",
-    confirmed: "daytime",
-    provisional: { amount: 50, unit: "hour" },
-    published: true,
   },
   {
-    id: "consultation",
-    service: "consultation",
+    rate: "consultation",
     title: "Parent Consultation",
     description: "Dedicated time to talk through the questions, challenges, and transitions that come with raising children.",
-    provisional: { amount: 125, unit: "session" },
-    published: true,
+  },
+  {
+    // No figure: arranged individually (Ellie, 2026-12-20: "integrate the bereavement
+    // section into the cards section").
+    service: "end-of-life-bereavement",
+    title: "End-of-Life & Bereavement Support",
+    description: "Practical, nonmedical help and a familiar presence for households caring for someone at the end of life, and in the period after a loss.",
+    priceText: "Arranged individually",
+    link: { label: "Inquire About Support", href: "/inquire?service=end-of-life-bereavement" },
   },
 ];
-
-/** Not a service on the site (withheld). Never rendered while unpublished. */
-export const unpublishedOfferings = [{ id: "photography", title: "Photography", provisional: { amount: 650, unit: "session" as PriceUnit }, published: false }];
-
-/** Provisional rates render only on preview deployments, or locally with PROVISIONAL_PRICING=1. */
-export const PROVISIONAL_PRICING_ENABLED =
-  process.env.VERCEL_ENV === "preview" || process.env.PROVISIONAL_PRICING === "1";
-
-export interface PublicCard {
-  id: string;
-  service: ServiceSlug;
-  title: string;
-  description: string;
-  /** "$55" and "hour", or null when the service is priced individually. */
-  price: { amount: string; unit: PriceUnit } | null;
-  provisional: boolean;
-}
-
-/** The cards as displayed. Production (provisional = false) shows only confirmed rates. */
-export function publicInvestmentCards(provisional = PROVISIONAL_PRICING_ENABLED): PublicCard[] {
-  const blocks = publishedBlocks();
-  return investmentCards
-    .filter((c) => c.published)
-    .map((c) => {
-      const confirmed = blocks.find((b) => b.id === c.confirmed);
-      const price =
-        provisional && c.provisional
-          ? { amount: usd(c.provisional.amount), unit: c.provisional.unit }
-          : confirmed
-            ? { amount: usd(confirmed.rate), unit: "hour" as PriceUnit }
-            : null;
-      return {
-        id: c.id,
-        service: c.service,
-        title: c.title,
-        description: c.description,
-        price,
-        provisional: provisional && !!c.provisional,
-      };
-    });
-}
 
 /**
  * Policies Ellie hasn't confirmed yet. Each stays hidden until filled in and published.
@@ -335,61 +265,76 @@ export function formatMinimum(minutes: number) {
 }
 
 export function publishedBlocks() {
-  return supportBlocks.filter((b) => b.published && b.rate > 0);
+  return supportBlocks.filter((b) => b.published);
+}
+
+/** Published rates for published services. */
+export function publishedRates() {
+  return rates.filter((r) => r.published && r.amount > 0);
 }
 
 export function hasPublishedRates() {
-  return publishedBlocks().length > 0;
+  return publishedRates().length > 0;
 }
 
-export interface PublicBlock {
-  id: BlockId;
-  /** The block's general name, or its service-specific label on a service page. */
+export interface PublicRate {
+  id: string;
+  service: ServiceSlug;
+  /** The rate's label on its service page. */
   name: string;
-  /** "$55 per hour" */
+  /** "Starting at $55 per hour" */
   rate: string;
-  /** "$55", for display where the unit is set separately. */
+  /** "$55" and "hour", for display where the unit is set separately. */
   amount: string;
-  minimum: string;
-  description: string;
+  unit: PriceUnit;
+  /** "90-minute minimum", or null for per-session rates. */
+  minimum: string | null;
 }
 
-function toPublic(b: SupportBlock, label?: string): PublicBlock {
+function toPublic(r: Rate): PublicRate {
+  const block = r.block ? publishedBlocks().find((b) => b.id === r.block) : undefined;
   return {
-    id: b.id,
-    name: label ?? b.name,
-    rate: `${usd(b.rate)} per hour`,
-    amount: usd(b.rate),
-    minimum: formatMinimum(b.minimumMinutes),
-    description: b.description,
+    id: r.id,
+    service: r.service,
+    name: r.label,
+    rate: `Starting at ${usd(r.amount)} per ${r.unit}`,
+    amount: usd(r.amount),
+    unit: r.unit,
+    minimum: block ? formatMinimum(block.minimumMinutes) : null,
   };
 }
 
-export function publicBlocks(): PublicBlock[] {
-  return publishedBlocks().map((b) => toPublic(b));
+/** The published rates that apply to one service, under that service's labels. */
+export function ratesForService(service: ServiceSlug): PublicRate[] {
+  return publishedRates()
+    .filter((r) => r.service === service)
+    .map(toPublic);
 }
 
-/** The published blocks that apply to one service, under that service's labels. */
-export function blocksForService(service: ServiceSlug): PublicBlock[] {
-  const published = publishedBlocks();
-  return (serviceBlocks[service] ?? []).flatMap(({ block, label }) => {
-    const b = published.find((p) => p.id === block);
-    return b ? [toPublic(b, label)] : [];
-  });
+export interface PublicCard {
+  id: string;
+  service: ServiceSlug;
+  title: string;
+  description: string;
+  /** A starting rate, or null with `priceText` in its place. */
+  price: { amount: string; unit: PriceUnit } | null;
+  priceText: string | null;
+  link: { label: string; href: string } | null;
 }
 
 /**
- * The Investment page's opening sentence, from the published rates:
- * "Daytime support is offered at $55 per hour, with overnight care offered at $62 per hour."
+ * The /investment cards, in order: those with a published rate, and those arranged
+ * individually. A card whose rate isn't published is left out.
  */
-export function investmentLead() {
-  const day = publishedBlocks().find((b) => b.id === "daytime");
-  const night = publishedBlocks().find((b) => b.id === "overnight");
-  if (day && night)
-    return `Daytime support is offered at ${usd(day.rate)} per hour, with overnight care offered at ${usd(night.rate)} per hour.`;
-  if (day) return `Daytime support is offered at ${usd(day.rate)} per hour.`;
-  if (night) return `Overnight care is offered at ${usd(night.rate)} per hour.`;
-  return investmentSummary.estimateText;
+export function publicInvestmentCards(): PublicCard[] {
+  return investmentCards.flatMap((c): PublicCard[] => {
+    const base = { title: c.title, description: c.description, link: c.link ?? null };
+    if (c.rate) {
+      const r = publishedRates().find((x) => x.id === c.rate);
+      return r ? [{ ...base, id: r.id, service: r.service, price: { amount: usd(r.amount), unit: r.unit }, priceText: null }] : [];
+    }
+    return c.service && c.priceText ? [{ ...base, id: c.service, service: c.service, price: null, priceText: c.priceText }] : [];
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -402,22 +347,22 @@ export interface PrepaidRow {
   cells: { block: string; total: string; hourly: string; saving: string }[];
 }
 
-/** Prepaid figures for a proposal: one row per tier, one cell per published block. */
+/** Prepaid figures for a proposal: one row per tier, one cell per published hourly rate. */
 export function prepaidProposal(): PrepaidRow[] {
   if (!prepaid.published) return [];
-  const blocks = publishedBlocks();
-  if (blocks.length === 0) return [];
+  const hourly = publishedRates().filter((r) => r.unit === "hour");
+  if (hourly.length === 0) return [];
   return prepaid.tiers.map((t) => ({
     hours: t.hours,
     discount: `${t.discountPercent}% off`,
-    cells: blocks.map((b) => {
-      const full = b.rate * t.hours;
-      const hourly = cents(b.rate * (1 - t.discountPercent / 100));
-      const total = cents(hourly * t.hours);
+    cells: hourly.map((r) => {
+      const full = r.amount * t.hours;
+      const rate = cents(r.amount * (1 - t.discountPercent / 100));
+      const total = cents(rate * t.hours);
       return {
-        block: b.name,
+        block: r.label,
         total: usd(total),
-        hourly: `${usd(hourly)} per hour`,
+        hourly: `${usd(rate)} per hour`,
         saving: usd(cents(full - total)),
       };
     }),

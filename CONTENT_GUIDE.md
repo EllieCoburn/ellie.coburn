@@ -96,39 +96,45 @@ reintroduce named bundles.
 
 ## 7. Investment (`pricing.ts`, server-only; page `/investment`)
 
-Hourly rates (confirmed 2026-12-19), public:
+Starting rates (approved by Ellie 2026-12-20, replacing the 2026-12-19 rates), public:
 
-| Block | Rate | Minimum | Services |
-|---|---|---|---|
-| Daytime support | $55 per hour | 90 minutes | The six original services (not Consultation or End-of-Life, which are estimated individually) |
-| Overnight support | $62 per hour | 4 hours | Postpartum, Infancy & Childhood |
+| Rate | Starting at | Minimum |
+|---|---|---|
+| Postpartum Doula Care (daytime) | $55 per hour | 90 minutes |
+| Overnight Newborn Care | $60 per hour | 4 hours |
+| Infancy & Childhood (daytime) | $50 per hour | 90 minutes |
+| Housekeeping | $50 per hour | 90 minutes |
+| Home Organization | $65 per hour | 90 minutes |
+| Kitchen & Pantry | $50 per hour | 90 minutes |
+| Family Concierge | $50 per hour | 90 minutes |
+| Parent Consultation | $125 per session | none stated |
+
+End-of-Life & Bereavement Support has no rate: it is estimated individually. Overnight
+childcare has no rate until Ellie confirms one. Photography ($650 per session) is in
+`unpublishedOfferings` and never rendered.
 
 **Prepaid arrangements (PRIVATE):** 5% off for 20 hours, 10% off for 40 hours, 15% off
 for 65 hours, applied to either rate. These figures are for Ellie's proposals only. The
 site says only that prepaid arrangements of 20 hours or more receive preferential
 pricing (EDITORIAL_GUIDELINES.md §13).
 
-- `supportBlocks`: name, `rate`, `minimumMinutes`, description, `published`.
+- `supportBlocks`: daytime and overnight support: name, `minimumMinutes`, description,
+  `published`.
+- `rates`: one starting rate per line, with its service, its label on that service's
+  page, `amount`, `unit` (hour or session) and `block` (for the minimum). Service pages
+  and the /investment cards both read from it.
 - `prepaid.tiers` and `prepaidProposal()`: the private figures (totals, effective hourly
   rates, savings) for proposals. Never import them into a page, component or route; a
   test fails if discount language or other dollar figures reach the public copy.
-- `serviceBlocks`: which rates each service page lists and their labels there
-  ("Daytime Postpartum Care").
-- `investmentSummary`, `investmentCopy`, `investmentLead()`: the public words.
-  `investmentCopy` holds all of /investment's copy (redesigned 2026-12-20).
-- `investmentCards`: the /investment cards, one per service in service order (plus
-  Overnight Newborn Care). Each names its confirmed block (`confirmed`) and Ellie's
-  proposed starting rate (`provisional`, per hour or per session). Provisional rates
-  render only on Vercel previews or with `PROVISIONAL_PRICING=1`, marked "Preview only";
-  production shows the confirmed rate or "Priced individually". To approve a rate,
-  move it into `supportBlocks` (or make it the confirmed figure) and delete
-  `provisional`. A test checks that production shows only confirmed figures.
-- `unpublishedOfferings`: Photography ($650 per session), not a service on the site.
+- `investmentSummary`, `investmentCopy`: the public words. `investmentCopy` holds all
+  of /investment's copy (redesigned 2026-12-20).
+- `investmentCards`: the /investment cards (title and sentence), one per rate in
+  `rates`, in the same order.
 - `pricingPolicies`: questions still open (prepaid expiry, mixing daytime and overnight
   hours, how 20+ hour arrangements between tiers are priced, when overnight hours begin,
   deep cleaning team pricing). Each stays hidden until filled in and published.
 
-If every block is unpublished, `/investment` returns 404, and the header link, footer
+If every rate is unpublished, `/investment` returns 404, and the header link, footer
 link and sitemap entry disappear; pages fall back to the estimate paragraph. Keep the
 minimum-booking FAQ answer in `faq.ts` in step with the minimums here.
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { anchorId, getService, publishedServices, serviceHref } from "@/content/services";
-import { blocksForService, investmentSummary } from "@/content/pricing";
+import { ratesForService, investmentSummary } from "@/content/pricing";
 import { InvestmentSummary } from "@/components/InvestmentSummary";
 import { faqGroup } from "@/content/faq";
 import { seo } from "@/content/seo";
@@ -162,11 +162,14 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <div className="wrap sinquire__grid">
           <div className="sinquire__rates">
             <h2 className="t-subsection">{investmentSummary.heading}</h2>
-            {service.investmentText ? (
-              <p>{service.investmentText}</p>
+            {ratesForService(service.slug).length === 0 ? (
+              <p>{service.investmentText ?? investmentSummary.estimateText}</p>
             ) : (
               <>
-                <InvestmentSummary blocks={blocksForService(service.slug)} text={investmentSummary.serviceText} />
+                <InvestmentSummary
+                  rates={ratesForService(service.slug)}
+                  text={service.investmentText ?? investmentSummary.serviceText}
+                />
                 <p className="small muted">{investmentSummary.expensesNote}</p>
               </>
             )}

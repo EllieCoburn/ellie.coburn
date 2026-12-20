@@ -104,10 +104,8 @@ Doula care is nonclinical; say so in scope notes, FAQ and Terms, not in the biog
   details, addresses, ratings, statistics or availability.
 - Unconfirmed information lives in `src/content/*` with `published: false` and must not
   reach rendered HTML, client JavaScript, metadata, structured data or the sitemap.
-  Confirmed rates (2026-12-19) live in `src/content/pricing.ts`, which is server-only;
-  historical rates are never stored. Ellie's proposed starting rates (2026-12-20) are
-  `provisional` in `investmentCards` and render only on preview builds until she
-  approves them.
+  Confirmed starting rates (approved by Ellie 2026-12-20) live in `rates` in
+  `src/content/pricing.ts`, which is server-only; historical rates are never stored.
 - **Investment presentation (Ellie, 2026-12-19; EDITORIAL_GUIDELINES.md §13).** The site
   represents a boutique, independently operated professional practice. Standard hourly
   rates and minimums may be displayed. Discount percentages, package totals, effective
