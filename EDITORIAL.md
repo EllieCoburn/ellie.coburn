@@ -44,7 +44,9 @@ retired. This file keeps only the rules below, which still apply in full.
 
 ## 3. Page titles and descriptions
 
-- Format: `Primary phrase in San Diego | Ellie Coburn`. The homepage leads with the name.
+- Format: `Primary phrase in San Diego | Ellie Coburn`. The homepage title is
+  "San Diego Family Support Services" (Ellie, 2026-12-20: the browser tab should not show
+  her name and credentials).
 - Meta descriptions: one natural sentence, 140–160 characters, no keyword lists.
 - Never mention services that are unpublished.
 
