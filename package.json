@@ -16,12 +16,15 @@
     "node": ">=20.9"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "server-only": "^0.0.1"
+    "server-only": "^0.0.1",
+    "stripe": "^23.4.0"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
     "@fontsource-variable/instrument-sans": "^5.3.1",
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
