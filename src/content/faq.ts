@@ -103,8 +103,8 @@ export const faqGroups: FaqGroup[] = [
     ],
   },
   {
-    id: "postpartum-childcare",
-    title: "Postpartum Care and Childcare",
+    id: "postpartum",
+    title: "Postpartum Care",
     items: [
       {
         id: "doula",
@@ -139,6 +139,39 @@ export const faqGroups: FaqGroup[] = [
         question: "Can I be home while you care for my baby?",
         answer:
           "Yes. Many parents are resting in another room, working from home, or spending time with an older child while I'm caring for the baby.",
+        published: true,
+      },
+    ],
+  },
+  {
+    id: "childcare",
+    title: "Infancy & Childhood",
+    items: [
+      {
+        id: "ages",
+        question: "What ages do you care for?",
+        answer: "I care for newborns, infants, toddlers, preschoolers, and school-aged children, including siblings together.",
+        published: true,
+      },
+      {
+        id: "childcare-schedule",
+        question: "Can I book childcare occasionally or on a recurring schedule?",
+        answer:
+          "Both. Childcare can be occasional or recurring, and includes evenings, weekends, overnights, school breaks, and care while you attend appointments or special events.",
+        published: true,
+      },
+      {
+        id: "routines",
+        question: "Will you follow our routines?",
+        answer:
+          "Yes. I follow your nap and bedtime routines and the foods your family has chosen, and I work closely with you to keep your children's care consistent.",
+        published: true,
+      },
+      {
+        id: "approach",
+        question: "What is your approach to childcare?",
+        answer:
+          "My approach is developmentally responsive and informed by RIE, Reggio Emilia, and Waldorf approaches. I take time to understand each child's temperament, developmental stage, and routines, and I follow the child's lead in play.",
         published: true,
       },
     ],
