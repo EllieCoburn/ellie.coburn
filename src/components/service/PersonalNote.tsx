@@ -9,7 +9,7 @@ import { Photo, hasPicture } from "@/components/Photo";
  * quotation mark or icon.
  */
 export function PersonalNote({ note, service }: { note: ServiceNote; service: ServiceSlug }) {
-  // A photograph chosen for the note's subject (preview-only stock today), never
+  // A photograph chosen for the note's subject (stock today), never
   // Ellie's portrait (Ellie, 2026-12-20).
   const photoId = `note-${service}`;
   const portrait = hasPicture(photoId) ? photoId : null;

@@ -188,17 +188,15 @@ export const photos: PhotoSlot[] = [
 export const SHOW_PHOTO_PLACEHOLDERS = true;
 
 /**
- * Stock preview photographs (Ellie's decision, 2026-12-20: "preview only"). Free
- * Pexels photographs (pexels.com/license) stand in for empty homepage slots so the
- * design can be judged with real images. They render ONLY on Vercel preview
- * deployments, or locally with STOCK_PREVIEW=1. Never on production
- * (VERCEL_ENV=production) or any other build, so they can't reach the launched site,
- * and DESIGN.md §14 (no stock photography) still holds there. Each disappears as soon
- * as an approved photograph fills its slot. People shown are Pexels models, never
- * presented as Ellie or her clients; no names or captions.
+ * Stock photographs. Free Pexels photographs (pexels.com/license: free for commercial
+ * use, no attribution required) stand in for slots without an approved photograph.
+ * Until 2026-12-20 they were preview-only; Ellie then chose to show all of them on the
+ * live site too ("promote all stock images to production"), until her own photographs
+ * replace them. Each disappears as soon as an approved photograph fills its slot.
+ * People shown are Pexels models, never presented as Ellie or her clients; no names or
+ * captions. Build with STOCK_PHOTOS=0 to turn them all off.
  */
-export const STOCK_PREVIEW_ENABLED =
-  process.env.VERCEL_ENV === "preview" || process.env.STOCK_PREVIEW === "1";
+export const STOCK_PREVIEW_ENABLED = process.env.STOCK_PHOTOS !== "0";
 
 interface StockPhoto {
   src: string;
@@ -228,10 +226,10 @@ export const stockPreview: Record<string, StockPhoto> = Object.fromEntries([
 ]);
 
 /**
- * Preview-only photographs for "A Note from Ellie" on each service page (Ellie,
+ * Stock photographs for "A Note from Ellie" on each service page (Ellie,
  * 2026-12-20: "replace all of those images with stock photos", in place of her
  * portrait). Slot ids `note-{service slug}`. Like every stock photograph, they render
- * only where STOCK_PREVIEW_ENABLED is true; on production the note is text-only.
+ * only while STOCK_PREVIEW_ENABLED is true (by default, everywhere).
  */
 const noteStock = (slug: string, id: number, height: number, alt: string, focal?: string): [string, StockPhoto] => [
   `note-${slug}`,
@@ -260,10 +258,10 @@ const serviceStock = (slug: string, id: number, width: number, height: number, a
 });
 
 /**
- * Preview-only photograph rows for the service pages (Ellie's request, 2026-12-20: five or
- * six photographs per service page, preview only). Free Pexels photographs, resized only.
- * They render only where STOCK_PREVIEW_ENABLED is true, never on production. No person in
- * them is presented as Ellie or a client.
+ * Stock photograph rows for the service pages (Ellie's request, 2026-12-20: five or
+ * six photographs per service page; on the live site too since 2026-12-20). Free Pexels photographs, resized only.
+ * They render while STOCK_PREVIEW_ENABLED is true (by default, everywhere, since
+ * 2026-12-20). No person in them is presented as Ellie or a client.
  */
 const serviceStockRows: Record<string, StockPhoto[]> = {
   "postpartum": [
@@ -331,13 +329,13 @@ const serviceStockRows: Record<string, StockPhoto[]> = {
   ],
 };
 
-/** The preview-only photograph row for a service page; empty unless previews are enabled. */
+/** The stock photograph row for a service page; empty if stock photographs are off. */
 export function getServiceStockRow(slug: string): (StockPhoto & { id: string })[] {
   if (!STOCK_PREVIEW_ENABLED) return [];
   return (serviceStockRows[slug] ?? []).map((p) => ({ ...p, id: p.src }));
 }
 
-/** A stock preview photograph for an empty slot, only where previews are enabled. */
+/** A stock photograph for an empty slot, unless stock photographs are off. */
 export function getStockPreview(id: string | undefined): StockPhoto | null {
   if (!id || !STOCK_PREVIEW_ENABLED || getPhoto(id)) return null;
   return stockPreview[id] ?? null;

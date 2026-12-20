@@ -14,7 +14,8 @@ A slot with no approved image changes the composition; it never shows an empty b
    generative fill or AI expansion on people, and never composite people.
 3. **No filters.** No colour filters, duotones, overlays, scrims or CSS filters. Crop and
    size only. Edit for honest, true-to-life tone before export.
-4. **No stock photography.**
+4. **No stock photography** in Ellie's own shot list. The Pexels photographs now on the
+   site (Ellie, 2026-12-20) are temporary stand-ins until her own replace them.
 5. **Balance.** Aim for roughly 20% postpartum, 20% infancy & childhood, and 15% each for
    housekeeping, organization, kitchen and pantry, and family concierge. A newborn is never the
    only image representing the practice.
@@ -29,18 +30,18 @@ tonal placeholder blocks while `SHOW_PHOTO_PLACEHOLDERS` is true in
 approved photograph fills its slot. Before launch, fill the remaining slots or set the
 switch to false, and the layouts fall back to their typographic compositions.
 
-## Stock preview photographs (preview deployments only)
+## Stock photographs (temporary, on every build since 2026-12-20)
 
 At Ellie's request (2026-12-20), nine free Pexels photographs stand in for the empty
 homepage hero and gallery slots on Vercel preview deployments, so the design can be
-judged with real images. They never appear on production. Source pages are recorded
+judged with real images. On 2026-12-20 Ellie chose to show them on the live site too
+("promote all stock images to production"); `STOCK_PHOTOS=0` turns them off. Source pages are recorded
 in `stockPreview` in `src/content/photography.ts`. They also show the kind of
 photograph each slot wants (the shot list below still applies to Ellie's own).
 
-The same rule covers the photograph rows on the eight service pages (Ellie,
-2026-12-20): five or six Pexels photographs each, listed in `serviceStockRows`. If
-Ellie wants rows on the launched site, they need her own photographs with documented
-permission, added as approved photographs.
+The same rule covers the photograph rows on the seven service pages (Ellie,
+2026-12-20): five or six Pexels photographs each, listed in `serviceStockRows`, now on
+the live site too. Her own photographs, with documented permission, replace them.
 
 ## How to add one
 

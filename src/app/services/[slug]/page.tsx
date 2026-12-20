@@ -58,7 +58,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const notice = getActiveAnnouncement({ service: service.slug });
   const inquireHref = `/inquire?service=${service.slug}`;
   const [lead, ...rest] = service.intro;
-  // Preview-only photograph row (DESIGN.md §7.9); empty on production.
+  // Stock photograph row (DESIGN.md §7.9); empty with STOCK_PHOTOS=0.
   const row = getServiceStockRow(service.slug);
 
   // The "What's included" index: every category and feature on the page, as anchors.

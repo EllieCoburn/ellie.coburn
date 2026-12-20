@@ -157,8 +157,8 @@ the service's sections and its Questions, a pause from the structured content.
   to keep the section short. Without a photograph the letter stands alone at 36em on
   every width.
 - **Photographs:** never Ellie's portrait (Ellie, 2026-12-20). Today each note has a
-  preview-only Pexels photograph (slot `note-{service}`, §11), so on production the
-  notes are text-only until Ellie supplies her own.
+  Pexels photograph (slot `note-{service}`, §11), shown on the live site too since
+  2026-12-20, until Ellie supplies her own.
 - **Letter:** "A Note from Ellie" (label size, weight 560, muted, Title Case: a label,
   not an uppercase eyebrow, §14), the heading (section size, sentence case with its full
   stop, as Ellie wrote it), two to four paragraphs at `--t-lead-sm` with 1.6 line
@@ -171,7 +171,7 @@ the service's sections and its Questions, a pause from the structured content.
 - **Reference:** `design-references/oura.md` (photography-led storytelling, natural
   section transitions).
 
-## 7.9 Service page photograph rows (preview only)
+## 7.9 Service page photograph rows
 
 Added 2026-12-20 at Ellie's request ("5–6 stock photos … on each of the stand alone
 pages", preview only). Directly beneath each service page's introduction, a row of five
@@ -181,14 +181,14 @@ width so every photograph fits, but never below 300px; a row of mostly landscape
 photographs scrolls sideways instead, as it does below 1200px. The row continues the
 introduction, so no hairline sits above it.
 
-Today these rows hold only stock preview photographs (§11), so on production the row
-does not exist and the page keeps its typographic composition.
+Today these rows hold only stock photographs (§11), shown on the live site too since
+Ellie's decision of 2026-12-20.
 
 - **Almost works:** the opening photograph slot (§7) holds one image; Ellie asked for
   several per page.
 - **Reference:** `design-references/oura.md` (photography-led storytelling).
-- **§14:** whole photographs, no text over them, no rounded corners, no stock on the
-  launched site.
+- **§14:** whole photographs, no text over them, no rounded corners. Stock on the launched site is Ellie's
+  temporary exception (§11).
 
 ## 7.6 About page (`/about`)
 
@@ -341,21 +341,21 @@ top with links, inline text prefixed "Error:" for screen readers, `aria-invalid`
   the service gallery on the homepage and /services. Service pages keep their
   typographic compositions. Replace them with Ellie's photographs, or turn the switch
   off, before launch.
-- **Stock preview photographs (Ellie's decision, 2026-12-20: "preview only").** Nine
-  free Pexels photographs fill the homepage hero and the gallery slots
-  (`stockPreview` in `photography.ts`, files in `public/images/stock/`). They render
-  only on Vercel preview deployments or locally with `STOCK_PREVIEW=1`, never on
-  production or any other build, so §14's ban on stock photography still holds for the
-  launched site. Each gives way to an approved photograph in its slot. No people in them
-  are presented as Ellie or her clients.
-- **Note photographs (preview only, Ellie, 2026-12-20).** Eight more Pexels
+- **Stock photographs (Ellie, 2026-12-20).** First preview-only; then Ellie chose to
+  "promote all stock images to production", so they render on every build, the live
+  site included, as a temporary exception to §14 until her own photographs replace
+  them (`STOCK_PHOTOS=0` turns them all off). Free Pexels photographs fill the gallery
+  slots without an approved photograph (`stockPreview` in `photography.ts`, files in
+  `public/images/stock/`). Each gives way to an approved photograph in its slot. No
+  people in them are presented as Ellie or her clients; no captions.
+- **Note photographs (Ellie, 2026-12-20).** Eight more Pexels
   photographs, one beside each service page's "A Note from Ellie" (`note-{service}` in
   `stockPreview`, files in `public/images/stock/notes/`): bedsheets, a toddler at play,
   a window table, a wardrobe nook, kneading dough, a wrapped gift, a book and tea, a
   vase on a windowsill. Consultation's is object-only, like its row.
-- **Service page rows (preview only, Ellie, 2026-12-20).** Forty-seven more Pexels
+- **Service page rows (Ellie, 2026-12-20).** Forty-seven more Pexels
   photographs, five or six per service page (`serviceStockRows` in `photography.ts`,
-  files in `public/images/stock/services/`), under the same preview-only rule (§7.9).
+  files in `public/images/stock/services/`), under the same rule (§7.9).
 - With placeholders off, a missing photograph changes the composition; nothing is
   drawn in its place, and no paragraphs are added to compensate.
 - Approved photographs today: the homepage hero (Ellie with her own child in the kitchen,
@@ -367,7 +367,7 @@ top with links, inline text prefixed "Error:" for screen readers, `aria-invalid`
   2026-12-20), and a client family's photograph
   in the Postpartum gallery entry (homepage and /services; written permission confirmed
   by Ellie, 2026-12-20). It appears on the live site; the other gallery entries are
-  still preview-only stock.
+  stock.
   See PHOTOGRAPHY_GUIDE.md for the shot list.
 
 ## 12. Motion
@@ -396,7 +396,7 @@ badges · icon containers and decorative icons · gradients, glass, blur blobs �
 chapter numbers or numbered services · small uppercase letter-spaced eyebrows · italic
 words in headings · thin oversized serif display · beige and olive as the default palette
 · a philosophical manifesto or quotation band · empty columns reserved for absent
-images · `min-height: 100vh` sections · stock photography · statistics, trust badges,
+images · `min-height: 100vh` sections · stock photography (except the Pexels photographs Ellie approved for empty slots, §11, until her own replace them) · statistics, trust badges,
 review stars · fake testimonials, countdowns, pop-ups, chat widgets · pricing tiers
 dressed as subscription plans · public discounts, package totals or savings (§7.5) ·
 text over photographs.

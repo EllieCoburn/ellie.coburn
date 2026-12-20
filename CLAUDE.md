@@ -143,10 +143,12 @@ explicit authorization.
   (Investment), `/questions`, `/inquire`, `/thank-you`, `/privacy`, `/terms`.
 - Placeholder photographs: `SHOW_PHOTO_PLACEHOLDERS` in `src/content/photography.ts`
   (temporary, at Ellie's request). Replace them or switch it off before launch.
-  Stock preview photographs (`stockPreview`, Pexels) render only on Vercel preview
-  deployments or with `STOCK_PREVIEW=1`, never on production. The same applies to the
-  photograph rows on the seven service pages (`serviceStockRows`) and the photographs
-  beside each "A Note from Ellie" (`note-{service}` in `stockPreview`).
+  Stock photographs (`stockPreview`, Pexels) fill slots without an approved photograph
+  on every build, the live site included (Ellie, 2026-12-20: "promote all stock images
+  to production"; they were preview-only before). The same applies to the photograph
+  rows on the seven service pages (`serviceStockRows`) and the photographs beside each
+  "A Note from Ellie" (`note-{service}`). Build with `STOCK_PHOTOS=0` to turn them off.
+  Never caption them or present anyone in them as Ellie or her clients.
 - Fonts are self-hosted from `src/fonts/` via `next/font/local`.
 
 ## Commands

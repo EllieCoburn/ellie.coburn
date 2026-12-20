@@ -294,3 +294,9 @@ signature with "San Diego, California". Notification labels aligned with the for
     - Your photograph with your child (the old Infancy & Childhood card) is no longer
       shown anywhere. The homepage gallery has seven entries (a row of four and a row of
       three).
+14. **Stock photographs on the live site (2026-12-20).** At your request every Pexels
+    stock photograph (gallery, service-page rows, the photographs beside each note)
+    now shows on production, not only on previews. Pexels' license allows commercial
+    use without credit. Nobody in them is named or presented as you or a client, but
+    visitors may assume the families pictured are clients; replace them with your own
+    photographs as they come.

@@ -417,7 +417,7 @@
   max-width: 40em;
 }
 
-/* Preview-only photograph row beneath the introduction (DESIGN.md §7.9). It continues
+/* Stock photograph row beneath the introduction (DESIGN.md §7.9). It continues
    the introduction, so it takes no hairline or extra interval above it. */
 .service > .section.service-intro[class]:has(+ .service-photos) {
   padding-bottom: var(--s-8);
