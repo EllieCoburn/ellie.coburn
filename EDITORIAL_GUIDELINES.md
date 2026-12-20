@@ -225,7 +225,9 @@ Arrangement links read "Inquire" with the arrangement's name for screen readers.
 ## 10. Approved biography (About section)
 
 Heading: **Ellie Coburn, M.Ed., PCD(DONA)** (set in the wordmark style). Ellie's own
-wording (revised 2026-12-19). Preserve it exactly; it is the one place on the site where
+wording (revised 2026-12-19; "private childcare" taken out of the sentence on what her
+practice offers, 2026-12-20, when she stopped offering childcare; it stays in her
+professional background, which she did provide). Preserve it exactly; it is the one place on the site where
 her personal motivation and history are stated.
 
 > I am a DONA International Certified Postpartum Doula, early childhood educator, and
@@ -258,8 +260,8 @@ her personal motivation and history are stated.
 > and continuity that is unique to private practice.
 >
 > My practice brings together my professional expertise and personal passion for
-> caregiving through postpartum support, private childcare, parent education,
-> consultation, and household management. I also provide practical assistance to
+> caregiving through postpartum support, parent education, consultation, and household
+> management. I also provide practical assistance to
 > families navigating significant life transitions, including serious illness and
 > bereavement.
 >

@@ -283,7 +283,10 @@ signature with "San Diego, California". Notification labels aligned with the for
     you help us find a nanny?". Please confirm:
     - Your **biography** still says "private childcare" twice (your exact wording,
       unchanged): "newborn and infant care, private childcare, household management"
-      and "postpartum support, private childcare, parent education". Change them?
+      and "postpartum support, private childcare, parent education". **Done
+      (2026-12-20):** removed from "My practice brings together…" only. It stays in
+      your professional background, since you did provide it ("i just dont now in
+      this season").
     - **Postpartum** still includes sibling care and adjustment support for older
       children during postpartum visits. Keep?
     - The word **"placement"**: the copy says you advise and the family hires; you don't
