@@ -1,0 +1,109 @@
+import "server-only";
+import { cookies, headers } from "next/headers";
+import { redirect, notFound } from "next/navigation";
+import { getDb } from "../db";
+import { canSeeBilling, canSeeCalendar, deleteSession, membershipsFor, resolveSession, type Access } from "./core";
+
+/**
+ * Cookies: the family session is scoped to /portal and the administrator session to
+ * /admin, so neither is ever sent to the other area (or to the public site). Both are
+ * httpOnly, SameSite=Lax and Secure in production. Server Actions add Next's own
+ * Origin check, which covers CSRF for every form in both areas.
+ */
+export const FAMILY_COOKIE = "ec_portal";
+export const ADMIN_COOKIE = "ec_admin";
+export const FAMILY_CHOICE_COOKIE = "ec_family";
+
+const secure = () => process.env.NODE_ENV === "production";
+
+export async function setSessionCookie(kind: "family" | "admin", token: string, expires: Date) {
+  (await cookies()).set(kind === "admin" ? ADMIN_COOKIE : FAMILY_COOKIE, token, {
+    httpOnly: true,
+    secure: secure(),
+    sameSite: "lax",
+    path: kind === "admin" ? "/admin" : "/portal",
+    expires,
+  });
+}
+
+export async function clearSession(kind: "family" | "admin") {
+  const jar = await cookies();
+  const name = kind === "admin" ? ADMIN_COOKIE : FAMILY_COOKIE;
+  const token = jar.get(name)?.value;
+  if (token) await deleteSession(getDb(), token);
+  jar.set(name, "", { httpOnly: true, secure: secure(), sameSite: "lax", path: kind === "admin" ? "/admin" : "/portal", maxAge: 0 });
+}
+
+export async function clientIp() {
+  const h = await headers();
+  return (h.get("x-forwarded-for") || "").split(",")[0].trim() || h.get("x-real-ip") || "unknown";
+}
+
+// ---------------------------------------------------------------------------
+// Family portal
+
+export interface PortalContext {
+  userId: string;
+  userName: string | null;
+  email: string;
+  familyId: string;
+  familyName: string;
+  memberId: string;
+  access: Access;
+  families: { familyId: string; familyName: string }[];
+}
+
+export async function getPortalContext(): Promise<PortalContext | null> {
+  const jar = await cookies();
+  const db = getDb();
+  const s = await resolveSession(db, jar.get(FAMILY_COOKIE)?.value);
+  if (!s) return null;
+  const memberships = await membershipsFor(db, s.user.id);
+  if (!memberships.length) return null;
+  const chosen = jar.get(FAMILY_CHOICE_COOKIE)?.value;
+  const m = memberships.find((x) => x.familyId === chosen) ?? memberships[0];
+  return {
+    userId: s.user.id,
+    userName: m.name || s.user.name,
+    email: s.user.email,
+    familyId: m.familyId,
+    familyName: m.familyName,
+    memberId: m.memberId,
+    access: m.access as Access,
+    families: memberships.map((x) => ({ familyId: x.familyId, familyName: x.familyName })),
+  };
+}
+
+/** Every portal page and action calls this. Missing access → 404, so nothing is revealed. */
+export async function requirePortal(need?: "calendar" | "billing"): Promise<PortalContext> {
+  const ctx = await getPortalContext();
+  if (!ctx) redirect("/portal/login");
+  if (need === "calendar" && !canSeeCalendar(ctx.access)) notFound();
+  if (need === "billing" && !canSeeBilling(ctx.access)) notFound();
+  return ctx;
+}
+
+// ---------------------------------------------------------------------------
+// Administration
+
+export interface AdminContext {
+  userId: string;
+  email: string;
+  name: string | null;
+  tokenHash: string;
+}
+
+export async function getAdminSession() {
+  const s = await resolveSession(getDb(), (await cookies()).get(ADMIN_COOKIE)?.value);
+  if (!s || s.user.role !== "admin") return null;
+  return s;
+}
+
+/** Every admin page, action and download calls this: a signed-in administrator who has passed MFA. */
+export async function requireAdmin(): Promise<AdminContext> {
+  const s = await getAdminSession();
+  if (!s) redirect("/admin/login");
+  if (!s.user.totpEnabledAt) redirect("/admin/mfa/setup");
+  if (!s.mfaVerified) redirect("/admin/mfa");
+  return { userId: s.user.id, email: s.user.email, name: s.user.name, tokenHash: s.tokenHash };
+}
