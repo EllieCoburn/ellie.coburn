@@ -9,6 +9,8 @@
  */
 import { spawnSync } from "node:child_process";
 
+// The live database may be connected under the name "LIVE" (LIVE_DATABASE_URL).
+if (!process.env.DATABASE_URL && process.env.LIVE_DATABASE_URL) process.env.DATABASE_URL = process.env.LIVE_DATABASE_URL;
 const env = process.env.VERCEL_ENV;
 const hasDb = Boolean(process.env.DATABASE_URL);
 const migrate = hasDb && (env === "preview" || (env === "production" && process.env.MIGRATE_ON_DEPLOY === "true"));

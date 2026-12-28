@@ -18,13 +18,22 @@ export function setDb(db: Db | null) {
   instance = db;
 }
 
+/**
+ * The connection string. DATABASE_URL, or LIVE_DATABASE_URL: the name Vercel gives it
+ * when the live Neon database is connected with the connection name "LIVE" (needed
+ * because the test database already uses DATABASE_URL in Preview).
+ */
+export function databaseUrl(env: NodeJS.ProcessEnv = process.env) {
+  return env.DATABASE_URL?.trim() || env.LIVE_DATABASE_URL?.trim() || "";
+}
+
 export function isDatabaseConfigured() {
-  return Boolean(instance || process.env.DATABASE_URL);
+  return Boolean(instance || databaseUrl());
 }
 
 export function getDb(): Db {
   if (instance) return instance;
-  const url = process.env.DATABASE_URL;
+  const url = databaseUrl();
   if (!url) throw new Error("DATABASE_URL is not configured");
   // Loaded lazily so the public site builds and runs without a database.
   // eslint-disable-next-line @typescript-eslint/no-require-imports
