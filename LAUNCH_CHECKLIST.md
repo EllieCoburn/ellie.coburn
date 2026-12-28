@@ -50,15 +50,19 @@ her go-ahead.
 
 ## 5. Inquiry email (needs authorization)
 
-1. Create a Resend account in Ellie's name (not Yalla's).
-2. Verify the sending domain in Resend (DNS records at the domain registrar).
-3. Set on the host, never in code:
-   - `RESEND_API_KEY`
-   - `INQUIRY_TO_EMAIL`: where inquiries arrive (Ellie's professional inbox)
-   - `INQUIRY_FROM_EMAIL`: an address on the verified domain, e.g. `Ellie Coburn <inquiries@domain>`
-   - `INQUIRY_SEND_ACKNOWLEDGMENT=true` to send families the confirmation email (optional)
-4. With Ellie's permission, send one real test inquiry and confirm it arrives, that
-   Reply goes to the family's address, and that the acknowledgment (if on) arrives.
+1. A Postmark account in Ellie's name for this practice (not Yalla's), with a server
+   using the default transactional stream ("outbound").
+2. Verify the sending domain in Postmark (DKIM and Return-Path DNS records at the
+   domain registrar).
+3. Set on the host, never in code (done in Vercel, 2026-12-28):
+   - `POSTMARK_SERVER_TOKEN`, `POSTMARK_FROM_EMAIL`, `POSTMARK_FROM_NAME`
+   - `POSTMARK_REPLY_TO`: Reply-To on the visitor's confirmation
+   - `CONTACT_FORM_TO_EMAIL`: where inquiries arrive (Ellie's professional inbox)
+   - optional `INQUIRY_SEND_ACKNOWLEDGMENT=false` to stop the visitor confirmation
+4. With Ellie's permission, send one real test inquiry from a Vercel deployment (local
+   development always uses Postmark's sandbox token and delivers nothing). Confirm the
+   notification arrives, Reply goes to the visitor's address, and the confirmation
+   arrives with Reply going to `POSTMARK_REPLY_TO`.
 
 Until step 3 is done, the form says honestly that online inquiries aren't connected yet
 and offers any published contact options. It never shows success without delivery.

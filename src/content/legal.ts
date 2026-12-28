@@ -1,6 +1,6 @@
 /**
  * Privacy and Terms copy. Written to match the site as built: an inquiry form that
- * emails Ellie through Resend, no accounts, no payments, no analytics, no cookies.
+ * emails Ellie through Postmark, no accounts, no payments, no analytics, no cookies.
  *
  * PROFESSIONAL REVIEW REQUIRED before launch (LAUNCH_CHECKLIST.md §4): have both pages
  * reviewed by a qualified professional, and update them if the hosting provider,
@@ -36,14 +36,14 @@ export const privacy = {
     {
       heading: "How Your Inquiry Reaches Me",
       paragraphs: [
-        "When you send the form, the website passes your answers to Resend, an email delivery service, which delivers them to my inbox as an email. If automatic confirmations are switched on, Resend also sends you a short acknowledgment that doesn't repeat what you wrote.",
-        "The website itself doesn't keep a copy of your inquiry. It briefly remembers a short, non-identifying fingerprint of each submission so that the same inquiry isn't sent twice, and the network address it came from so the form can't be flooded; both are forgotten within minutes.",
+        "When you send the form, the website passes your answers to Postmark, an email delivery service, which delivers them to my inbox as an email. Postmark also sends you a short confirmation that doesn't repeat what you wrote.",
+        "The website itself doesn't keep a copy of your inquiry. It briefly remembers a short, non-identifying fingerprint of each submission so that the same inquiry isn't sent twice, and the network address it came from so the form can't be flooded; both are forgotten within minutes. It also remembers the email address for up to a day, so the form can't be used to send many confirmations to one person.",
       ],
     },
     {
       heading: "Service Providers",
       paragraphs: [
-        "Resend (email delivery) and the company that hosts this website process information on my behalf only to deliver the site and your inquiry.",
+        "Postmark (email delivery) and the company that hosts this website process information on my behalf only to deliver the site and your inquiry.",
       ],
     },
     {

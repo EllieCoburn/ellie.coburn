@@ -34,7 +34,21 @@ export function remember(fingerprint: string, now = Date.now()) {
   if (recent.size > 5000) recent.clear();
 }
 
+const inFlight = new Set<string>();
+
+/** Marks a submission as being sent. False if the same one is already in flight. */
+export function claim(fingerprint: string) {
+  if (inFlight.has(fingerprint)) return false;
+  inFlight.add(fingerprint);
+  return true;
+}
+
+export function release(fingerprint: string) {
+  inFlight.delete(fingerprint);
+}
+
 export function resetLimits() {
   hits.clear();
   recent.clear();
+  inFlight.clear();
 }

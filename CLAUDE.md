@@ -148,7 +148,9 @@ explicit authorization. That includes setting `EMAIL_DELIVERY=live`, using live 
 - `src/content/*.ts`: all editable content and configuration (see CONTENT_GUIDE.md).
 - `src/components/*`: presentational components named after DESIGN.md patterns.
 - `src/lib/*`: availability, inquiry schema/validation, email templates, rate limiting.
-- `src/app/api/inquiry/route.ts`: the inquiry form. Resend via `fetch`, no SDK.
+- `src/app/api/inquiry/route.ts`: the inquiry form. Email for the form and the portal goes
+  through Postmark's official SDK (`src/lib/postmark.ts`, message stream `outbound`);
+  outside a production build it uses Postmark's sandbox token, so nothing is delivered.
 - **Family Portal and administration** (2026-12-20; setup and operations in
   [PORTAL.md](PORTAL.md)): `src/app/portal/*` (families), `src/app/admin/*` (Ellie,
   with authenticator MFA), `src/app/api/stripe/webhook` and `src/app/api/cron/reminders`.

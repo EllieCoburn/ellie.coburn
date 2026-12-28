@@ -9,7 +9,7 @@ import {
   validateInquiry,
 } from "@/lib/inquiry";
 import { acknowledgmentEmail, getEmailConfig, notificationEmail, sendEmail } from "@/lib/email";
-import { rateLimit, remember, seenRecently } from "@/lib/rate-limit";
+import { claim, rateLimit, release, remember, seenRecently } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -23,8 +23,9 @@ function reply(status: number, code: Code, extra: Record<string, unknown> = {}) 
 }
 
 /**
- * Receives an inquiry, validates it, and emails it to Ellie.
- * Success is returned ONLY after the email provider accepts the notification.
+ * Receives an inquiry, validates it, and emails it to Ellie through Postmark, then sends
+ * the visitor a short confirmation.
+ * Success is returned ONLY after Postmark accepts the notification to Ellie.
  * Submitted content is never logged.
  */
 export async function POST(request: Request) {
@@ -71,21 +72,30 @@ export async function POST(request: Request) {
   const config = getEmailConfig();
   if (!config) return reply(503, "unconfigured");
 
-  const notification = notificationEmail(input);
+  // One address can't be used to send many confirmations (protects people whose
+  // address someone else types in).
+  const email = input.text.email!;
+  const perAddress = rateLimit(`inquiry-email:${email.toLowerCase()}`, 3, 24 * 60 * 60 * 1000);
+  if (!perAddress.ok) return reply(429, "rate_limited", { retryAfter: perAddress.retryAfter });
+
+  // The same inquiry arriving twice at once (a double click, a retry) is sent once.
+  if (!claim(fingerprint)) return reply(429, "rate_limited", { retryAfter: 10 });
 
   try {
-    await sendEmail(config, { to: config.to, replyTo: input.text.email, ...notification });
+    await sendEmail(config, { to: config.to, replyTo: email, tag: "inquiry", ...notificationEmail(input) });
   } catch {
     // Log the fact of failure only, never the family's details.
+    release(fingerprint);
     console.error("[inquiry] delivery failed");
     return reply(502, "delivery_failed");
   }
 
   remember(fingerprint);
+  release(fingerprint);
 
-  if (config.sendAcknowledgment && input.text.email) {
+  if (config.sendAcknowledgment) {
     try {
-      await sendEmail(config, { to: input.text.email, ...acknowledgmentEmail(input.text.firstName || "") });
+      await sendEmail(config, { to: email, replyTo: config.replyTo, tag: "inquiry-confirmation", ...acknowledgmentEmail(input.text.firstName || "") });
     } catch {
       // The inquiry itself was delivered; a failed acknowledgment doesn't change that.
       console.error("[inquiry] acknowledgment failed");

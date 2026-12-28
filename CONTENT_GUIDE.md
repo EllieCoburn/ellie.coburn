@@ -170,7 +170,7 @@ Titles and descriptions for non-service pages (service pages use `seo` in
 
 ## Privacy and Terms (`legal.ts`)
 
-Written to match the site as built (Resend email delivery, no analytics, no cookies).
+Written to match the site as built (Postmark email delivery, no analytics, no cookies).
 Have both reviewed professionally before launch (LAUNCH_CHECKLIST.md §4), and update them
 whenever the infrastructure changes.
 

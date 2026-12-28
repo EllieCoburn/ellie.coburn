@@ -2,9 +2,12 @@ import "server-only";
 import { and, eq, sql } from "drizzle-orm";
 import type { DbOrTx } from "../db";
 import { emailDeliveries } from "../db/schema";
+import { postmarkSender, sendViaPostmark } from "@/lib/postmark";
 
 /**
- * Transactional email for the portal, through Resend's HTTP API (as the inquiry form).
+ * Transactional email for the portal, through Postmark (as the inquiry form; see
+ * src/lib/postmark.ts). Outside a production build Postmark's sandbox token is used, so
+ * nothing is delivered even in live mode.
  *
  * Delivery mode (EMAIL_DELIVERY):
  * - "log" (default): nothing leaves the server. The delivery is recorded as suppressed;
@@ -69,32 +72,25 @@ export async function sendEmail(db: DbOrTx, msg: OutgoingEmail, env = process.en
     return { status: "suppressed" };
   }
 
-  const apiKey = env.RESEND_API_KEY?.trim();
-  const from = (env.PORTAL_FROM_EMAIL || env.INQUIRY_FROM_EMAIL || "").trim();
+  const sender = postmarkSender(env, env.PORTAL_FROM_EMAIL);
   const recipient = mode === "redirect" ? env.EMAIL_REDIRECT_TO?.trim() : to;
-  if (!apiKey || !from || !recipient) {
+  if (!sender || !recipient) {
     await markFailed(db, deliveryId, "Email is not configured");
     return { status: "failed", error: "Email is not configured" };
   }
 
   try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json", "Idempotency-Key": msg.dedupeKey.slice(0, 256) },
-      body: JSON.stringify({
-        from: `Ellie Coburn <${from.replace(/^.*<|>.*$/g, "")}>`,
-        to: [recipient],
-        reply_to: env.PORTAL_REPLY_TO || undefined,
-        subject: mode === "redirect" ? `[to ${to}] ${msg.subject}` : msg.subject,
-        html: msg.html,
-        text: msg.text,
-      }),
+    const messageId = await sendViaPostmark(sender, {
+      to: recipient,
+      replyTo: env.PORTAL_REPLY_TO?.trim() || sender.replyTo,
+      subject: mode === "redirect" ? `[to ${to}] ${msg.subject}` : msg.subject,
+      html: msg.html,
+      text: msg.text,
+      tag: msg.template,
     });
-    if (!res.ok) throw new Error(`Provider responded ${res.status}`);
-    const body = (await res.json().catch(() => ({}))) as { id?: string };
     await db
       .update(emailDeliveries)
-      .set({ status: "sent", providerId: body.id ?? null, sentAt: new Date(), attempts: sql`${emailDeliveries.attempts} + 1`, lastError: null })
+      .set({ status: "sent", providerId: messageId, sentAt: new Date(), attempts: sql`${emailDeliveries.attempts} + 1`, lastError: null })
       .where(eq(emailDeliveries.id, deliveryId));
     return { status: "sent" };
   } catch (e) {

@@ -71,8 +71,11 @@ Screenshots go to `qa/screens/` (ignored by git).
 - `src/lib/`: availability (America/Los_Angeles), inquiry validation shared by browser and
   server, email templates, rate limiting, structured data.
 - `src/app/api/inquiry/route.ts`: validates, rate-limits, filters spam (hidden field and
-  minimum fill time), drops duplicates and sends through Resend's HTTP API. It reports
-  success only after Resend accepts the email, and never logs what families submit.
+  minimum fill time), drops duplicates and sends through Postmark's official SDK: a notification to Ellie
+  (Reply-To the visitor) and a confirmation to the visitor (Reply-To `POSTMARK_REPLY_TO`).
+  It reports success only after Postmark accepts the notification, and never logs what
+  families submit. Outside a production build it uses Postmark's sandbox token, so
+  nothing is delivered.
 - `src/styles/`: `tokens.css` mirrors DESIGN.md; then base, chrome, home, service,
   investment and form styles.
 - Font: Instrument Sans (SIL OFL 1.1, provisional until Ellie chooses a replacement),
@@ -83,10 +86,12 @@ Screenshots go to `qa/screens/` (ignored by git).
 | Variable | Purpose |
 |---|---|
 | `NEXT_PUBLIC_SITE_URL` | Public URL, used for canonical links, sitemap and social previews |
-| `RESEND_API_KEY` | Resend API key (server only) |
-| `INQUIRY_TO_EMAIL` | Where inquiries are delivered |
-| `INQUIRY_FROM_EMAIL` | Sender address on a Resend-verified domain |
-| `INQUIRY_SEND_ACKNOWLEDGMENT` | `true` to email families a short confirmation |
+| `POSTMARK_SERVER_TOKEN` | Postmark server API token (server only) |
+| `POSTMARK_FROM_EMAIL` | Sender address on a domain verified in Postmark |
+| `POSTMARK_FROM_NAME` | Sender name, e.g. `Ellie Coburn` |
+| `POSTMARK_REPLY_TO` | Reply-To on the visitor's confirmation (Ellie's inbox) |
+| `CONTACT_FORM_TO_EMAIL` | Where inquiries are delivered |
+| `INQUIRY_SEND_ACKNOWLEDGMENT` | `false` to stop the visitor confirmation (on by default) |
 
 ## Independence
 

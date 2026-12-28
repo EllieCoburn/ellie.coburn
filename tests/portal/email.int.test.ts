@@ -4,27 +4,37 @@ import * as s from "@/server/db/schema";
 import type { Db } from "@/server/db";
 import { freshDb } from "./harness";
 import { sendEmail, type OutgoingEmail } from "@/server/email/deliver";
+import { setPostmarkClientFactory, SANDBOX_TOKEN } from "@/lib/postmark";
 
 let db: Db;
 const msg: OutgoingEmail = { dedupeKey: "invoice:test:a@example.test", template: "invoice", to: "a@example.test", subject: "Invoice", html: "<p>Hi</p>", text: "Hi" };
 const LOG = { NODE_ENV: "test", EMAIL_DELIVERY: "log" } as NodeJS.ProcessEnv;
-const LIVE = { NODE_ENV: "test", EMAIL_DELIVERY: "live", RESEND_API_KEY: "test-key", PORTAL_FROM_EMAIL: "portal@example.test" } as NodeJS.ProcessEnv;
+const LIVE = { NODE_ENV: "test", EMAIL_DELIVERY: "live", POSTMARK_SERVER_TOKEN: "real-token", PORTAL_FROM_EMAIL: "portal@example.test" } as NodeJS.ProcessEnv;
 
 beforeEach(async () => {
   db = await freshDb();
 });
+let sent: { token: string; msg: Record<string, unknown> }[] = [];
+beforeEach(() => {
+  sent = [];
+  setPostmarkClientFactory((token) => ({
+    sendEmail: async (m: Record<string, unknown>) => {
+      sent.push({ token, msg: m });
+      return { ErrorCode: 0, MessageID: "pm_1", Message: "OK", SubmittedAt: "", To: String(m.To) };
+    },
+  }) as never);
+});
 afterEach(() => {
   vi.unstubAllGlobals();
+  setPostmarkClientFactory(null);
 });
 
 describe("email delivery modes", () => {
   it("records a log-mode message without sending, and never as sent", async () => {
-    const fetchMock = vi.fn();
-    vi.stubGlobal("fetch", fetchMock);
     vi.spyOn(console, "info").mockImplementation(() => undefined);
     expect((await sendEmail(db, msg, LOG)).status).toBe("suppressed");
     expect((await sendEmail(db, msg, LOG)).status).toBe("duplicate");
-    expect(fetchMock).not.toHaveBeenCalled();
+    expect(sent).toHaveLength(0);
     const [row] = await db.select().from(s.emailDeliveries).where(eq(s.emailDeliveries.dedupeKey, msg.dedupeKey));
     expect(row.status).toBe("suppressed");
     expect(row.sentAt).toBeNull();
@@ -33,10 +43,13 @@ describe("email delivery modes", () => {
   it("sends a message once email is live, even if it was recorded in log mode, and only once", async () => {
     vi.spyOn(console, "info").mockImplementation(() => undefined);
     await sendEmail(db, msg, LOG);
-    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ id: "re_1" }), { status: 200 }));
-    vi.stubGlobal("fetch", fetchMock);
     expect((await sendEmail(db, msg, LIVE)).status).toBe("sent");
     expect((await sendEmail(db, msg, LIVE)).status).toBe("duplicate");
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(sent).toHaveLength(1);
+    // Outside a production build, Postmark's sandbox token is used: nothing is delivered.
+    expect(sent[0].token).toBe(SANDBOX_TOKEN);
+    expect(sent[0].msg.MessageStream).toBe("outbound");
+    const [row] = await db.select().from(s.emailDeliveries).where(eq(s.emailDeliveries.dedupeKey, msg.dedupeKey));
+    expect(row.providerId).toBe("pm_1");
   });
 });

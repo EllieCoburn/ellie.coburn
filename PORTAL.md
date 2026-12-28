@@ -97,9 +97,10 @@ Internal guide to the private Family Portal (`/portal`) and Ellie's administrati
 6. **Invoice details:** Admin → Settings: business name, email, phone, address lines
    (a city and state is enough), prefix (`EC`), payment instructions. Ellie decides
    whether to list Zelle or check details there.
-7. **Sending email:** in Ellie's Resend account, verify the sending domain; set
-   `RESEND_API_KEY`, `PORTAL_FROM_EMAIL` (for example `Ellie Coburn
-   <portal@yourdomain>`) and `PORTAL_REPLY_TO`.
+7. **Sending email:** portal mail uses the same Postmark server as the inquiry form
+   (`POSTMARK_SERVER_TOKEN`, `POSTMARK_FROM_EMAIL`, `POSTMARK_FROM_NAME`,
+   `POSTMARK_REPLY_TO`). Optional: `PORTAL_FROM_EMAIL` (another address on the verified
+   domain) and `PORTAL_REPLY_TO`.
 8. **Test email:** on Preview, set `EMAIL_DELIVERY=redirect` and `EMAIL_REDIRECT_TO` to
    Ellie's own address; invite a test household and check every message.
 9. **Stripe account:** Ellie's own, for this practice's legal entity and bank account.
@@ -162,7 +163,7 @@ by access and PDFs. Stripe is replaced by a fake in tests; no test calls Stripe.
 
 ## Known limits
 
-- No real Stripe, Resend or production database has been connected: payments, email
+- No real Stripe, Postmark or production database has been connected: payments, email
   delivery and the webhook have been tested only with fakes and log mode.
 - Reminders run once a day (Vercel's free plan allows no more).
 - Families can't reschedule in the portal (by design); they contact Ellie.

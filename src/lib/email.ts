@@ -1,5 +1,6 @@
 import "server-only";
 import { site } from "@/content/site";
+import { bareAddress, headerSafe, postmarkSender, sendViaPostmark, type PostmarkMessage, type PostmarkSender } from "./postmark";
 import {
   CHOICE_LABELS,
   CONSULT_FORMAT_LABELS,
@@ -12,30 +13,49 @@ import {
 } from "./inquiry";
 
 /**
- * Email templates and delivery through Resend's HTTP API (no SDK dependency).
- * Configuration comes from environment variables; see .env.example.
+ * Inquiry email templates and configuration. Delivery is through Postmark
+ * (`./postmark.ts`); configuration comes from environment variables (see .env.example).
  */
 
 export interface EmailConfig {
-  apiKey: string;
+  sender: PostmarkSender;
+  /** Ellie's inbox for new inquiries (CONTACT_FORM_TO_EMAIL). */
   to: string;
-  from: string;
+  /** Reply-To for the visitor's confirmation (POSTMARK_REPLY_TO). */
+  replyTo?: string;
   sendAcknowledgment: boolean;
 }
 
 export function getEmailConfig(env: NodeJS.ProcessEnv = process.env): EmailConfig | null {
-  const apiKey = env.RESEND_API_KEY?.trim();
-  const to = env.INQUIRY_TO_EMAIL?.trim();
-  const from = env.INQUIRY_FROM_EMAIL?.trim();
-  if (!apiKey || !to || !from) return null;
-  return { apiKey, to, from, sendAcknowledgment: env.INQUIRY_SEND_ACKNOWLEDGMENT === "true" };
+  const sender = postmarkSender(env);
+  const to = bareAddress(env.CONTACT_FORM_TO_EMAIL?.trim() || "");
+  if (!sender || !to.includes("@")) return null;
+  return {
+    sender,
+    to,
+    replyTo: sender.replyTo,
+    // On unless explicitly turned off.
+    sendAcknowledgment: env.INQUIRY_SEND_ACKNOWLEDGMENT !== "false",
+  };
 }
 
 const escapeHtml = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
-/** Strip characters that could break an email header. */
-const headerSafe = (s: string) => s.replace(/[\r\n]+/g, " ").slice(0, 120);
+/** The site's identity in email: soft white page, graphite text, the serif wordmark. */
+const SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
+function shell(inner: string, width = 560) {
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head>
+<body style="margin:0;padding:0;background:#FCFCFA;color:#292A28">
+<div style="max-width:${width}px;margin:0 auto;padding:40px 24px;font-family:${SANS};font-size:16px;line-height:1.6;color:#292A28">
+<p style="margin:0 0 32px;font-family:Newsreader,Georgia,'Times New Roman',serif;font-size:26px;letter-spacing:-0.01em;color:#292A28">Ellie Coburn</p>
+${inner}
+<p style="margin:40px 0 0;padding-top:16px;border-top:1px solid #DAD9D3;font-size:13px;color:#5F615B">Ellie Coburn · ${escapeHtml(site.descriptor)} · ${escapeHtml(site.city)}</p>
+</div></body></html>`;
+}
+
+const received = (now: Date) =>
+  new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", dateStyle: "long", timeStyle: "short" }).format(now);
 
 type Row = [label: string, value: string | undefined];
 interface Section { title: string; rows: Row[] }
@@ -50,7 +70,7 @@ export function buildSections(input: InquiryInput): Section[] {
   const has = (s: string) => input.services.includes(s as never);
   const sections: Section[] = [
     {
-      title: "Contact information",
+      title: "Contact Information",
       rows: [
         ["Name", [t("firstName"), t("lastName")].filter(Boolean).join(" ")],
         ["Email", t("email")],
@@ -60,7 +80,7 @@ export function buildSections(input: InquiryInput): Section[] {
       ],
     },
     {
-      title: "Requested services",
+      title: "Requested Services",
       rows: [
         ["Services", input.services.map((s) => CHOICE_LABELS[s]).join(", ")],
       ],
@@ -128,10 +148,10 @@ export function buildSections(input: InquiryInput): Section[] {
       ["End-of-life support: time to connect", t("elConnect")],
       ["End-of-life support: notes", t("elMessage")],
     );
-  sections.push({ title: "Service-specific details", rows: details });
+  sections.push({ title: "Service-Specific Details", rows: details });
 
   sections.push({
-    title: "Additional information",
+    title: "Additional Information",
     rows: [
       ["Additional information", t("message")],
       ["How they heard about Ellie", t("heardAbout")],
@@ -148,31 +168,36 @@ export function buildSections(input: InquiryInput): Section[] {
  * body, so nothing sensitive (an end-of-life inquiry, for example) shows in an inbox
  * list or a phone notification.
  */
-export function notificationEmail(input: InquiryInput) {
+export function notificationEmail(input: InquiryInput, now = new Date()) {
   const first = input.text.firstName || "Someone";
-  const subject = headerSafe(`New website inquiry from ${first}`);
+  const full = [input.text.firstName, input.text.lastName].filter(Boolean).join(" ") || first;
+  const subject = headerSafe(`New website inquiry from ${first}`, 120);
   const sections = buildSections(input);
+  const when = received(now);
 
-  const text = sections
-    .map((s) => `${s.title.toUpperCase()}\n${s.rows.map(([l, v]) => `${l}: ${v}`).join("\n")}`)
-    .join("\n\n");
+  const text = [
+    `New inquiry from ${full}`,
+    `Received ${when} (Pacific)`,
+    ...sections.map((s) => `${s.title.toUpperCase()}\n${s.rows.map(([l, v]) => `${l}: ${v}`).join("\n")}`),
+    `Reply to this email to respond directly to ${first}.`,
+  ].join("\n\n");
 
-  const html = `<!doctype html><html><body style="margin:0;background:#FCFCFA;font-family:Arial,Helvetica,sans-serif;color:#292A28">
-<div style="max-width:600px;margin:0 auto;padding:40px 28px">
-<p style="font:400 13px/1.4 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5F615B;margin:0 0 8px">New inquiry</p>
-<h1 style="font-weight:400;font-size:30px;line-height:1.15;margin:0 0 28px">${escapeHtml(first)}</h1>
+  const html = shell(
+    `<h1 style="margin:0 0 6px;font-size:26px;line-height:1.2;font-weight:560">New Inquiry from ${escapeHtml(full)}</h1>
+<p style="margin:0 0 8px;font-size:14px;color:#5F615B">Received ${escapeHtml(when)} (Pacific)</p>
 ${sections
   .map(
-    (s) => `<h2 style="font:600 13px/1.4 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5F615B;margin:28px 0 8px;border-top:1px solid #DAD9D3;padding-top:16px">${escapeHtml(s.title)}</h2>
-<table role="presentation" style="width:100%;border-collapse:collapse;font:400 15px/1.5 Arial,sans-serif">${s.rows
+    (s) => `<h2 style="margin:28px 0 8px;padding-top:16px;border-top:1px solid #DAD9D3;font-size:17px;line-height:1.3;font-weight:600">${escapeHtml(s.title)}</h2>
+<table role="presentation" style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.5">${s.rows
       .map(
-        ([l, v]) => `<tr><td style="vertical-align:top;padding:4px 16px 4px 0;color:#5F615B;width:38%">${escapeHtml(l)}</td><td style="vertical-align:top;padding:4px 0;white-space:pre-wrap">${escapeHtml(v!)}</td></tr>`,
+        ([l, v]) => `<tr><td style="vertical-align:top;padding:4px 16px 4px 0;color:#5F615B;width:38%">${escapeHtml(l)}</td><td style="vertical-align:top;padding:4px 0;white-space:pre-wrap;word-break:break-word">${escapeHtml(v!)}</td></tr>`,
       )
       .join("")}</table>`,
   )
   .join("\n")}
-<p style="font:400 13px/1.5 Arial,sans-serif;color:#5F615B;margin-top:32px">Reply to this email to respond directly to ${escapeHtml(first)}.</p>
-</div></body></html>`;
+<p style="margin:32px 0 0;font-size:15px">Reply to this email to respond directly to ${escapeHtml(first)}.</p>`,
+    640,
+  );
 
   return { subject, text, html };
 }
@@ -183,7 +208,7 @@ ${sections
  * Never repeats what the family submitted or names the service.
  */
 export function acknowledgmentEmail(firstName: string) {
-  const name = headerSafe(firstName || "there");
+  const name = headerSafe(firstName || "there", 80);
   const subject = "Your inquiry with Ellie Coburn";
   const paragraphs = [
     `Hi ${name},`,
@@ -191,35 +216,17 @@ export function acknowledgmentEmail(firstName: string) {
     "I appreciate you taking the time to contact me.",
   ];
   const signoff = ["Warmly,", site.signature, site.descriptor];
-  const text = [...paragraphs, signoff.join("\n")].join("\n\n");
-  const html = `<!doctype html><html><body style="margin:0;background:#FCFCFA;color:#292A28">
-<div style="max-width:560px;margin:0 auto;padding:44px 28px;font:400 16px/1.6 Arial,Helvetica,sans-serif">
-${paragraphs.map((p) => `<p style="margin:0 0 18px">${escapeHtml(p)}</p>`).join("\n")}
+  const note = "Sending an inquiry doesn't reserve a date or create any obligation.";
+  const text = [...paragraphs, signoff.join("\n"), note].join("\n\n");
+  const html = shell(`${paragraphs.map((p) => `<p style="margin:0 0 18px">${escapeHtml(p)}</p>`).join("\n")}
 <p style="margin:28px 0 0">Warmly,<br>${escapeHtml(site.signature)}<br><span style="color:#5F615B">${escapeHtml(site.descriptor)}</span></p>
-<p style="margin:32px 0 0;font-size:13px;line-height:1.5;color:#5F615B">Sending an inquiry doesn't reserve a date or create any obligation.</p>
-</div></body></html>`;
+<p style="margin:32px 0 0;font-size:13px;line-height:1.5;color:#5F615B">${escapeHtml(note)}</p>`);
   return { subject, text, html };
 }
 
-export class DeliveryError extends Error {}
+export { DeliveryError } from "./postmark";
 
-export async function sendEmail(
-  config: EmailConfig,
-  message: { to: string; subject: string; text: string; html: string; replyTo?: string },
-  fetchImpl: typeof fetch = fetch,
-) {
-  const res = await fetchImpl("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${config.apiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from: config.from,
-      to: [message.to],
-      subject: message.subject,
-      text: message.text,
-      html: message.html,
-      ...(message.replyTo ? { reply_to: message.replyTo } : {}),
-    }),
-    signal: AbortSignal.timeout(10_000),
-  });
-  if (!res.ok) throw new DeliveryError(`Email provider responded ${res.status}`);
+/** Sends one inquiry email through Postmark. Resolves only once Postmark accepts it. */
+export async function sendEmail(config: EmailConfig, message: PostmarkMessage) {
+  return sendViaPostmark(config.sender, message);
 }
