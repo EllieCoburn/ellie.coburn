@@ -15,18 +15,25 @@ export async function requestAdminLink(form: FormData) {
   if (!isDatabaseConfigured()) redirect("/admin/login?error=unavailable");
   const email = normalizeEmail(String(form.get("email") ?? ""));
   if (!isEmail(email)) redirect("/admin/login?error=email");
-  const db = getDb();
-  const okIp = await hitLimit(db, `admin-login:ip:${sha256(await clientIp())}`, 10, 15 * 60);
-  const okEmail = await hitLimit(db, `admin-login:email:${sha256(email)}`, 3, 15 * 60);
-  if (okIp && okEmail) {
-    if (await bootstrapAdmin(db, email)) await audit(db, { actor: null, action: "admin_bootstrap", entity: "user", entityId: null });
-    const t = await createLoginToken(db, email, "admin");
-    if (t) {
-      const url = portalUrl(`/admin/verify?token=${encodeURIComponent(t.token)}`);
-      await sendEmail(db, { dedupeKey: `admin-login:${sha256(t.token)}`, template: "admin_login", to: email, ...loginEmail({ name: t.user.name, url, admin: true }), devLink: url });
+  let failed = false;
+  try {
+    const db = getDb();
+    const okIp = await hitLimit(db, `admin-login:ip:${sha256(await clientIp())}`, 10, 15 * 60);
+    const okEmail = await hitLimit(db, `admin-login:email:${sha256(email)}`, 3, 15 * 60);
+    if (okIp && okEmail) {
+      if (await bootstrapAdmin(db, email)) await audit(db, { actor: null, action: "admin_bootstrap", entity: "user", entityId: null });
+      const t = await createLoginToken(db, email, "admin");
+      if (t) {
+        const url = portalUrl(`/admin/verify?token=${encodeURIComponent(t.token)}`);
+        await sendEmail(db, { dedupeKey: `admin-login:${sha256(t.token)}`, template: "admin_login", to: email, ...loginEmail({ name: t.user.name, url, admin: true }), devLink: url });
+      }
     }
+  } catch (e) {
+    // The error's code only: never the address or connection details.
+    console.error("[admin] sign-in link request failed:", (e as { cause?: { code?: string }; code?: string }).cause?.code ?? (e as { code?: string }).code ?? (e as Error).name);
+    failed = true;
   }
-  redirect("/admin/login?sent=1");
+  redirect(failed ? "/admin/login?error=unavailable" : "/admin/login?sent=1");
 }
 
 export async function verifyAdminLink(form: FormData) {

@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Sign In" };
 const ERRORS: Record<string, string> = {
   email: "Enter your email address.",
   expired: "That sign-in link has expired or was already used. Request a new one.",
-  unavailable: "The database isn't configured yet.",
+  unavailable: "Sign-in isn't available right now. Please try again in a few minutes.",
 };
 
 export default async function AdminLogin({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {

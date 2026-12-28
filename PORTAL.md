@@ -87,7 +87,8 @@ Internal guide to the private Family Portal (`/portal`) and Ellie's administrati
 2. **Secrets on Vercel** (Project → Settings → Environment Variables), for Production
    and Preview separately; see `.env.example`: `DATABASE_URL`, `AUTH_SECRET`
    (`openssl rand -base64 48`), `PORTAL_URL`, `EMAIL_DELIVERY=log`.
-3. **Migrate:** automatic. Vercel's build (`scripts/vercel-build.mjs`) applies
+3. **Migrate:** automatic. The server applies pending migrations when it starts
+   (`src/instrumentation.ts`), and Vercel's build (`scripts/vercel-build.mjs`) applies
    migrations on every Preview deployment that has `DATABASE_URL`, and on Production
    only when Ellie sets `MIGRATE_ON_DEPLOY=true` there. From a computer instead:
    `DATABASE_URL=… npm run db:migrate`.
