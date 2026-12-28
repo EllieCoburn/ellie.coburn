@@ -52,6 +52,9 @@ her go-ahead.
 
 1. A Postmark account in Ellie's name for this practice (not Yalla's), with a server
    using the default transactional stream ("outbound").
+   **Open (2026-12-28):** the Postmark account behind the token now set in Vercel is
+   also used by Yalla. Replace `POSTMARK_SERVER_TOKEN` (and the sender variables if
+   they change) with a token from a separate account before any real inquiry is sent.
 2. Verify the sending domain in Postmark (DKIM and Return-Path DNS records at the
    domain registrar).
 3. Set on the host, never in code (done in Vercel, 2026-12-28):
