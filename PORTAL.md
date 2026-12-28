@@ -20,7 +20,7 @@ Internal guide to the private Family Portal (`/portal`) and Ellie's administrati
   preferences are set by Ellie on the family's profile.
 - Each adult has Full, Calendar-only or Billing-only access.
 
-**Ellie** (`/admin`, sign-in link plus a code from an authenticator app):
+**Ellie** (`/admin`, emailed sign-in link; a code from an authenticator app too only with `ADMIN_MFA=required`, off at her request 2026-12-28):
 - Overview with what needs attention.
 - Families: profile, services and rates, calendar, invoices, payments and credit,
   private notes, and access (invite, resend, revoke, archive).
@@ -96,8 +96,8 @@ Internal guide to the private Family Portal (`/portal`) and Ellie's administrati
    and ask for a sign-in link at /admin/login with that address. While no administrator
    exists, that address becomes one; afterwards the variable does nothing. (From a
    computer instead: `npm run admin:create -- <her email> "Ellie Coburn"`.) Open the
-   link on her iPhone, add the verification code to Passwords (or an authenticator
-   app), and save the recovery codes in her password manager.
+   link and she's in. (With `ADMIN_MFA=required`, she also adds a verification code
+   to Passwords and saves the recovery codes.)
 5. **Services:** Admin → Services → "Add My Services and Approved Rates". Check each
    rate and minimum.
 6. **Invoice details:** Admin → Settings: business name, email, phone, address lines

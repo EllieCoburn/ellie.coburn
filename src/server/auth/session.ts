@@ -102,10 +102,18 @@ export async function getAdminSession() {
   return s;
 }
 
+/**
+ * Two-step verification for the administrator is off unless ADMIN_MFA=required
+ * (Ellie, 2026-12-28: "remove MFA"). Sign-in is then by the emailed link alone.
+ */
+export function adminMfaRequired(env: NodeJS.ProcessEnv = process.env) {
+  return /^\s*required\s*$/i.test(env.ADMIN_MFA ?? "");
+}
+
 /** For file downloads: the administrator, or null (the route answers 404 rather than redirecting). */
 export async function adminOrNull(): Promise<AdminContext | null> {
   const s = await getAdminSession();
-  if (!s || !s.user.totpEnabledAt || !s.mfaVerified) return null;
+  if (!s || (adminMfaRequired() && (!s.user.totpEnabledAt || !s.mfaVerified))) return null;
   return { userId: s.user.id, email: s.user.email, name: s.user.name, tokenHash: s.tokenHash };
 }
 
@@ -113,7 +121,9 @@ export async function adminOrNull(): Promise<AdminContext | null> {
 export async function requireAdmin(): Promise<AdminContext> {
   const s = await getAdminSession();
   if (!s) redirect("/admin/login");
-  if (!s.user.totpEnabledAt) redirect("/admin/mfa/setup");
-  if (!s.mfaVerified) redirect("/admin/mfa");
+  if (adminMfaRequired()) {
+    if (!s.user.totpEnabledAt) redirect("/admin/mfa/setup");
+    if (!s.mfaVerified) redirect("/admin/mfa");
+  }
   return { userId: s.user.id, email: s.user.email, name: s.user.name, tokenHash: s.tokenHash };
 }

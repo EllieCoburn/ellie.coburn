@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { getDb, isDatabaseConfigured } from "@/server/db";
 import { beginTotpEnrollment, bootstrapAdmin, confirmTotpEnrollment, consumeLoginToken, createLoginToken, createSession, isEmail, normalizeEmail, verifyMfa } from "@/server/auth/core";
-import { clearSession, clientIp, getAdminSession, setSessionCookie } from "@/server/auth/session";
+import { adminMfaRequired, clearSession, clientIp, getAdminSession, setSessionCookie } from "@/server/auth/session";
 import { sha256 } from "@/server/auth/crypto";
 import { hitLimit } from "@/server/rate-limit";
 import { sendEmail } from "@/server/email/deliver";
@@ -23,7 +23,7 @@ export async function requestAdminLink(form: FormData) {
     if (attempt > 0) await ensureSchema(process.env, { force: true });
     const db = getDb();
     const okIp = await hitLimit(db, `admin-login:ip:${sha256(await clientIp())}`, 10, 15 * 60);
-    const okEmail = await hitLimit(db, `admin-login:email:${sha256(email)}`, 3, 15 * 60);
+    const okEmail = await hitLimit(db, `admin-login:email:${sha256(email)}`, 5, 15 * 60);
     limited = !(okIp && okEmail);
     if (okIp && okEmail) {
       if (await bootstrapAdmin(db, email)) await audit(db, { actor: null, action: "admin_bootstrap", entity: "user", entityId: null });
@@ -53,6 +53,7 @@ export async function verifyAdminLink(form: FormData) {
   const s = await createSession(db, r.user.id, "admin");
   await setSessionCookie("admin", s.token, s.expiresAt);
   await audit(db, { actor: r.user.id, action: "admin_sign_in", entity: "user", entityId: r.user.id });
+  if (!adminMfaRequired()) redirect("/admin");
   redirect(r.user.totpEnabledAt ? "/admin/mfa" : "/admin/mfa/setup");
 }
 

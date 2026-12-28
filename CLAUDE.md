@@ -156,8 +156,9 @@ explicit authorization. That includes setting `EMAIL_DELIVERY=live`, using live 
   through Postmark's official SDK (`src/lib/postmark.ts`, message stream `outbound`);
   outside a production build it uses Postmark's sandbox token, so nothing is delivered.
 - **Family Portal and administration** (2026-12-20; setup and operations in
-  [PORTAL.md](PORTAL.md)): `src/app/portal/*` (families), `src/app/admin/*` (Ellie,
-  with authenticator MFA), `src/app/api/stripe/webhook` and `src/app/api/cron/reminders`.
+  [PORTAL.md](PORTAL.md)): `src/app/portal/*` (families), `src/app/admin/*` (Ellie;
+  sign-in by emailed link, authenticator MFA only with `ADMIN_MFA=required`, off at her
+  request 2026-12-28), `src/app/api/stripe/webhook` and `src/app/api/cron/reminders`.
   Server code is in `src/server/*` (Postgres via Drizzle, migrations in `drizzle/`,
   integer cents, America/Los_Angeles). Every query a family can reach is scoped to their
   family and selects only family-visible columns (`src/server/portal/data.ts`); private
