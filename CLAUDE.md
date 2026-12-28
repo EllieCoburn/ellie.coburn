@@ -58,6 +58,10 @@ lasting personal professional identity.
   Yalla. Her directorship may be mentioned in her biography without naming or linking it.
   The hand-drawn loop line Ellie once allowed here was removed at her instruction
   (2026-12-19); no Yalla element is in use.
+  **One exception (Ellie, 2026-12-28):** email may go through a dedicated Ellie Coburn
+  *server* inside the Postmark account Yalla also uses. Its token must come from that
+  server (never a Yalla server), it sends from Ellie's own domain, and its access is
+  limited to Ellie. Nothing else is shared.
 
 ## Approved terminology
 

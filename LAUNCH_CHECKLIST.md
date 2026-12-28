@@ -52,9 +52,13 @@ her go-ahead.
 
 1. A Postmark account in Ellie's name for this practice (not Yalla's), with a server
    using the default transactional stream ("outbound").
-   **Open (2026-12-28):** the Postmark account behind the token now set in Vercel is
-   also used by Yalla. Replace `POSTMARK_SERVER_TOKEN` (and the sender variables if
-   they change) with a token from a separate account before any real inquiry is sent.
+   **Ellie's decision (2026-12-28):** the Postmark account is also used by Yalla, and a
+   dedicated Ellie Coburn server inside it is enough separation. Before the first real
+   inquiry, confirm:
+   - [ ] `POSTMARK_SERVER_TOKEN` in Vercel is the Ellie Coburn server's token (Postmark →
+         that server → API Tokens), not a Yalla server's
+   - [ ] `POSTMARK_FROM_EMAIL` is on Ellie's own domain, verified in Postmark
+   - [ ] only Ellie (and anyone she chooses) can access that server (account Users)
 2. Verify the sending domain in Postmark (DKIM and Return-Path DNS records at the
    domain registrar).
 3. Set on the host, never in code (done in Vercel, 2026-12-28):
