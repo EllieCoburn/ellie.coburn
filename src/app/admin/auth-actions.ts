@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { getDb, isDatabaseConfigured } from "@/server/db";
-import { beginTotpEnrollment, confirmTotpEnrollment, consumeLoginToken, createLoginToken, createSession, isEmail, normalizeEmail, verifyMfa } from "@/server/auth/core";
+import { beginTotpEnrollment, bootstrapAdmin, confirmTotpEnrollment, consumeLoginToken, createLoginToken, createSession, isEmail, normalizeEmail, verifyMfa } from "@/server/auth/core";
 import { clearSession, clientIp, getAdminSession, setSessionCookie } from "@/server/auth/session";
 import { sha256 } from "@/server/auth/crypto";
 import { hitLimit } from "@/server/rate-limit";
@@ -19,6 +19,7 @@ export async function requestAdminLink(form: FormData) {
   const okIp = await hitLimit(db, `admin-login:ip:${sha256(await clientIp())}`, 10, 15 * 60);
   const okEmail = await hitLimit(db, `admin-login:email:${sha256(email)}`, 3, 15 * 60);
   if (okIp && okEmail) {
+    if (await bootstrapAdmin(db, email)) await audit(db, { actor: null, action: "admin_bootstrap", entity: "user", entityId: null });
     const t = await createLoginToken(db, email, "admin");
     if (t) {
       const url = portalUrl(`/admin/verify?token=${encodeURIComponent(t.token)}`);

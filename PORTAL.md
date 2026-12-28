@@ -87,11 +87,16 @@ Internal guide to the private Family Portal (`/portal`) and Ellie's administrati
 2. **Secrets on Vercel** (Project → Settings → Environment Variables), for Production
    and Preview separately; see `.env.example`: `DATABASE_URL`, `AUTH_SECRET`
    (`openssl rand -base64 48`), `PORTAL_URL`, `EMAIL_DELIVERY=log`.
-3. **Migrate:** `DATABASE_URL=… npm run db:migrate` (from a computer, once per database).
-4. **Ellie's account:** `DATABASE_URL=… AUTH_SECRET=… PORTAL_URL=… npm run admin:create
-   -- <her email> "Ellie Coburn"`. Open the printed link on her iPhone, add the
-   verification code to Passwords (or an authenticator app), and save the recovery codes
-   in her password manager.
+3. **Migrate:** automatic. Vercel's build (`scripts/vercel-build.mjs`) applies
+   migrations on every Preview deployment that has `DATABASE_URL`, and on Production
+   only when Ellie sets `MIGRATE_ON_DEPLOY=true` there. From a computer instead:
+   `DATABASE_URL=… npm run db:migrate`.
+4. **Ellie's account:** set `ADMIN_BOOTSTRAP_EMAIL` to her address in Vercel, redeploy,
+   and ask for a sign-in link at /admin/login with that address. While no administrator
+   exists, that address becomes one; afterwards the variable does nothing. (From a
+   computer instead: `npm run admin:create -- <her email> "Ellie Coburn"`.) Open the
+   link on her iPhone, add the verification code to Passwords (or an authenticator
+   app), and save the recovery codes in her password manager.
 5. **Services:** Admin → Services → "Add My Services and Approved Rates". Check each
    rate and minimum.
 6. **Invoice details:** Admin → Settings: business name, email, phone, address lines

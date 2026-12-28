@@ -58,6 +58,23 @@ export async function membershipsFor(db: DbOrTx, userId: string) {
     .where(and(eq(familyMembers.userId, userId), isNull(familyMembers.revokedAt), isNull(families.archivedAt), sql`${familyMembers.access} <> 'none'`));
 }
 
+/**
+ * First-run setup without a terminal: while no administrator exists, the address in
+ * ADMIN_BOOTSTRAP_EMAIL (set by Ellie in Vercel) becomes the administrator when it
+ * asks for a sign-in link. Once any administrator exists this does nothing, so the
+ * variable can't be used to add a second one. MFA setup follows the first sign-in.
+ */
+export async function bootstrapAdmin(db: DbOrTx, email: string, env: NodeJS.ProcessEnv = process.env) {
+  const wanted = normalizeEmail(env.ADMIN_BOOTSTRAP_EMAIL ?? "");
+  if (!wanted || !isEmail(wanted) || normalizeEmail(email) !== wanted) return false;
+  const [existing] = await db.select({ id: users.id }).from(users).where(eq(users.role, "admin")).limit(1);
+  if (existing) return false;
+  const known = await findUserByEmail(db, wanted);
+  if (known) return false; // a family's address never becomes an administrator this way
+  await createAdmin(db, wanted, env.ADMIN_BOOTSTRAP_NAME?.trim() || "Ellie Coburn");
+  return true;
+}
+
 // ---------------------------------------------------------------------------
 // Email sign-in links
 

@@ -98,3 +98,19 @@ describe("administrator MFA", () => {
     expect(await verifyMfa(db, admin.id, h2, totpAt(secret, step + 1), new Date(now.getTime() + 30000))).toBe(true);
   });
 });
+
+describe("first administrator without a terminal", () => {
+  it("creates the administrator named in ADMIN_BOOTSTRAP_EMAIL only while none exists", async () => {
+    const { bootstrapAdmin } = await import("@/server/auth/core");
+    const db = await freshDb();
+    const env = { ADMIN_BOOTSTRAP_EMAIL: "Ellie@Example.test" } as unknown as NodeJS.ProcessEnv;
+    expect(await bootstrapAdmin(db, "someone@example.test", env)).toBe(false);
+    expect(await bootstrapAdmin(db, "ellie@example.test", {} as NodeJS.ProcessEnv)).toBe(false);
+    expect(await bootstrapAdmin(db, "ellie@example.test", env)).toBe(true);
+    expect(await createLoginToken(db, "ellie@example.test", "admin")).not.toBeNull();
+    // Never a second time, even for another address named later.
+    expect(await bootstrapAdmin(db, "ellie@example.test", env)).toBe(false);
+    expect(await bootstrapAdmin(db, "other@example.test", { ADMIN_BOOTSTRAP_EMAIL: "other@example.test" } as unknown as NodeJS.ProcessEnv)).toBe(false);
+    expect(await createLoginToken(db, "other@example.test", "admin")).toBeNull();
+  });
+});
