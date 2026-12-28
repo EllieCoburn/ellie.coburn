@@ -42,8 +42,15 @@ export default async function AdminMfaSetup({ searchParams }: { searchParams: Pr
 
   if (s.user.totpEnabledAt) redirect(s.mfaVerified ? "/admin" : "/admin/mfa");
 
+  let secret: string | null = null;
   if (q.step === "scan" && s.user.totpSecretEnc) {
-    const secret = decrypt(s.user.totpSecretEnc);
+    try {
+      secret = decrypt(s.user.totpSecretEnc);
+    } catch {
+      secret = null; // unreadable: show "Begin Setup" again
+    }
+  }
+  if (secret) {
     const url = otpauthUrl(secret, s.user.email);
     return (
       <AuthFrame area="Administration" home="/admin">
@@ -63,7 +70,10 @@ export default async function AdminMfaSetup({ searchParams }: { searchParams: Pr
         {q.error ? (
           <div className="notice notice--error" role="alert">
             <p style={{ margin: 0 }}>
-              <strong>Error: </strong>That code didn&rsquo;t match. Check the time on your phone and enter the newest code.
+              <strong>Error: </strong>
+              {q.error === "1"
+                ? "That code didn\u2019t match. Enter the newest code from Passwords (it changes every 30 seconds). If you added Ellie Coburn more than once, use the newest entry, or delete the others."
+                : `Verification isn\u2019t available right now. Please try again. (Reference: ${/^[A-Za-z0-9_]{1,24}$/.test(q.error) ? q.error : "unknown"})`}
             </p>
           </div>
         ) : null}
@@ -87,6 +97,13 @@ export default async function AdminMfaSetup({ searchParams }: { searchParams: Pr
   return (
     <AuthFrame area="Administration" home="/admin">
       <h1>Set Up Two-Step Verification</h1>
+      {q.error ? (
+        <div className="notice notice--error" role="alert">
+          <p style={{ margin: 0 }}>
+            <strong>Error: </strong>Verification setup isn&rsquo;t available right now. (Reference: {/^[A-Za-z0-9_]{1,24}$/.test(q.error) ? q.error : "unknown"})
+          </p>
+        </div>
+      ) : null}
       <p>The administration area holds family schedules and billing, so each sign-in also asks for a code from an authenticator on your phone.</p>
       <form action={startTotpSetup}>
         <button type="submit" className="btn btn--primary">

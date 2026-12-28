@@ -114,3 +114,13 @@ describe("first administrator without a terminal", () => {
     expect(await createLoginToken(db, "other@example.test", "admin")).toBeNull();
   });
 });
+
+describe("verification setup", () => {
+  it("keeps the same key when Begin Setup is pressed again", async () => {
+    const db = await freshDb();
+    const admin = await createAdmin(db, "ellie2@example.test", "Ellie");
+    const a = await beginTotpEnrollment(db, admin.id);
+    const b = await beginTotpEnrollment(db, admin.id);
+    expect(b).toBe(a);
+  });
+});

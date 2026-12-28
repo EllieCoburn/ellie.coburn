@@ -208,6 +208,16 @@ export async function deleteSession(db: DbOrTx, token: string) {
 // Administrator MFA
 
 export async function beginTotpEnrollment(db: DbOrTx, userId: string) {
+  // Pressing "Begin Setup" again keeps the key already added to the phone, so its
+  // codes still match. A new key only when none is pending (or it can't be read).
+  const [u] = await db.select().from(users).where(eq(users.id, userId));
+  if (u?.totpSecretEnc && !u.totpEnabledAt) {
+    try {
+      return decrypt(u.totpSecretEnc);
+    } catch {
+      // unreadable (AUTH_SECRET changed): start again below
+    }
+  }
   const secret = newTotpSecret();
   await db.update(users).set({ totpSecretEnc: encrypt(secret), totpEnabledAt: null }).where(eq(users.id, userId));
   return secret;

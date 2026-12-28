@@ -11,7 +11,8 @@ export function safeEqual(a: string, b: string) {
 
 function key(): Buffer {
   const secret = process.env.AUTH_SECRET;
-  if (!secret || secret.length < 32) throw new Error("AUTH_SECRET must be set (at least 32 characters)");
+  // 16 characters at least: one strong password from Apple's Passwords app is 20.
+  if (!secret || secret.trim().length < 16) throw new Error("AUTH_SECRET must be set (at least 16 characters)");
   return createHash("sha256").update(`ec-portal:${secret}`).digest();
 }
 

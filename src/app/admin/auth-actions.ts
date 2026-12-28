@@ -58,8 +58,14 @@ export async function startTotpSetup() {
   const s = await getAdminSession();
   if (!s) redirect("/admin/login");
   if (s.user.totpEnabledAt) redirect("/admin");
-  await beginTotpEnrollment(getDb(), s.user.id);
-  redirect("/admin/mfa/setup?step=scan");
+  let ref = "";
+  try {
+    await beginTotpEnrollment(getDb(), s.user.id);
+  } catch (e) {
+    ref = errorRef(e);
+    console.error("[admin] verification setup failed:", ref);
+  }
+  redirect(ref ? `/admin/mfa/setup?error=${ref}` : "/admin/mfa/setup?step=scan");
 }
 
 export async function confirmTotpSetup(form: FormData) {
@@ -67,7 +73,15 @@ export async function confirmTotpSetup(form: FormData) {
   if (!s) redirect("/admin/login");
   const db = getDb();
   if (!(await hitLimit(db, `mfa:${s.user.id}`, 10, 15 * 60))) redirect("/admin/mfa/setup?step=scan&error=1");
-  const codes = await confirmTotpEnrollment(db, s.user.id, s.tokenHash, String(form.get("code") ?? "").replace(/\s/g, ""));
+  let codes: string[] | null = null;
+  let ref = "";
+  try {
+    codes = await confirmTotpEnrollment(db, s.user.id, s.tokenHash, String(form.get("code") ?? "").replace(/\s/g, ""));
+  } catch (e) {
+    ref = errorRef(e);
+    console.error("[admin] verification confirm failed:", ref);
+  }
+  if (ref) redirect(`/admin/mfa/setup?step=scan&error=${ref === "1" ? "unknown" : ref}`);
   if (!codes) redirect("/admin/mfa/setup?step=scan&error=1");
   // Shown once, on the next page only; the hashes are all that's stored.
   const { cookies } = await import("next/headers");
