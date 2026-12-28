@@ -7,6 +7,7 @@ export const metadata: Metadata = { title: "Sign In" };
 const ERRORS: Record<string, string> = {
   email: "Enter your email address.",
   expired: "That sign-in link has expired or was already used. Request a new one.",
+  limited: "Several sign-in links were requested in the last 15 minutes, so no new one was sent. Use the newest link already in your inbox, or wait 15 minutes and try again.",
   unavailable: "Sign-in isn't available right now. Please try again in a few minutes.",
 };
 

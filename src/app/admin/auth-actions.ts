@@ -17,12 +17,14 @@ export async function requestAdminLink(form: FormData) {
   const email = normalizeEmail(String(form.get("email") ?? ""));
   if (!isEmail(email)) redirect("/admin/login?error=email");
   let failed = "";
+  let limited = false;
   for (let attempt = 0; attempt < 2; attempt++) {
   try {
     if (attempt > 0) await ensureSchema(process.env, { force: true });
     const db = getDb();
     const okIp = await hitLimit(db, `admin-login:ip:${sha256(await clientIp())}`, 10, 15 * 60);
     const okEmail = await hitLimit(db, `admin-login:email:${sha256(email)}`, 3, 15 * 60);
+    limited = !(okIp && okEmail);
     if (okIp && okEmail) {
       if (await bootstrapAdmin(db, email)) await audit(db, { actor: null, action: "admin_bootstrap", entity: "user", entityId: null });
       const t = await createLoginToken(db, email, "admin");
@@ -40,7 +42,7 @@ export async function requestAdminLink(form: FormData) {
     if (failed !== "42P01") break; // tables missing: create them and try once more
   }
   }
-  redirect(failed ? `/admin/login?error=unavailable&ref=${failed}` : "/admin/login?sent=1");
+  redirect(failed ? `/admin/login?error=unavailable&ref=${failed}` : limited ? "/admin/login?error=limited" : "/admin/login?sent=1");
 }
 
 export async function verifyAdminLink(form: FormData) {
