@@ -10,13 +10,16 @@ import { sendEmail } from "@/server/email/deliver";
 import { loginEmail } from "@/server/email/templates";
 import { portalUrl } from "@/server/settings";
 import { audit } from "@/server/audit";
+import { ensureSchema, errorRef } from "@/server/db/ensure-schema";
 
 export async function requestAdminLink(form: FormData) {
   if (!isDatabaseConfigured()) redirect("/admin/login?error=unavailable");
   const email = normalizeEmail(String(form.get("email") ?? ""));
   if (!isEmail(email)) redirect("/admin/login?error=email");
-  let failed = false;
+  let failed = "";
+  for (let attempt = 0; attempt < 2; attempt++) {
   try {
+    if (attempt > 0) await ensureSchema();
     const db = getDb();
     const okIp = await hitLimit(db, `admin-login:ip:${sha256(await clientIp())}`, 10, 15 * 60);
     const okEmail = await hitLimit(db, `admin-login:email:${sha256(email)}`, 3, 15 * 60);
@@ -28,12 +31,16 @@ export async function requestAdminLink(form: FormData) {
         await sendEmail(db, { dedupeKey: `admin-login:${sha256(t.token)}`, template: "admin_login", to: email, ...loginEmail({ name: t.user.name, url, admin: true }), devLink: url });
       }
     }
+    failed = "";
+    break;
   } catch (e) {
     // The error's code only: never the address or connection details.
-    console.error("[admin] sign-in link request failed:", (e as { cause?: { code?: string }; code?: string }).cause?.code ?? (e as { code?: string }).code ?? (e as Error).name);
-    failed = true;
+    failed = errorRef(e);
+    console.error("[admin] sign-in link request failed:", failed);
+    if (failed !== "42P01") break; // tables missing: create them and try once more
   }
-  redirect(failed ? "/admin/login?error=unavailable" : "/admin/login?sent=1");
+  }
+  redirect(failed ? `/admin/login?error=unavailable&ref=${failed}` : "/admin/login?sent=1");
 }
 
 export async function verifyAdminLink(form: FormData) {

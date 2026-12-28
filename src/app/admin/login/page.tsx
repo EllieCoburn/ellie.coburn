@@ -30,6 +30,7 @@ export default async function AdminLogin({ searchParams }: { searchParams: Promi
           <p style={{ margin: 0 }}>
             <strong>Error: </strong>
             {ERRORS[q.error]}
+            {q.error === "unavailable" && q.ref && /^[A-Za-z0-9_]{1,24}$/.test(q.ref) ? ` (Reference: ${q.ref})` : null}
           </p>
         </div>
       ) : null}

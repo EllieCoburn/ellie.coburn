@@ -12,7 +12,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "check": "npm run typecheck && npm run lint && npm run test && npm run build",
-    "db:generate": "drizzle-kit generate",
+    "db:generate": "drizzle-kit generate && node scripts/embed-migrations.mjs",
     "db:migrate": "tsx scripts/db-migrate.mts",
     "db:seed:dev": "tsx --conditions=react-server scripts/seed-dev.mts",
     "admin:create": "tsx --conditions=react-server scripts/create-admin.mts"
