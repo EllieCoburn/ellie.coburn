@@ -15,13 +15,19 @@ function urlFrom(env: NodeJS.ProcessEnv) {
 
 export function shouldMigrateAtStartup(env: NodeJS.ProcessEnv = process.env) {
   if (!urlFrom(env)) return false;
-  return env.VERCEL_ENV === "preview" || env.MIGRATE_ON_DEPLOY === "true";
+  return env.VERCEL_ENV === "preview" || /^\s*(true|yes|1)\s*$/i.test(env.MIGRATE_ON_DEPLOY ?? "");
 }
 
 let running: Promise<void> | null = null;
 
-export function ensureSchema(env: NodeJS.ProcessEnv = process.env): Promise<void> {
-  if (!shouldMigrateAtStartup(env)) return Promise.resolve();
+/**
+ * `force` is for a request that found the tables missing (Postgres 42P01): a database
+ * without them holds nothing that creating them could disturb, so the setting isn't
+ * required then. Migrations only ever add.
+ */
+export function ensureSchema(env: NodeJS.ProcessEnv = process.env, opts: { force?: boolean } = {}): Promise<void> {
+  if (!urlFrom(env)) return Promise.resolve();
+  if (!opts.force && !shouldMigrateAtStartup(env)) return Promise.resolve();
   running ??= apply(urlFrom(env)).catch((e) => {
     running = null; // try again on the next request
     throw e;

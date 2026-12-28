@@ -13,7 +13,7 @@ import { spawnSync } from "node:child_process";
 if (!process.env.DATABASE_URL && process.env.LIVE_DATABASE_URL) process.env.DATABASE_URL = process.env.LIVE_DATABASE_URL;
 const env = process.env.VERCEL_ENV;
 const hasDb = Boolean(process.env.DATABASE_URL);
-const migrate = hasDb && (env === "preview" || (env === "production" && process.env.MIGRATE_ON_DEPLOY === "true"));
+const migrate = hasDb && (env === "preview" || (env === "production" && /^\s*(true|yes|1)\s*$/i.test(process.env.MIGRATE_ON_DEPLOY ?? "")));
 
 function run(cmd, args) {
   const r = spawnSync(cmd, args, { stdio: "inherit", shell: process.platform === "win32" });

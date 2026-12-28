@@ -19,7 +19,7 @@ export async function requestAdminLink(form: FormData) {
   let failed = "";
   for (let attempt = 0; attempt < 2; attempt++) {
   try {
-    if (attempt > 0) await ensureSchema();
+    if (attempt > 0) await ensureSchema(process.env, { force: true });
     const db = getDb();
     const okIp = await hitLimit(db, `admin-login:ip:${sha256(await clientIp())}`, 10, 15 * 60);
     const okEmail = await hitLimit(db, `admin-login:email:${sha256(email)}`, 3, 15 * 60);
